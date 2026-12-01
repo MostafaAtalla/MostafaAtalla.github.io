@@ -548,7 +548,7 @@ window.SITE = {
     { type: "press", date: "2024-11-14", title: "New catheter technology promises safer and more efficient treatment of blood vessels",
       summary: "TU Delft news front-page feature on our variable-friction catheters, which switch between grip and glide with ultrasonic vibration.", url: "https://www.tudelft.nl/en/2024/tu-delft/new-catheter-technology-promises-safer-and-more-efficient-treatment-of-blood-vessels", source: "TU Delft", img: "assets/photos/li/press24-tudelft.jpg" },
     { type: "press", date: "2022-06-01", title: "Designing better catheters – with both more and less friction",
-      summary: "TU Delft research outreach feature on catheters that use both more and less friction.", url: "https://www.tudelft.nl/me/onderzoek/cohesieprojecten/designing-better-catheters-with-both-more-and-less-friction", source: "TU Delft", img: "assets/journey/squeeze-film-setup.jpg" }
+      summary: "TU Delft research outreach feature on catheters that use both more and less friction.", url: "https://www.tudelft.nl/me/onderzoek/cohesieprojecten/designing-better-catheters-with-both-more-and-less-friction", source: "TU Delft", img: "assets/photos/li/press22-heart.jpg" }
   ],
 
   /* ---------------- STUDIO (YouTube) ----------------

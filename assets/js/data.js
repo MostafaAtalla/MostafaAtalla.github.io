@@ -446,8 +446,8 @@ window.SITE = {
         text: "Eight MSc students worked on open questions inside active projects; six of their theses became co-authored papers, abstracts or a patent." },
       { title: "Notes on intercultural PhD supervision", when: "2026", img: "assets/photos/li/silence-1.jpg", url: "perspectives.html",
         text: "A series of posts from my reading on how silence, independence and feedback are read differently across academic cultures, written for students and supervisors." },
-      { title: "“Make your own soft robot”", when: "2024", img: "",
-        text: "A hands-on workshop where children and families built their own soft robots at the RoboCup 2024 Science Festival in Eindhoven, where I volunteered." },
+      { title: "“Make your own soft robot”", when: "2024", img: "assets/photos/li/robocup24-1.jpg",
+        text: "With the Reshape Lab at TU Eindhoven, a hands-on workshop at RoboCup 2024 in Eindhoven where children built their own soft grippers: more than 500 in total. Photo: Bart van Overbeeke." },
       { title: "Fulbright Association, Massachusetts Chapter", when: "2020", img: "assets/journey/fulbright-dc.jpg",
         text: "As a board member I supported incoming international scholars settling into academic life in the United States." }
     ],

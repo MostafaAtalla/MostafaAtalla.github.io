@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Millionaire, schematically · Mostafa A. Atalla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto+Serif:opsz,wght@8..144,300;8..144,400&display=swap">
+<style>
+:root{--ink:#1E242B;--ink2:#4A535E;--ink3:#7D8691;--rule:#E1DCD2;--bg:#F7F4EE;--card:#fff;
+ --brass:#B88A2E;--brassL:#F0C75E;--tens:#3B6FA0;--tensL:#7FB2E5;--rack:#9AA3AD;--accent:#A8432A;
+ --sans:Roboto,system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace;--serif:"Roboto Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;font:300 16.5px/1.62 var(--sans);color:var(--ink);background:var(--bg)}
+b,strong{font-weight:500}a{color:var(--tens)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px);background:#fff;border-bottom:3px solid var(--brass)}
+.top .who{font-family:var(--serif);font-size:16px;color:var(--ink);text-decoration:none}
+.top .who small{display:block;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.top .tag{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{padding:clamp(34px,6vw,64px) max(4vw,16px) 18px}
+.eyebrow{font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+h1{font:300 clamp(34px,5vw,56px)/1.06 var(--serif);margin:10px 0 16px}
+h2{font:300 clamp(26px,3.2vw,34px)/1.15 var(--serif);margin:0 0 12px}
+h3{font:500 15px var(--sans);margin:0 0 6px}
+.lead{font-size:19px;max-width:70ch;color:var(--ink2);margin:0 0 12px}
+p{max-width:72ch}
+.eq{display:inline-block;font:400 clamp(17px,2.2vw,22px) var(--serif);background:#fff;border:1px solid var(--rule);border-left:4px solid var(--brass);padding:10px 18px;border-radius:4px;margin:8px 0 4px}
+.eq i{font-style:italic}
+section{padding:26px max(4vw,16px)}
+.num{font:500 12px var(--mono);color:var(--brass);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:clamp(12px,2vw,20px)}
+.fig{margin:16px 0 6px}
+.cap{font-size:13.5px;color:var(--ink3);margin:8px 2px 0;max-width:none}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:12px 0 4px}
+.ctl label,.lbl{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden;background:#fff;flex-wrap:wrap}
+.seg button{font:500 13px var(--mono);border:0;background:none;padding:7px 10px;cursor:pointer;color:var(--ink2);border-right:1px solid var(--rule)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+.seg.tens button.on[data-t="tens"]{background:var(--tens)}
+.seg.tens button.on[data-t="units"]{background:var(--brass)}
+.btn{font:500 13px var(--sans);border-radius:7px;padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.o{background:#fff;color:var(--ink)}
+input[type=range]{accent-color:var(--brass);width:170px;vertical-align:middle}
+input[type=text]{font:500 16px var(--mono);width:8.5ch;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;letter-spacing:.06em}
+.ro{font:400 13.5px var(--mono);color:var(--ink2);background:#FBF9F5;border:1px dashed var(--rule);border-radius:6px;padding:8px 12px;margin-top:10px;white-space:pre-wrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.dof{border-top:4px solid var(--ink)}
+.dof .ax{font:500 22px var(--serif)}
+.dof.x{border-color:var(--accent)}.dof.y{border-color:var(--tens)}.dof.z{border-color:var(--brass)}
+.dof p{font-size:15px;margin:6px 0 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+svg{display:block;width:100%;height:auto}
+.wide svg{min-width:760px}
+table.mt{border-collapse:collapse;font:400 14px var(--mono);margin:0 auto}
+table.mt th{font:500 12px var(--mono);color:var(--ink3);padding:4px 6px}
+table.mt td{border:1px solid var(--rule);padding:3px 6px;text-align:center;cursor:pointer;background:#fff;min-width:40px}
+table.mt td .t{color:var(--tens)}table.mt td .u{color:var(--brass);font-weight:500}
+table.mt td.row,table.mt td.col{background:#FBF5E6}
+table.mt td.sel{background:var(--ink);color:#fff}table.mt td.sel .t{color:var(--tensL)}table.mt td.sel .u{color:var(--brassL)}
+.note{font-size:14.5px;color:var(--ink2);border-left:3px solid var(--rule);padding:2px 0 2px 12px;margin:12px 0}
+.log{font:400 13px/1.55 var(--mono);color:var(--ink2);max-height:210px;overflow:auto;background:#FBF9F5;border:1px solid var(--rule);border-radius:6px;padding:8px 12px;margin-top:10px}
+.log .ok{color:#2F7D4F;font-weight:500}
+.big{font:400 clamp(20px,3vw,28px) var(--mono);letter-spacing:.06em}
+footer{padding:30px max(4vw,16px) 50px;color:var(--ink3);font-size:14px}
+@media (max-width:860px){.two,.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><a class="who" href="/"><small>Notes</small>Mostafa A. Atalla, PhD</a><span class="tag">Mechanism study</span></div>
+
+<header class="hero"><div class="wrap">
+ <div class="eyebrow">Mechanical computation · Steiger, 1892</div>
+ <h1>One crank turn per digit:<br>the Millionaire's multiplier body</h1>
+ <p class="lead">Calculators of the period multiply by repeated addition, so 2789 × 6 costs six crank turns. Otto Steiger's Millionaire (German Patent 72 870, 1892; built by Hans W. Egli, Zürich) stores the multiplication table as brass geometry, so each multiplier digit costs one turn. A single relation carries the whole mechanism:</p>
+ <div class="eq">Δ<i>x</i><sub><i>r</i></sub> = 4 mm · digit(<i>r</i> × <i>m</i>)&emsp;<span style="font-size:.7em;color:var(--ink3)">rack <i>r</i>, multiplier digit <i>m</i>, one tooth = 4 mm</span></div>
+ <p style="color:var(--ink2);font-size:15px">Everything on this page is drawn and animated live from that relation and the machine's published dimensions; nothing is pre-rendered.</p>
+</div></header>
+
+<section><div class="wrap">
+ <div class="card">
+  <div class="scroll"><svg id="iso" aria-label="Isometric view of the multiplier body and racks"></svg></div>
+  <div class="ctl">
+   <span><span class="lbl">Lever · digit m</span><br><span class="seg" id="lev3"></span></span>
+   <span><span class="lbl">Table</span><br><span class="seg tens" id="tab3"><button data-t="units">units</button><button data-t="tens">tens</button></span></span>
+   <span><label for="str3">Stroke X</label> <span id="strv" class="lbl" style="color:var(--ink)">0.0 mm</span><br><input id="str3" type="range" min="0" max="42" step="0.1" value="0"></span>
+   <span><label for="exp3">Explode Y</label><br><input id="exp3" type="range" min="1" max="3" step="0.05" value="1.6"></span>
+   <span><button class="btn" id="play3">❚❚ Pause crank</button></span>
+  </div>
+  <div class="ro" id="ro3"></div>
+  <p class="cap">Figure 1. Multiplier body (left) facing the ten racks, isometric. Plates and racks at true thickness; spacing along Y can be exploded for visibility (×1 is true pitch). Brass: units table; blue: tens table; bright: the row selected by the lever. Racks are truncated, and the return crosshead is drawn at their cut ends. In crank mode the body runs the real sequence: shift Y to tens, stroke, return, shift Y to units, stroke, return.</p>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="num">§1 · Storage</div>
+ <h2>The table, made solid</h2>
+ <p>Each rack <i>r</i> = 1…9 faces a pair of vertical brass plates, one for the units and one for the tens of <i>r</i> × <i>m</i>. Along the plate's height, nine 4 mm rows correspond to the multiplier digit <i>m</i>; along its length, each row protrudes by its digit in steps of one rack tooth. The 9 × 9 table thus becomes eighteen stepped profiles. Rack 0 has no plate: it is fixed, and a column set to zero is locked by it.</p>
+ <div class="two fig">
+  <div class="card"><div class="lbl" style="margin-bottom:8px">r × m as tens | units — tap a cell</div><div class="scroll"><table class="mt" id="mt"></table></div></div>
+  <div class="card"><div class="lbl" id="profT" style="margin-bottom:6px"></div><svg id="prof"></svg>
+   <p class="cap">Figure 2. Side elevation of the two plates for the selected rack. The highlighted row faces the rack's reduced 3.5 mm nose; its protrusion fixes how early the plate meets the rack.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="num">§2 · Kinematics</div>
+ <h2>Three translations, three jobs</h2>
+ <p>The body is a single rigid part with three orthogonal translational degrees of freedom, each actuated by a different input and each active at a different time. Selection happens before the cycle; table switching and driving happen inside it.</p>
+ <div class="three">
+  <div class="card dof z"><div class="ax">Z · row</div><div class="lbl">lever · 9 × 4 mm · before the cycle</div><p>The lever lifts the body so row <i>m</i> faces the rack noses, then a locking plate holds the height for the whole cycle.</p></div>
+  <div class="card dof y"><div class="ax">Y · table</div><div class="lbl">cam · 3.5 mm · inside the cycle</div><p>Plates sit on 3.5 mm centres, racks on 7 mm. One sideways shift puts the tens plates on the racks and the units plates into the gaps. A slotted cam drives both directions positively, without springs.</p></div>
+  <div class="card dof x"><div class="ax">X · drive</div><div class="lbl">crank · 42 mm = 6 + 9 × 4 · twice per turn</div><p>A rigid frame pulls the body along the racks. The first 6 mm is clearance: the cam completes the Y shift before any plate can reach a rack.</p></div>
+ </div>
+ <div class="two fig">
+  <div class="card"><svg id="lift"></svg>
+   <p class="cap">Figure 3. Z-axis drive, side elevation (schematic). Racks on the carrier's rear face mesh with a pair of 37 mm gears; a clock spring on their shaft carries the weight, so the lever only positions.</p></div>
+  <div>
+   <h3>Why the spring compensation works over the full lift</h3>
+   <p>Body and carrier weigh about 0.7 kg, so the lift shaft must hold <i>τ</i> = <i>W</i>·<i>r</i> ≈ 6.9 N × 18.5 mm ≈ 0.13 N·m. The full 36 mm lift turns the 37 mm gears by only 36 / 18.5 rad ≈ 112°, a small fraction of the travel of a preloaded clock spring. Its torque therefore barely changes between row 1 and row 9, and the body stays balanced at every digit: one spring, no counterweight, no cam.</p>
+   <p class="note">The torque and angle are derived from the published mass and gear size; they are estimates, not measurements. Hand-cranked machines omit the spring, and the lever lifts the full weight.</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="num">§3 · Transduction</div>
+ <h2>Digits become contact delays</h2>
+ <p>Every plate travels the same 42 mm; only its arrival time differs. A row protruding <i>v</i> teeth closes the gap after 42 − 4<i>v</i> mm of stroke and then pushes its rack for the remaining 4<i>v</i> mm. The value is encoded as timing within one common stroke, so one crank produces nine different displacements at once. On the return, each rack stays put until the crosshead catches it at <i>s</i> = 4<i>v</i>; all arrive home together at <i>s</i> = 0, so the racks need no stops or springs of their own.</p>
+ <div class="card fig"><div class="lbl" id="chT" style="margin-bottom:6px"></div><svg id="chart"></svg>
+  <p class="cap">Figure 4. Rack displacement against body stroke for the lever and table set in Figure 1; the cursor follows its stroke. Solid: forward stroke. Dashed: return, set by the crosshead.</p></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="num">§4 · System</div>
+ <h2>A full multiplication, turn by turn</h2>
+ <p>Each multiplicand column has a cross-shaft above the racks. Setting a digit <i>a</i> slides that shaft's pinion onto rack <i>a</i>, so the rack's displacement turns the shaft and, through a bevel differential, the accumulator dial above it. One crank turn makes two strokes: tens, then units. Between them the carriage moves one place left, so the tens land one order above the units. The multiplier is therefore taken from its highest digit down, one turn per digit.</p>
+ <div class="card fig">
+  <div class="ctl" style="margin-top:0">
+   <span><label for="inA">Multiplicand</label><br><input id="inA" type="text" inputmode="numeric" maxlength="6" value="2789"></span>
+   <span style="font:300 26px var(--serif)">×</span>
+   <span><label for="inB">Multiplier</label><br><input id="inB" type="text" inputmode="numeric" maxlength="6" value="46"></span>
+   <span><button class="btn" id="simPlay">▶ Turn crank</button> <button class="btn o" id="simStep">Step ¼</button> <button class="btn o" id="simReset">Reset</button></span>
+   <span><label>Speed</label><br><span class="seg" id="simSpd"><button data-v=".5">½×</button><button data-v="1" class="on">1×</button><button data-v="2.5">2.5×</button></span></span>
+  </div>
+  <div class="scroll wide"><svg id="plan" aria-label="Plan view of the full machine"></svg></div>
+  <div class="scroll wide"><svg id="timing" aria-label="Timing diagram"></svg></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 30px;align-items:baseline;margin-top:8px">
+   <span><span class="lbl">Accumulator</span><br><span class="big" id="accR">0</span></span>
+   <span><span class="lbl">Counter</span><br><span class="big" id="ctrR" style="color:var(--ink2)">0</span></span>
+   <span class="lbl" id="simState"></span>
+  </div>
+  <div class="log" id="log"></div>
+  <p class="cap">Figure 5. Plan view of a six-column machine (Y exaggerated for legibility) with the timing of one crank turn, after Wolff's sequence of operation. Racks move per the selected table whether or not a pinion sits on them. Carries are shown as pending (red dot) until the tens-carry cams sweep in their own window; the carry mechanism itself is not drawn.</p>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="num">§5 · Scope</div>
+ <h2>What this schematic leaves out</h2>
+ <p>The schematic keeps the multiplier body, the racks, the cross-shaft selection and the carriage shift, and abstracts the rest: the tens-carry mechanism (represented only by its timing window), the double differential that reverses the register drive for subtraction and disengages it for the return stroke, the overrun guard, the counter drive, the setting mechanism, and the Regulator that sequences division. Rack teeth, plate pitch, row height, stroke, clearance, Y shift and the timing angles follow the machine; the crank-to-frame law is drawn as a pure sinusoid.</p>
+ <p class="note">Dimensions and sequence follow John Wolff's technical description of Millionaire S/N 2789, based on his own teardown and the Egli patents: <a href="https://www.johnwolff.au/calculators/Tech/Millionaire/Multiplier.htm">multiplier mechanism</a>, <a href="https://www.johnwolff.au/calculators/Tech/Millionaire/RacksAndDrive.htm">racks and drive train</a>, <a href="https://www.johnwolff.au/calculators/Tech/Millionaire/Timing.htm">sequence of operation</a>.</p>
+</div></section>
+
+<footer><div class="wrap">Illustrations, animations and simulation are original and computed in the browser from the mechanism's geometry. © Mostafa A. Atalla.</div></footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const deg=Math.PI/180;
+const U=(r,m)=>(r*m)%10, T=(r,m)=>Math.floor(r*m/10);
+const val=(r,m,t)=>t==='tens'?T(r,m):U(r,m);
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const sOf=th=>21*(1-Math.cos(2*th*deg));           // frame stroke, mm, two strokes per turn
+function latOf(th){                                  // 1 = tens aligned, 0 = units aligned
+ if(th<20) return .5+.5*ease(th/20);
+ if(th<170) return 1;
+ if(th<200) return 1-ease((th-170)/30);
+ if(th<350) return 0;
+ return .5*ease((th-350)/10);
+}
+const C={brass:'#B88A2E',brassL:'#F2C14E',tens:'#3B6FA0',tensL:'#86BCEB',rack:'#A9B1BA',rack0:'#7E858D',block:'#8F6B2A',rail:'#6E6253',ink:'#1E242B',accent:'#A8432A'};
+function hex2rgb(h){h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}
+function mix(h,k,t){const a=hex2rgb(h),b=hex2rgb(k);return '#'+a.map((c,i)=>Math.round(c+(b[i]-c)*t).toString(16).padStart(2,'0')).join('');}
+function shade(h,f){return f>=1?mix(h,'#ffffff',f-1):mix(h,'#000000',1-f);}
+
+/* ---------- isometric engine ---------- */
+const V=(()=>{const az=34*deg,el=30*deg;
+ const v=[Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)];
+ let R=[-v[1],v[0],0];const n=Math.hypot(R[0],R[1]);R=R.map(c=>c/n);
+ const d=v.map(c=>-c);
+ const Up=[R[1]*d[2]-R[2]*d[1],R[2]*d[0]-R[0]*d[2],R[0]*d[1]-R[1]*d[0]];
+ return {v,R,U:Up};})();
+const P3=(x,y,z)=>[x*V.R[0]+y*V.R[1]+z*V.R[2],-(x*V.U[0]+y*V.U[1]+z*V.U[2])];
+const pts=a=>a.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+function faces(b){const {x0,x1,y0,y1,z0,z1}=b;return{
+ top:[P3(x0,y0,z1),P3(x1,y0,z1),P3(x1,y1,z1),P3(x0,y1,z1)],
+ front:[P3(x0,y0,z0),P3(x1,y0,z0),P3(x1,y0,z1),P3(x0,y0,z1)],
+ side:[P3(x1,y0,z0),P3(x1,y1,z0),P3(x1,y1,z1),P3(x1,y0,z1)]};}
+function sbox(b){let a=1e9,c=-1e9,e=1e9,f=-1e9;
+ for(const x of [b.x0,b.x1])for(const y of [b.y0,b.y1])for(const z of [b.z0,b.z1]){const p=P3(x,y,z);a=Math.min(a,p[0]);c=Math.max(c,p[0]);e=Math.min(e,p[1]);f=Math.max(f,p[1]);}
+ return [a,c,e,f];}
+function before(A,B){ // -1: A drawn first, 1: B first, 0: unknown / no overlap
+ const e=1e-6;let r=0;const vote=v=>{if(r===0)r=v;else if(r!==v)r=2;};
+ if(A.x1<=B.x0+e)vote(-1);else if(B.x1<=A.x0+e)vote(1);
+ if(A.y0>=B.y1-e)vote(-1);else if(B.y0>=A.y1-e)vote(1);
+ if(A.z1<=B.z0+e)vote(-1);else if(B.z1<=A.z0+e)vote(1);
+ return r===2?0:r;}
+function sortBoxes(bs){const n=bs.length;const sb=bs.map(sbox);
+ const adj=Array.from({length:n},()=>[]);const indeg=new Array(n).fill(0);
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=sb[i],b=sb[j];
+  if(a[1]<=b[0]||b[1]<=a[0]||a[3]<=b[2]||b[3]<=a[2])continue;
+  const o=before(bs[i],bs[j]);if(o===-1){adj[i].push(j);indeg[j]++;}else if(o===1){adj[j].push(i);indeg[i]++;}}
+ const dep=bs.map(b=>{const c=[(b.x0+b.x1)/2,(b.y0+b.y1)/2,(b.z0+b.z1)/2];return c[0]*V.v[0]+c[1]*V.v[1]+c[2]*V.v[2];});
+ const out=[],done=new Array(n).fill(false);
+ for(let k=0;k<n;k++){let best=-1;
+  for(let i=0;i<n;i++)if(!done[i]&&indeg[i]===0&&(best<0||dep[i]<dep[best]))best=i;
+  if(best<0){for(let i=0;i<n;i++)if(!done[i]&&(best<0||dep[i]<dep[best]))best=i;}
+  done[best]=true;out.push(bs[best]);for(const j of adj[best])indeg[j]--;}
+ return out;}
+
+/* ---------- Figure 1 state ---------- */
+const S3={m:7,mD:7,lat:1,latT:1,table:'tens',s:0,e:1.6,play:true,th:0,d:new Array(10).fill(0)};
+function alignedTable(lat){return lat>.98?'tens':lat<.02?'units':null;}
+function stepRacks(S,m,lat,s){const t=alignedTable(lat);
+ for(let r=1;r<=9;r++){const v=t?val(r,m,t):0;S.d[r]=Math.min(Math.max(S.d[r],s-(42-4*v)),s);if(S.d[r]<0)S.d[r]=0;}}
+
+function build3D(){
+ const P=7*S3.e, ty=-S3.lat*P/2, tz=4*S3.mD, tx=S3.s, mi=Math.round(S3.mD);
+ const al=alignedTable(S3.lat);const bs=[];
+ const yR=r=>P*(9-r);
+ // block
+ bs.push({x0:tx-13,x1:tx,y0:-2+ty,y1:yR(1)+P/2+2+ty,z0:tz-36,z1:tz,c:C.block});
+ for(let r=1;r<=9;r++)for(const t of ['units','tens']){
+  const yc=yR(r)+(t==='tens'?P/2:0)+ty;
+  for(let q=1;q<=9;q++){const v=val(r,q,t);if(!v)continue;
+   const on=(q===mi);const isAl=(al===t);
+   let c=t==='units'?C.brass:C.tens,op=1;
+   if(on&&isAl)c=t==='units'?C.brassL:C.tensL;else if(on)op=.75;else op=isAl||!al?.4:.18;
+   bs.push({x0:tx,x1:tx+4*v,y0:yc-1,y1:yc+1,z0:tz-4*q+.3,z1:tz-4*q+3.7,c,op,pl:1});}}
+ for(let r=0;r<=9;r++){const d=r?S3.d[r]:0,y=yR(r);const c=r?C.rack:C.rack0;
+  bs.push({x0:42+d,x1:82+d,y0:y-1.75,y1:y+1.75,z0:.3,z1:3.7,c});
+  bs.push({x0:82+d,x1:142+d,y0:y-1.75,y1:y+1.75,z0:-3,z1:7,c,teeth:1});}
+ const yF=-P/2-7, yB=9*P+4;
+ bs.push({x0:tx-13,x1:tx+146,y0:yF,y1:yF+3,z0:-3,z1:1,c:C.rail});
+ bs.push({x0:tx-13,x1:tx+146,y0:yB,y1:yB+3,z0:-3,z1:1,c:C.rail});
+ bs.push({x0:142+tx,x1:146+tx,y0:yF+3,y1:yB,z0:-3,z1:7.5,c:C.rail});
+ return bs;}
+function bounds3D(){const P=7*S3.e;let a=1e9,b=-1e9,c=1e9,d=-1e9;
+ for(const x of [-14,215])for(const y of [-P/2-8,9*P+8])for(const z of [-40,40]){const p=P3(x,y,z);a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1]);}
+ return [a-4,c-2,b-a+8,d-c+4];}
+function render3D(){
+ const svg=$('#iso');const bb=bounds3D();svg.setAttribute('viewBox',bb.map(v=>v.toFixed(1)).join(' '));
+ const bs=sortBoxes(build3D());let o='';
+ for(const b of bs){const f=faces(b);const st=shade(b.c,.55);if(b.op&&b.op<1)o+=`<g opacity="${b.op}">`;
+  o+=`<polygon points="${pts(f.top)}" fill="${shade(b.c,1.22)}" stroke="${st}" stroke-width=".12"/>`+
+     `<polygon points="${pts(f.front)}" fill="${b.c}" stroke="${st}" stroke-width=".12"/>`+
+     `<polygon points="${pts(f.side)}" fill="${shade(b.c,.74)}" stroke="${st}" stroke-width=".12"/>`;if(b.op&&b.op<1)o+='</g>';
+  if(b.teeth){for(let x=b.x0+2;x<b.x1;x+=4){const a=P3(x,b.y0,b.z1),c=P3(x,b.y1,b.z1);o+=`<line x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${c[0].toFixed(2)}" y2="${c[1].toFixed(2)}" stroke="${shade(b.c,.6)}" stroke-width=".25"/>`;}}}
+ // labels
+ const P=7*S3.e;
+ for(let r=0;r<=9;r++){const p=P3(196,P*(9-r),2);const dv=r?S3.d[r]/4:0;
+  o+=`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="3.4" font-family="Roboto Mono" fill="${C.ink}">${r}<tspan fill="${r&&dv>.05?C.accent:'#9aa'}" dx="1.5">${r?(dv>.005?'+'+dv.toFixed(1):'·'):'fixed'}</tspan></text>`;}
+ const pb=P3(S3.s-13,-P/2-8,4*S3.mD-36);o+=`<text x="${(pb[0]-2).toFixed(1)}" y="${(pb[1]+6).toFixed(1)}" font-size="3.6" font-family="Roboto" fill="${C.ink}">multiplier body</text>`;
+ const pc=P3(S3.s+146,-P/2-8,-3);o+=`<text x="${(pc[0]-6).toFixed(1)}" y="${(pc[1]+6).toFixed(1)}" font-size="3.2" font-family="Roboto" fill="#6E6253">crosshead</text>`;
+ const pr=P3(205,9*P+2,8);o+=`<text x="${(pr[0]-10).toFixed(1)}" y="${(pr[1]-5).toFixed(1)}" font-size="3.2" font-family="Roboto Mono" fill="#7D8691">rack · teeth</text>`;
+ // axis triad
+ const O=[bb[0]+14,bb[1]+bb[3]-10];const ax=[[1,0,0,'X',C.accent],[0,1,0,'Y',C.tens],[0,0,1,'Z',C.brass]];
+ for(const a of ax){const p=P3(a[0]*12,a[1]*12,a[2]*12);o+=`<line x1="${O[0]}" y1="${O[1]}" x2="${(O[0]+p[0]).toFixed(1)}" y2="${(O[1]+p[1]).toFixed(1)}" stroke="${a[4]}" stroke-width=".7"/><text x="${(O[0]+p[0]*1.25).toFixed(1)}" y="${(O[1]+p[1]*1.25+1.2).toFixed(1)}" font-size="3.6" font-family="Roboto Mono" fill="${a[4]}" text-anchor="middle">${a[3]}</text>`;}
+ svg.innerHTML=o;
+ // readout
+ const al=alignedTable(S3.lat);
+ $('#strv').textContent=S3.s.toFixed(1)+' mm';$('#str3').value=S3.s;
+ const tgt=[...Array(9)].map((_,i)=>val(i+1,S3.m,S3.table));
+ $('#ro3').textContent=`m = ${S3.m}, ${S3.table} table → target teeth, racks 1…9:  ${tgt.join('  ')}\n`+
+  `current state: stroke ${S3.s.toFixed(1)} mm, ${al?al+' plates on racks':'body shifting in Y'}; displacement (teeth): ${[...Array(9)].map((_,i)=>(S3.d[i+1]/4).toFixed(1)).join(' ')}`;
+}
+
+/* ---------- controls Fig 1 ---------- */
+(function(){const L=$('#lev3');for(let m=1;m<=9;m++){const b=document.createElement('button');b.textContent=m;b.dataset.m=m;L.appendChild(b);}
+ L.addEventListener('click',e=>{const m=+e.target.dataset.m;if(!m)return;setM(m);});
+ $('#tab3').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;pause3();S3.table=t;S3.latT=t==='tens'?1:0;S3.s=0;S3.d.fill(0);syncBtns();dirty();});
+ $('#str3').addEventListener('input',e=>{pause3();if(Math.abs(S3.lat-S3.latT)>.01){S3.lat=S3.latT;}S3.mD=S3.m;S3.s=+e.target.value;stepRacks(S3,S3.m,S3.lat,S3.s);dirty();});
+ $('#exp3').addEventListener('input',e=>{S3.e=+e.target.value;dirty();});
+ $('#play3').addEventListener('click',()=>{S3.play=!S3.play;if(S3.play){S3.th=0;S3.s=0;S3.d.fill(0);}syncBtns();dirty();});
+})();
+function pause3(){S3.play=false;syncBtns();}
+function setM(m){S3.m=m;S3.s=0;S3.d.fill(0);if(S3.play)S3.th=0;syncBtns();dirty();}
+function syncBtns(){document.querySelectorAll('#lev3 button').forEach(b=>b.classList.toggle('on',+b.dataset.m===S3.m));
+ document.querySelectorAll('#tab3 button').forEach(b=>b.classList.toggle('on',b.dataset.t===S3.table));
+ $('#play3').textContent=S3.play?'❚❚ Pause crank':'▶ Run crank cycle';
+ renderTable();renderProf();renderLift();}
+
+/* ---------- §1 table + profile ---------- */
+function renderTable(){let h='<tr><th>m \\ r</th>'+[...Array(9)].map((_,i)=>`<th>${i+1}</th>`).join('')+'</tr>';
+ for(let m=1;m<=9;m++){h+=`<tr><th>${m}</th>`;for(let r=1;r<=9;r++){const cl=(r===R1&&m===S3.m)?'sel':(r===R1?'col':(m===S3.m?'row':''));
+  h+=`<td class="${cl}" data-r="${r}" data-m="${m}"><span class="t">${T(r,m)}</span>|<span class="u">${U(r,m)}</span></td>`;}h+='</tr>';}
+ $('#mt').innerHTML=h;}
+let R1=7;
+$('#mt').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;R1=+td.dataset.r;setM(+td.dataset.m);});
+function renderProf(){const r=R1,m=S3.m,k=5.2,rowH=4*k,top=34;let o='';
+ $('#profT').textContent=`Rack ${r}: the two plates encoding ${r} × m`;
+ const panels=[['units',18,C.brass,C.brassL],['tens',348,C.tens,C.tensL]];
+ for(const [t,x0,c,cl] of panels){
+  o+=`<text x="${x0}" y="20" font-size="14" font-family="Roboto Mono" fill="${c}" font-weight="500">${t} plate</text>`;
+  o+=`<rect x="${x0-14}" y="${top}" width="14" height="${9*rowH}" fill="${C.block}"/>`;
+  for(let q=1;q<=9;q++){const v=val(r,q,t),y=top+(q-1)*rowH;const on=q===m;
+   o+=`<text x="${x0-20}" y="${y+rowH/2+4}" font-size="11" text-anchor="end" font-family="Roboto Mono" fill="${on?C.ink:'#9aa'}">${q}</text>`;
+   if(v)o+=`<rect x="${x0}" y="${y+1}" width="${4*v*k}" height="${rowH-2}" fill="${on?cl:c}" opacity="${on?1:.8}" stroke="${shade(c,.6)}" stroke-width=".6"/>`;
+   o+=`<text x="${x0+4*v*k+5}" y="${y+rowH/2+4}" font-size="11" font-family="Roboto Mono" fill="${on?C.ink:'#9aa'}">${v}</text>`;}
+  const v=val(r,m,t),y=top+(m-1)*rowH,xn=x0+42*k;
+  o+=`<line x1="${xn}" x2="${xn}" y1="${top-4}" y2="${top+9*rowH+4}" stroke="#bbb" stroke-dasharray="3 3"/>`;
+  o+=`<rect x="${xn}" y="${y+2}" width="58" height="${rowH-4}" fill="${C.rack}"/><rect x="${xn+28}" y="${y-8}" width="30" height="${rowH+16}" fill="${C.rack}"/>`;
+  if(v<10.5){const xa=x0+4*v*k+14;o+=`<line x1="${xa}" x2="${xn-1}" y1="${y+rowH/2}" y2="${y+rowH/2}" stroke="${C.accent}" stroke-width="1.6" marker-start="url(#pa)" marker-end="url(#pa)"/>`;}
+  o+=`<text x="${x0}" y="${top+9*rowH+22}" font-size="12" font-family="Roboto Mono" fill="${C.ink}">row ${m}: v = ${v}</text>`;
+  o+=`<text x="${x0}" y="${top+9*rowH+40}" font-size="12" font-family="Roboto Mono" fill="${C.accent}">gap ${42-4*v} mm → push ${4*v} mm</text>`;}
+ o='<defs><marker id="pa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#A8432A"/></marker></defs>'+o;
+ o+=`<text x="${18+42*k+2}" y="${top-8}" font-size="10" font-family="Roboto Mono" fill="#999">rack nose, home</text>`;
+ const svg=$('#prof');svg.setAttribute('viewBox',`-30 0 690 ${top+9*rowH+50}`);svg.innerHTML=o;}
+
+/* ---------- §2 lift schematic ---------- */
+function renderLift(){const m=S3.m,k=2.4,lift=4*m*k;let o='';
+ const gx=250,gy=150,gr=18.5*k;const ang=(4*m)/18.5; // rad
+ // frame / ground
+ o+=`<line x1="20" y1="268" x2="420" y2="268" stroke="#bbb"/>`;
+ // body + carrier moving up
+ const by=200-lift;
+ o+=`<rect x="70" y="${by-86}" width="120" height="86" fill="${C.block}" rx="2"/>`;
+ for(let q=1;q<=9;q++){const y=by-86+ (q-1)*9.5+2;o+=`<rect x="40" y="${y}" width="30" height="7" fill="${q===m?C.brassL:C.brass}" opacity="${q===m?1:.55}"/>`;}
+ o+=`<text x="130" y="${by-40}" text-anchor="middle" font-size="12" fill="#fff" font-family="Roboto">body + carrier</text><text x="130" y="${by-25}" text-anchor="middle" font-size="11" fill="#F5E6C4" font-family="Roboto Mono">≈ 0.7 kg</text>`;
+ // rear rack (vertical) on carrier rear face
+ const rx=gx-gr-8;o+=`<rect x="${rx}" y="${by-110}" width="8" height="150" fill="${C.rack}"/>`;
+ for(let y=by-108;y<by+40;y+=6)o+=`<rect x="${rx+8}" y="${y}" width="3" height="3" fill="${C.rack}"/>`;
+ o+=`<line x1="190" y1="${by-60}" x2="${rx}" y2="${by-60}" stroke="${C.block}" stroke-width="5"/>`;
+ // gear
+ o+=`<g transform="rotate(${(ang/deg).toFixed(1)} ${gx} ${gy})"><circle cx="${gx}" cy="${gy}" r="${gr}" fill="#D9C79F" stroke="${C.block}" stroke-width="1.5"/>`;
+ for(let i=0;i<28;i++){const a=i/28*2*Math.PI;o+=`<line x1="${gx+gr*Math.cos(a)}" y1="${gy+gr*Math.sin(a)}" x2="${gx+(gr+4)*Math.cos(a)}" y2="${gy+(gr+4)*Math.sin(a)}" stroke="${C.block}" stroke-width="2.4"/>`;}
+ let sp='';for(let i=0;i<=200;i++){const t=i/200,a=t*8*Math.PI,rr=4+t*(gr-10);sp+=(i?'L':'M')+(gx+rr*Math.cos(a)).toFixed(1)+','+(gy+rr*Math.sin(a)).toFixed(1);}
+ o+=`<path d="${sp}" fill="none" stroke="${C.accent}" stroke-width="1.3"/></g>`;
+ o+=`<circle cx="${gx}" cy="${gy}" r="3" fill="${C.ink}"/>`;
+ o+=`<text x="${gx+gr+10}" y="${gy-24}" font-size="12" font-family="Roboto" fill="${C.ink}">Ø37 mm gear pair</text><text x="${gx+gr+10}" y="${gy-8}" font-size="12" font-family="Roboto" fill="${C.accent}">clock spring</text>`;
+ o+=`<text x="${gx+gr+10}" y="${gy+10}" font-size="11.5" font-family="Roboto Mono" fill="${C.ink2||'#4A535E'}">θ = ${(ang/deg).toFixed(0)}°</text>`;
+ // weight arrow
+ o+=`<line x1="130" y1="${by+6}" x2="130" y2="${by+44}" stroke="${C.ink}" stroke-width="2" marker-end="url(#ah)"/><text x="138" y="${by+40}" font-size="12" font-family="Roboto Mono">W</text>`;
+ // lever dial
+ const lx=355,ly=250,lr=48;o+=`<path d="M${lx+lr*Math.cos(-150*deg)},${ly+lr*Math.sin(-150*deg)} A${lr},${lr} 0 0 1 ${lx+lr*Math.cos(-90*deg)},${ly+lr*Math.sin(-90*deg)}" fill="none" stroke="#bbb"/>`;
+ for(let i=0;i<=9;i++){const a=(-150+i*60/9)*deg;o+=`<line x1="${lx+(lr-4)*Math.cos(a)}" y1="${ly+(lr-4)*Math.sin(a)}" x2="${lx+(lr+4)*Math.cos(a)}" y2="${ly+(lr+4)*Math.sin(a)}" stroke="#999"/><text x="${lx+(lr+13)*Math.cos(a)}" y="${ly+(lr+13)*Math.sin(a)+4}" font-size="10" text-anchor="middle" font-family="Roboto Mono" fill="${i===m?C.ink:'#aaa'}">${i}</text>`;}
+ const a=(-150+m*60/9)*deg;o+=`<line x1="${lx}" y1="${ly}" x2="${lx+lr*Math.cos(a)}" y2="${ly+lr*Math.sin(a)}" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="5" fill="${C.ink}"/>`;
+ o+=`<text x="${lx-60}" y="${ly+12}" font-size="11" font-family="Roboto" fill="#7D8691">lever, ≈60°</text>`;
+ o+=`<text x="22" y="22" font-size="12" font-family="Roboto Mono" fill="${C.ink}">lift = ${4*m} mm (row ${m})</text>`;
+ o='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1E242B"/></marker></defs>'+o;
+ const svg=$('#lift');svg.setAttribute('viewBox','0 0 430 290');svg.innerHTML=o;}
+
+/* ---------- §3 chart ---------- */
+function renderChart(){const m=S3.m,t=S3.table;const W=640,H=330,x0=58,y0=290,sx=(W-150)/42,sy=(y0-24)/36;let o='';
+ $('#chT').textContent=`m = ${m}, ${t} table`;
+ for(let k=0;k<=9;k++){const y=y0-k*4*sy;o+=`<line x1="${x0}" x2="${x0+42*sx}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${x0-8}" y="${y+4}" text-anchor="end" font-size="11" font-family="Roboto Mono" fill="#999">${k}</text>`;}
+ for(let s=0;s<=42;s+=6){const x=x0+s*sx;o+=`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y0+5}" stroke="#999"/><text x="${x}" y="${y0+18}" text-anchor="middle" font-size="11" font-family="Roboto Mono" fill="#999">${s}</text>`;}
+ o+=`<rect x="${x0}" y="${y0-36*sy}" width="${6*sx}" height="${36*sy}" fill="#F3EEE4"/><text x="${x0+3*sx}" y="${y0-36*sy+14}" text-anchor="middle" font-size="10" font-family="Roboto Mono" fill="#999">clearance</text>`;
+ o+=`<text x="${x0+21*sx}" y="${H-2}" text-anchor="middle" font-size="12" font-family="Roboto">body stroke s (mm)</text><text transform="translate(16 ${y0-18*sy}) rotate(-90)" text-anchor="middle" font-size="12" font-family="Roboto">rack displacement (teeth)</text>`;
+ const base=t==='units'?C.brass:C.tens;
+ const labs=[];
+ for(let r=1;r<=9;r++){const v=val(r,m,t);const c=mix(base,'#000000',(r-1)/14);const sc=42-4*v;
+  const f=s=>Math.max(0,s-sc);
+  o+=`<polyline points="${x0},${y0} ${x0+sc*sx},${y0} ${x0+42*sx},${y0-4*v*sy}" fill="none" stroke="${c}" stroke-width="2"/>`;
+  if(v)o+=`<polyline points="${x0+42*sx},${y0-4*v*sy} ${x0+4*v*sx},${y0-4*v*sy} ${x0},${y0}" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>`;
+  labs.push([v,r,c]);}
+ // group end labels by v
+ const byV={};for(const [v,r,c] of labs)(byV[v]=byV[v]||[]).push(r);
+ for(const v in byV){o+=`<text x="${x0+42*sx+8}" y="${y0-4*v*sy+4}" font-size="11.5" font-family="Roboto Mono" fill="${C.ink}">r=${byV[v].join(',')} · ${v}</text>`;}
+ const xs=x0+S3.s*sx;o+=`<line x1="${xs}" x2="${xs}" y1="${y0}" y2="${y0-36*sy-4}" stroke="${C.accent}" stroke-width="1.5"/><text x="${xs+4}" y="${y0-36*sy+2}" font-size="11" font-family="Roboto Mono" fill="${C.accent}">s=${S3.s.toFixed(1)}</text>`;
+ const svg=$('#chart');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;}
+
+/* ---------- §4 simulator ---------- */
+const SIM={};
+function simInit(){const A=($('#inA').value.replace(/\D/g,'')||'0').slice(0,6),B=($('#inB').value.replace(/\D/g,'')||'0').slice(0,6);
+ $('#inA').value=A;$('#inB').value=B;
+ Object.assign(SIM,{A,B,a:[...Array(6)].map((_,i)=>+(A[A.length-1-i]||0)),mb:[...B].map(Number),n:B.length,t:0,th:0,
+  reg:new Array(14).fill(0),ctr:new Array(8).fill(0),play:false,done:false,log:[],stopAt:null});
+ renderPlan();renderTiming();simRead();$('#log').innerHTML='<span style="color:#999">Set the operands and turn the crank. The multiplier is entered from its highest digit.</span>';}
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function kOf(){if(SIM.done)return 0;const k=SIM.n-SIM.t;const th=SIM.th;return th<100?k:th<200?k-ease((th-100)/100):k-1;}
+function curM(){return SIM.done?0:SIM.mb[SIM.t];}
+function rackD(r){if(SIM.done)return 0;const th=SIM.th,m=curM(),t=th<180?'tens':'units',v=val(r,m,t),ph=th%180,s=sOf(th);
+ return ph<=90?Math.max(0,s-(42-4*v)):Math.min(4*v,s);}
+function resolve(){for(let j=0;j<13;j++)while(SIM.reg[j]>=10){SIM.reg[j]-=10;SIM.reg[j+1]++;}}
+function regVal(){let v=0n;for(let j=13;j>=0;j--)v=v*10n+BigInt(SIM.reg[j]);return v;}
+function addLog(h){SIM.log.push(h);$('#log').innerHTML=SIM.log.join('<br>');$('#log').scrollTop=1e6;}
+function event(a){const m=curM(),k=SIM.n-SIM.t;
+ if(a===90){let add=0n;SIM.a.forEach((d,i)=>{const v=T(d,m);SIM.reg[i+k]+=v;add+=BigInt(v)*10n**BigInt(i+k);});
+  addLog(`turn ${SIM.t+1}, lever m = ${m} · tens of ${SIM.A}×${m} at order ${k}: +${fmt(add)}`);}
+ if(a===155||a===335)resolve();
+ if(a===270){let add=0n;const kk=k-1;SIM.a.forEach((d,i)=>{const v=U(d,m);SIM.reg[i+kk]+=v;add+=BigInt(v)*10n**BigInt(i+kk);});SIM.ctr[kk]+=m;
+  addLog(`turn ${SIM.t+1}, lever m = ${m} · units of ${SIM.A}×${m} at order ${kk}: +${fmt(add)}   (carriage moved one place left)`);}
+}
+function advance(dth){if(SIM.done)return;let th=SIM.th,rem=dth;const evs=[90,155,180,270,335,360];
+ while(rem>1e-12&&!SIM.done){const nxt=evs.find(e=>e>th+1e-9);const step=Math.min(rem,nxt-th);th+=step;rem-=step;
+  if(nxt-th<1e-9){const stop=SIM.stopAt===nxt;
+   if(nxt===360){SIM.t++;th=0;if(SIM.t>=SIM.n){SIM.done=true;SIM.play=false;
+     const ok=regVal()===BigInt(SIM.A)*BigInt(SIM.B);addLog(`<span class="ok">done: ${fmt(regVal())} ${ok?'= '+SIM.A+' × '+SIM.B+' ✓':'(mismatch)'}</span> · ${SIM.n} crank turn${SIM.n>1?'s':''}`);}}
+   else event(nxt);
+   if(stop){SIM.play=false;SIM.stopAt=null;break;}}}
+ SIM.th=th;}
+function simRead(){$('#accR').textContent=fmt(regVal());let c=0;for(let j=7;j>=0;j--)c=c*10+SIM.ctr[j];$('#ctrR').textContent=fmt(c);
+ const th=SIM.th;$('#simState').textContent=SIM.done?'complete':`turn ${SIM.t+1} of ${SIM.n} · lever ${curM()} · crank ${th.toFixed(0)}° · ${th<180?'tens':'units'} pass`;
+ $('#simPlay').textContent=SIM.play?'❚❚ Pause':'▶ Turn crank';}
+function renderPlan(){const W=1240,H=560,sx=3.2,ry0=206,rp=30,p=52,x0=860,bx0=90;let o='';
+ const th=SIM.th,s=SIM.done?0:sOf(th),lat=SIM.done?.5:latOf(th),k=kOf(),m=curM();
+ const oy=lat*rp/2;const bx=bx0+s*sx;const yR=r=>ry0+r*rp;
+ // crank
+ const cx=100,cy=78,cr=40;o+=`<circle cx="${cx}" cy="${cy}" r="${cr}" fill="none" stroke="#ccc" stroke-width="2"/>`;
+ const ca=(th-90)*deg;o+=`<line x1="${cx}" y1="${cy}" x2="${cx+cr*Math.cos(ca)}" y2="${cy+cr*Math.sin(ca)}" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/><circle cx="${cx+cr*Math.cos(ca)}" cy="${cy+cr*Math.sin(ca)}" r="7" fill="${C.accent}"/><circle cx="${cx}" cy="${cy}" r="4" fill="${C.ink}"/>`;
+ o+=`<text x="${cx}" y="${cy+cr+20}" text-anchor="middle" font-size="13" font-family="Roboto Mono" fill="${C.ink}">crank ${th.toFixed(0)}°</text>`;
+ // racks
+ for(let r=0;r<=9;r++){const d=r?rackD(r):0,y=yR(r),xn=bx0+42*sx+d*sx;
+  o+=`<rect x="${xn}" y="${y-4}" width="${W-xn}" height="8" fill="${r?C.rack:C.rack0}"/>`;
+  o+=`<rect x="${xn}" y="${y-2}" width="12" height="4" fill="${shade(r?C.rack:C.rack0,.8)}"/>`;
+  for(let x=xn+40+(0);x<W;x+=4*sx*2)o+=`<line x1="${x}" x2="${x}" y1="${y-4}" y2="${y+4}" stroke="${shade(C.rack,.7)}" stroke-width="1"/>`;
+  o+=`<text x="${W-6}" y="${y-7}" text-anchor="end" font-size="12" font-family="Roboto Mono" fill="${C.ink}">${r}${r&&d>.05?' +'+(d/4).toFixed(1):''}</text>`;}
+ o+=`<text x="${bx0+42*sx+4}" y="${ry0-16}" font-size="12" font-family="Roboto" fill="#7D8691">rack noses (home)</text>`;
+ // body
+ const tbl=lat>.98?'tens':lat<.02?'units':null;
+ o+=`<rect x="${bx-42}" y="${ry0-14+oy-rp/2}" width="42" height="${10*rp+6}" fill="${C.block}" rx="2"/>`;
+ for(let r=1;r<=9;r++)for(const t of ['units','tens']){const v=m?val(r,m,t):0;const y=yR(r)+(t==='tens'?-rp/2:0)+oy;const on=tbl===t;
+  const c=t==='units'?(on?C.brassL:C.brass):(on?C.tensL:C.tens);
+  if(v)o+=`<rect x="${bx}" y="${y-3}" width="${4*v*sx}" height="6" fill="${c}" opacity="${on?1:.45}" stroke="${shade(t==='units'?C.brass:C.tens,.6)}" stroke-width=".6"/>`;}
+ o+=`<text x="${bx-21}" y="${ry0+10*rp+18}" text-anchor="middle" font-size="12" font-family="Roboto" fill="${C.ink}">body · row ${m||'–'}</text>`;
+ o+=`<text x="${bx-21}" y="${ry0+10*rp+34}" text-anchor="middle" font-size="11" font-family="Roboto Mono" fill="${tbl==='tens'?C.tens:tbl==='units'?C.brass:'#999'}">${tbl||'shifting'}</text>`;
+ // carriage register
+ const ry=112;o+=`<defs><clipPath id="regclip"><rect x="0" y="${ry-24}" width="${W}" height="42"/></clipPath></defs>`;
+ const xj=j=>x0-(j-k)*p;
+ o+=`<rect x="${xj(13)-p/2+6}" y="${ry-30}" width="${14*p-12}" height="54" fill="#EFE7D6" stroke="#D8CBB0" rx="4"/>`;
+ o+=`<text x="${xj(13)-p/2+12}" y="${ry-34}" font-size="12" font-family="Roboto" fill="#7D8691">carriage · accumulator (moves left during multiplication)</text>`;
+ // live partials
+ const live={};const fwd=!SIM.done&&(th%180)<=90;const kInt=Math.round(k);
+ if(fwd&&Math.abs(k-kInt)<1e-6){SIM.a.forEach((d,i)=>{if(d>0)live[i+kInt]=rackD(d)/4;});}
+ let g='';const pend=new Array(15).fill(0);for(let j=0;j<13;j++)if(SIM.reg[j]>=10)pend[j+1]=1;
+ for(let j=0;j<13;j++){const x=xj(j);const f=SIM.reg[j]%10+(live[j]||0);const b=Math.floor(f),fr=f-b;
+  o+=`<rect x="${x-18}" y="${ry-22}" width="36" height="38" fill="#fff" stroke="${live[j]?C.accent:'#C9BDA3'}" stroke-width="${live[j]?2:1}" rx="3"/>`;
+  g+=`<text x="${x}" y="${ry+6-fr*30}" text-anchor="middle" font-size="22" font-family="Roboto Mono" fill="${C.ink}">${b%10}</text><text x="${x}" y="${ry+36-fr*30}" text-anchor="middle" font-size="22" font-family="Roboto Mono" fill="${C.ink}">${(b+1)%10}</text>`;
+  if(pend[j])o+=`<circle cx="${x+14}" cy="${ry-18}" r="4" fill="#D0342C"/>`;
+  o+=`<text x="${x}" y="${ry+30}" text-anchor="middle" font-size="9" font-family="Roboto Mono" fill="#A99">${j}</text>`;}
+ o+=`<g clip-path="url(#regclip)">${g}</g>`;
+ // cross-shafts + pinions
+ for(let i=0;i<6;i++){const x=x0-i*p,a=SIM.a[i];
+  o+=`<line x1="${x}" x2="${x}" y1="${ry+18}" y2="${yR(9)+12}" stroke="#55606B" stroke-width="3" opacity=".55"/>`;
+  const d=a?rackD(a):0,y=yR(a),rot=d/4*36;
+  o+=`<g transform="rotate(${rot.toFixed(1)} ${x} ${y})"><circle cx="${x}" cy="${y}" r="10" fill="${C.ink}"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y-10}" stroke="#fff" stroke-width="2"/></g>`;
+  o+=`<text x="${x}" y="${yR(9)+30}" text-anchor="middle" font-size="16" font-family="Roboto Mono" fill="${C.ink}">${a}</text>`;}
+ o+=`<text x="${x0-5.5*p}" y="${yR(9)+48}" font-size="12" font-family="Roboto" fill="#7D8691">multiplicand columns: pinion on rack a, one cross-shaft per column</text>`;
+ const svg=$('#plan');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;}
+function renderTiming(){const W=1240,x0=200,x1=1215,sx=(x1-x0)/360;const rows=[['frame stroke X',0],['table Y',1],['differential',2],['carry sweep',3],['carriage shift',4]];const rh=34,y0=40;let o='';
+ o+=`<rect x="${x0}" y="10" width="${180*sx}" height="22" fill="#EAF1F8"/><rect x="${x0+180*sx}" y="10" width="${180*sx}" height="22" fill="#F7EEDB"/>`;
+ o+=`<text x="${x0+90*sx}" y="26" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="${C.tens}">tens pass</text><text x="${x0+270*sx}" y="26" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="${C.brass}">units pass</text>`;
+ rows.forEach(([n,i])=>{const y=y0+i*rh;o+=`<text x="${x0-12}" y="${y+rh/2+4}" text-anchor="end" font-size="12" font-family="Roboto" fill="${C.ink}">${n}</text><line x1="${x0}" x2="${x1}" y1="${y+rh}" y2="${y+rh}" stroke="#eee"/>`;});
+ let pth='';for(let t=0;t<=360;t+=2){const y=y0+rh-4-sOf(t)/42*(rh-8);pth+=(t?'L':'M')+(x0+t*sx).toFixed(1)+','+y.toFixed(1);}o+=`<path d="${pth}" fill="none" stroke="${C.accent}" stroke-width="2"/>`;
+ let lp='';for(let t=0;t<=360;t+=2){const y=y0+rh+rh-6-latOf(t)*(rh-12);lp+=(t?'L':'M')+(x0+t*sx).toFixed(1)+','+y.toFixed(1);}o+=`<path d="${lp}" fill="none" stroke="${C.tens}" stroke-width="2"/>`;
+ o+=`<text x="${x1+4}" y="${y0+rh+10}" font-size="9" font-family="Roboto Mono" fill="${C.tens}">T</text><text x="${x1+4}" y="${y0+2*rh-4}" font-size="9" font-family="Roboto Mono" fill="${C.brass}">U</text>`;
+ const bar=(i,a,b,c)=>{o+=`<rect x="${x0+a*sx}" y="${y0+i*rh+9}" width="${(b-a)*sx}" height="${rh-18}" fill="${c}" rx="3"/>`;};
+ bar(2,20,90,'#7A8B99');bar(2,200,270,'#7A8B99');bar(3,100,155,'#D0342C');bar(3,280,335,'#D0342C');bar(4,100,200,C.brass);
+ for(let t=0;t<=360;t+=45)o+=`<text x="${x0+t*sx}" y="${y0+5*rh+16}" text-anchor="middle" font-size="11" font-family="Roboto Mono" fill="#999">${t}°</text>`;
+ o+=`<line id="tcur" x1="${x0}" x2="${x0}" y1="8" y2="${y0+5*rh+4}" stroke="${C.ink}" stroke-width="2"/>`;
+ const svg=$('#timing');svg.setAttribute('viewBox',`0 0 ${W} ${y0+5*rh+26}`);svg.innerHTML=o;}
+function moveCursor(){const x=200+SIM.th*(1015/360);const c=$('#tcur');if(c){c.setAttribute('x1',x);c.setAttribute('x2',x);}}
+$('#simPlay').onclick=()=>{if(SIM.done)simInit();SIM.play=!SIM.play;SIM.stopAt=null;simRead();};
+$('#simStep').onclick=()=>{if(SIM.done)simInit();SIM.stopAt=[90,180,270,360].find(a=>a>SIM.th+1e-6);SIM.play=true;simRead();};
+$('#simReset').onclick=simInit;
+$('#inA').onchange=simInit;$('#inB').onchange=simInit;
+$('#simSpd').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;SIM.speed=+v;document.querySelectorAll('#simSpd button').forEach(b=>b.classList.toggle('on',b===e.target));});
+
+/* ---------- loop ---------- */
+let D=true;function dirty(){D=true;}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ // Fig 1
+ if(S3.play){S3.th=(S3.th+dt*55)%360;S3.s=sOf(S3.th);S3.lat=latOf(S3.th);S3.table=S3.th<185&&S3.th>=10?'tens':(S3.th>=185&&S3.th<350?'units':S3.table);S3.mD=S3.m;
+  stepRacks(S3,S3.m,S3.lat,S3.s);D=true;}
+ else{if(Math.abs(S3.lat-S3.latT)>.001){S3.lat+=clamp(S3.latT-S3.lat,-dt*2.5,dt*2.5);D=true;}
+  if(Math.abs(S3.mD-S3.m)>.001){S3.mD+=clamp(S3.m-S3.mD,-dt*12,dt*12);D=true;}}
+ if(D){render3D();renderChart();const tb=document.querySelectorAll('#tab3 button');tb.forEach(b=>b.classList.toggle('on',b.dataset.t===S3.table));D=false;}
+ // sim
+ if(SIM.play){const before=SIM.t;advance(dt*60*(SIM.speed||1));
+  renderPlan();moveCursor();simRead();}
+ requestAnimationFrame(loop);}
+syncBtns();simInit();SIM.speed=1;requestAnimationFrame(loop);
+</script>
+</body>
+</html>

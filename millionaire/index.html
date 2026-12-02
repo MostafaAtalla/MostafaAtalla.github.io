@@ -183,6 +183,14 @@ section,header,.divider{scroll-margin-top:96px}
 .nav a{flex:none}
 #operate,#design,#mech{scroll-margin-top:172px}
 @media (max-width:760px){#operate,#design,#mech{scroll-margin-top:196px}}
+
+.stage.ex{background:#2C3035}
+.stage .num{color:var(--brassL)}
+.stage>.wrap>.note,.stage .two>div>.note{color:#CFCAC0;border-left-color:var(--brass)}
+.stage>.wrap>p a,.stage .note a{color:var(--brassL)}
+.stage .two>div>p,.stage .two>div>h3{color:#E2DED6}
+footer{border-top:1px solid #3a3326}
+footer{margin-top:0}
 </style>
 </head>
 <body>
@@ -278,7 +286,7 @@ section,header,.divider{scroll-margin-top:96px}
 
 
 <div class="divider dv3"><div class="wrap"><span class="dn">Explainers</span><span class="dt">How it works</span><span class="dd">the physics, figure by figure</span></div></div>
-<section id="mech"><div class="wrap">
+<section id="mech" class="stage ex"><div class="wrap">
  <div class="card">
   <div class="scroll"><svg id="iso" aria-label="Isometric view of the multiplier body and racks"></svg></div>
   <div class="ctl">
@@ -293,7 +301,7 @@ section,header,.divider{scroll-margin-top:96px}
  </div>
 </div></section>
 
-<section id="storage"><div class="wrap">
+<section id="storage" class="stage ex"><div class="wrap">
  <div class="num">§1 · Storage</div>
  <h2>The table, made solid</h2>
  <p>Each rack <i>r</i> = 1…9 faces a pair of vertical brass plates, one for the units and one for the tens of <i>r</i> × <i>m</i>. Along the plate's height, nine 4 mm rows correspond to the multiplier digit <i>m</i>; along its length, each row protrudes by its digit in steps of one rack tooth. The 9 × 9 table thus becomes eighteen stepped profiles. Rack 0 has no plate: it is fixed, and a column set to zero is locked by it.</p>
@@ -304,7 +312,7 @@ section,header,.divider{scroll-margin-top:96px}
  </div>
 </div></section>
 
-<section id="kinematics"><div class="wrap">
+<section id="kinematics" class="stage ex"><div class="wrap">
  <div class="num">§2 · Kinematics</div>
  <h2>Three translations, three jobs</h2>
  <p>The body is a single rigid part with three orthogonal translational degrees of freedom, each actuated by a different input and each active at a different time. Selection happens before the cycle; table switching and driving happen inside it.</p>
@@ -324,7 +332,7 @@ section,header,.divider{scroll-margin-top:96px}
  </div>
 </div></section>
 
-<section id="transduction"><div class="wrap">
+<section id="transduction" class="stage ex"><div class="wrap">
  <div class="num">§3 · Transduction</div>
  <h2>Digits become contact delays</h2>
  <p>Every plate travels the same 42 mm; only its arrival time differs. A row protruding <i>v</i> teeth closes the gap after 42 − 4<i>v</i> mm of stroke and then pushes its rack for the remaining 4<i>v</i> mm. The value is encoded as timing within one common stroke, so one crank produces nine different displacements at once. On the return, each rack stays put until the crosshead catches it at <i>s</i> = 4<i>v</i>; all arrive home together at <i>s</i> = 0, so the racks need no stops or springs of their own.</p>
@@ -332,7 +340,7 @@ section,header,.divider{scroll-margin-top:96px}
   <p class="cap">Figure 4. Rack displacement against body stroke for the lever and table set in Figure 1; the cursor follows its stroke. Solid: forward stroke. Dashed: return, set by the crosshead.</p></div>
 </div></section>
 
-<section id="system"><div class="wrap">
+<section id="system" class="stage ex"><div class="wrap">
  <div class="num">§4 · System</div>
  <h2>A full multiplication, turn by turn</h2>
  <p>Each multiplicand column has a cross-shaft above the racks. Setting a digit <i>a</i> slides that shaft's pinion onto rack <i>a</i>, so the rack's displacement turns the shaft and, through a bevel differential, the accumulator dial above it. One crank turn makes two strokes: tens, then units. Between them the carriage moves one place left, so the tens land one order above the units. The multiplier is therefore taken from its highest digit down, one turn per digit.</p>
@@ -356,7 +364,7 @@ section,header,.divider{scroll-margin-top:96px}
  </div>
 </div></section>
 
-<section id="scope"><div class="wrap">
+<section id="scope" class="stage ex"><div class="wrap">
  <div class="num">§5 · Scope</div>
  <h2>What this schematic leaves out</h2>
  <p>The schematic keeps the multiplier body, the racks, the cross-shaft selection and the carriage shift, and abstracts the rest: the tens-carry mechanism (represented only by its timing window), the double differential that reverses the register drive for subtraction and disengages it for the return stroke, the overrun guard, the counter drive, the setting mechanism, and the Regulator that sequences division. Rack teeth, plate pitch, row height, stroke, clearance, Y shift and the timing angles follow the machine; the crank-to-frame law is drawn as a pure sinusoid.</p>

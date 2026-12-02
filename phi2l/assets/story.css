@@ -168,3 +168,92 @@ html { scroll-padding-top: 118px }
 @media (max-width: 600px) { .props { grid-template-columns: 1fr } .cmp { font-size: 13.5px } .cmp th, .cmp td { padding: 8px } }
 .end { font-size: 14px; color: var(--ink2) }
 .cmp.fund td:nth-child(2) { white-space: nowrap }
+
+/* =================== companion pages (teaching, CV, broader impact) =================== */
+.pg-teach { --ac: var(--c1); --at: var(--t1) } .pg-cv { --ac: var(--navy); --at: var(--navyt) } .pg-impact { --ac: var(--c3); --at: var(--t3) }
+.pg-teach .sec, .pg-cv .sec, .pg-impact .sec { --pc: var(--ac); --pt: var(--at) }
+.sbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule) }
+.sb-in { max-width: 1120px; margin: 0 auto; padding: 8px max(4vw, 16px) 7px; display: grid; grid-template-columns: minmax(170px, 260px) 1fr; gap: 6px 22px; align-items: center }
+.sb-t { display: flex; gap: 10px; align-items: center; font-size: 13.5px; line-height: 1.3; color: var(--ink); text-decoration: none }
+.sb-t .logo { width: 30px; height: 30px; flex: none }
+.sb-t small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ac); font-weight: 400 }
+.sb-chips { display: flex; flex-wrap: wrap; gap: 5px }
+.sb-chips a { font-size: 12px; line-height: 1; padding: 6px 9px; border-radius: 5px; text-decoration: none; color: var(--ink2); background: var(--card); border: 1px solid var(--rule); white-space: nowrap }
+.sb-chips a.x { border-style: dashed }
+.sb-chips a.on { color: var(--card); background: var(--ac); border-color: var(--ac) }
+.sb-chips a.x.on { color: var(--ac); background: var(--at); border: 1.5px dashed var(--ac) }
+@media (max-width: 900px) { .sb-in { grid-template-columns: 1fr; gap: 5px; padding-top: 6px } .sb-t { font-size: 12.5px } .sb-t .logo { width: 22px; height: 22px } .sb-t small { display: inline; margin-right: 6px } }
+@media (max-width: 560px) { .sb-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px } .sb-chips::-webkit-scrollbar { display: none } .sb-chips a { font-size: 11.5px; padding: 5px 7px } }
+.kick { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ac, var(--navy)); font-weight: 400; margin-top: 22px }
+.intro .kick + h1 { margin-top: 8px }
+.ovg { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 20px }
+.ovg a { display: block; padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--ink); font-size: 14.5px; line-height: 1.45; border: 1px solid var(--rule); background: var(--card); box-shadow: inset 0 3px 0 var(--ac) }
+.ovg a.x { background: var(--at); box-shadow: none; border: 1.5px dashed color-mix(in srgb, var(--ac) 55%, transparent) }
+.ovg a .k { display: block; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ac); margin-bottom: 4px; font-weight: 400 }
+.ovg a em { display: block; margin-top: 4px; font-style: normal; font-size: 13px; color: var(--ink2) }
+.ovg a b { font-weight: 300; font-size: 26px; color: var(--ac); display: block; line-height: 1.1 }
+.lead2 { font-size: 18px; line-height: 1.6; color: var(--ink); max-width: 64ch }
+@media (max-width: 640px) { .lead2 { font-size: 17px } }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px }
+.cards.two { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) }
+.cd { border: 1px solid var(--rule); border-radius: 8px; background: var(--card); padding: 14px 16px; display: grid; gap: 6px; align-content: start }
+.nxt .cd { border-style: dashed; border-color: color-mix(in srgb, var(--ac) 45%, transparent) }
+.cd h3 { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.3; color: var(--ink) }
+.cd p { font-size: 14.5px; line-height: 1.55; color: var(--ink2) }
+.cd .n { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ac); font-weight: 400 }
+.cd .meta { font-size: 12.5px; color: var(--ink3) }
+.cd .out { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px }
+.cd .out span, .cd .out a { font-size: 11.5px; padding: 2px 7px; border-radius: 4px; background: var(--at); color: var(--ac); text-decoration: none; border: 1px solid color-mix(in srgb, var(--ac) 30%, transparent) }
+.cd.dim { background: transparent }
+.cd.ph { padding: 0; overflow: hidden }
+.cd.ph .img { aspect-ratio: 16 / 10; background: #fff; position: relative; border-bottom: 1px solid var(--rule) }
+.cd.ph .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.cd.ph .img.fit img { object-fit: contain; padding: 6px }
+.cd.ph .bd { padding: 12px 14px 14px; display: grid; gap: 6px }
+.vid { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; background: var(--card); overflow: hidden }
+.vid img { width: 150px; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #222 }
+.vid span { font-size: 14px; line-height: 1.4; padding: 8px 12px 8px 0 } .vid small { display: block; color: var(--ink3); font-size: 12px }
+.list { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule) }
+.list li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 1.5 }
+.list li .y { color: var(--ink3); font-size: 13.5px }
+.list li small { display: block; color: var(--ink2); font-size: 13.5px; margin-top: 2px }
+@media (max-width: 560px) { .list li { grid-template-columns: 1fr; gap: 2px } }
+/* CV timeline */
+.tl { display: grid; gap: 10px }
+.tl-axis, .tl-lane { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center }
+.tl-lane > span { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink3) }
+.tl-track { position: relative; height: 46px; border-radius: 6px; background: var(--bg2) }
+.tl-bar { position: absolute; top: 6px; bottom: 6px; border-radius: 4px; padding: 3px 7px; font-size: 11.5px; line-height: 1.25; overflow: hidden; color: var(--ink); background: var(--card); border: 1px solid var(--rule); box-shadow: inset 3px 0 0 var(--bc, var(--navy)) }
+.tl-bar small { display: block; color: var(--ink3); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.tl-bar.next { border: 1.5px dashed var(--navy); background: var(--navyt); box-shadow: none }
+.tl-ticks { position: relative; height: 18px }
+.tl-ticks span { position: absolute; transform: translateX(-50%); font-size: 11.5px; color: var(--ink3) }
+@media (max-width: 760px) { .tl-wide { display: none } }
+@media (min-width: 761px) { .tl-narrow { display: none } }
+.filt { display: flex; flex-wrap: wrap; gap: 6px }
+.filt button { font: 400 12.5px var(--sans); padding: 6px 10px; border-radius: 5px; border: 1px solid var(--rule); background: var(--card); color: var(--ink2); cursor: pointer }
+.filt button[aria-pressed=true] { background: var(--ac); color: var(--card); border-color: var(--ac) }
+.pubs { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule) }
+.pubs li { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 44px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.5 }
+.pubs li .id { font-size: 12px; color: var(--ac); padding-top: 2px; font-weight: 400 }
+.pubs li .ti { color: var(--ink); font-weight: 400 }
+.pubs li .au { color: var(--ink2); font-size: 13.5px } .pubs li .au u { text-decoration: none; color: var(--ink); font-weight: 400 }
+.pubs li .ve { color: var(--ink2); font-size: 13.5px; font-style: italic }
+.pubs li .st { font-size: 12px; color: var(--c1); margin-left: 6px; font-style: normal }
+.pubs li[hidden] { display: none }
+/* teaching lab game */
+.game-res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+.game-res div { padding: 8px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--rule); font-size: 13px; color: var(--ink2) }
+.game-res b { display: block; font-size: 20px; font-weight: 300; color: var(--ac) }
+.reveal { padding: 12px 16px; border-left: 2px solid var(--ac); background: var(--card); border-radius: 0 8px 8px 0; font-size: 15px }
+.reveal[hidden] { display: none }
+.qr-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px }
+details.more { border-top: 1px solid var(--rule); padding-top: 8px }
+details.more summary { cursor: pointer; font-size: 15px; font-weight: 400; color: var(--ac, var(--navy)); padding: 4px 0 8px; list-style-position: inside }
+details.more[open] summary { margin-bottom: 4px }
+.ctl[hidden] { display: none }
+.sb-chips a { flex: none }
+.tl-bar { overflow: visible; white-space: nowrap } .tl-bar small { overflow: visible }
+.pubs li a.ti { text-decoration: none; color: var(--navy) } .pubs li a.ti:hover { text-decoration: underline }
+.cards.three { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) }
+.sb-t span { min-width: 0 } @media (max-width: 900px) { .sb-t > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis } }

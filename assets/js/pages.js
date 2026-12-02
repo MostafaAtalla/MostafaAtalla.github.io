@@ -154,7 +154,7 @@
     const dials = [
       { n: cnt("journal") + cnt("conference"), l: "Papers", sub: `${cnt("journal")} journal · ${cnt("conference")} conference`, href: "publications.html", c: "#7FB2F0", max: 20 },
       { n: cnt("patent"), l: "Patents", sub: "NL and US, granted", href: "publications.html#patent", c: "#5ED1C8", max: 4 },
-      { n: awardsN, l: "Awards", sub: `plus ${grantsN} grants and scholarships`, href: "awards.html", c: "#FF8A65", max: 10 },
+      { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#FF8A65", max: 10 },
       { n: sup.length, l: "MSc theses", sub: `${withPaper} led to publications`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 },
       { n: S.series.reduce((a, s) => a + s.videos.length, 0), l: "Videos", sub: "talks and course sessions", href: "studio.html", c: "#F48FA8", max: 15 }
     ];
@@ -553,7 +553,8 @@
     let kind = "all", year = null;
     const chips = $("#aw-chips"), yrs = $("#aw-years");
     const KL = { all: "All", award: "Awards", grant: "Grants & scholarships" };
-    chips.innerHTML = Object.entries(KL).map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === "all"}">${l}<span class="count">${k === "all" ? list.length : list.filter((a) => a.kind === k).length}</span></button>`).join("");
+    chips.innerHTML = Object.entries(KL).filter(([k]) => k === "all" || list.some((a) => a.kind === k)).map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === "all"}">${l}<span class="count">${k === "all" ? list.length : list.filter((a) => a.kind === k).length}</span></button>`).join("");
+    chips.hidden = new Set(list.map((a) => a.kind)).size < 2;
     const years = [...new Set(list.map((a) => a.year))].sort((a, b) => b - a);
     yrs.innerHTML = years.map((y) => `<button class="yr" data-y="${y}" aria-pressed="false"><span class="yr-dot"></span>${y}<span class="yr-n">${list.filter((a) => a.year === y).length}</span></button>`).join("");
     const render = () => {

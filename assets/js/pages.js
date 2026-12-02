@@ -225,7 +225,7 @@
   // ---------- the Lab promo band (home + research): live mini versions of every game ----------
   function labPromo() {
     const el = $("#lab-promo"), L = S.lab; if (!el || !L) return;
-    const cite = (i) => { const p = S.publications[i]; return p ? `${(p.venue || "").split(",")[0].replace(/^Proceedings of /, "").replace(/^\d{4} /, "")} ${p.year}` : ""; };
+    const cite = (i) => { const p = pubById[i]; return p ? `${(p.venue || "").split(",")[0].replace(/^Proceedings of /, "").replace(/^\d{4} /, "")} ${p.year}` : ""; };
     el.innerHTML = `<div class="lp-grid">${L.games.filter((g) => g.kind !== "tutorial").map((g) => `<article class="lp-card">
         <div class="lp-stage"><canvas class="lp-canvas" data-game="${g.id}" aria-label="Live preview: ${esc(g.title)}"></canvas><span class="lp-state"></span><button class="lp-toggle" type="button" data-for="${g.id}">⇄ Switch</button></div>
         <div class="lp-body"><span class="lp-k">Game ${g.n} · ${esc(g.verb)}</span><h3>${esc(g.title)}</h3><p>${esc(g.hook)}</p>
@@ -394,7 +394,7 @@
     if (VM && $("#talks")) {
       const V = venues.map((p) => { const items = S.talks.filter((t) => placeOf(t) === p); return { ...p, items, award: items.some((t) => t.award), pt: VM.pts[p.id] }; }).filter((p) => p.pt && p.items.length);
       const starPts = (r) => Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; return `${(rr * Math.cos(a)).toFixed(1)},${(rr * Math.sin(a)).toFixed(1)}`; }).join(" ");
-      const LB = { delft: [-14, -8, "end"], egmond: [12, -6], ghent: [-12, 14, "end"], eindhoven: [14, 10], london: [-14, 5, "end"], lyon: [-16, 6, "end"], lausanne: [14, 5], venice: [14, 5], vienna: [14, 5], lisbon: [16, 5], sandiego: [12, 14], lasvegas: [12, -6] };
+      const LB = { delft: [-14, -8, "end"], egmond: [12, -6], ghent: [-13, 3, "end"], lille: [-12, 16, "end"], leuven: [12, 17], twente: [12, -3], eindhoven: [14, 8], london: [-14, 5, "end"], lyon: [-16, 6, "end"], lausanne: [14, 5], venice: [14, 5], vienna: [14, 5], lisbon: [16, 5], sandiego: [12, 14], lasvegas: [12, -6] };
       const online = S.talks.filter((t) => /online/i.test(t.venue)), awards = S.talks.filter((t) => t.award).length;
       const I = VM.inset;
       ($("#vmap-holder") || $("#talks")).insertAdjacentHTML($("#vmap-holder") ? "afterbegin" : "beforebegin", `<div class="vmap" id="vmap">

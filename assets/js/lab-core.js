@@ -23,7 +23,7 @@
   const fnHTML = (g) => `<span class="lp-k">Modelled vs illustrative</span><p class="fn-h">Modelled physics</p><ul class="fn-l">${(g.model || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="fn-h">Illustrative only</p><ul class="fn-l il">${(g.illus || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const fnShort = (g) => `<details class="lg-fn" onclick="event.stopPropagation()"><summary>What's modelled, what's illustrative</summary><p><b>Modelled:</b> ${esc((g.model || []).join("; "))}.</p><p><b>Illustrative:</b> ${esc((g.illus || []).join("; "))}.</p></details>`;
   window.LabFootnote = fnShort;
-  const cite = (i) => { const p = S.publications[i]; if (!p) return ""; const v = (p.venue || "").split(",")[0].replace(/^Proceedings of /, ""); const href = p.doi ? (p.doi.startsWith("http") ? p.doi : "https://doi.org/" + p.doi) : p.url || "publications.html";
+  const cite = (i) => { const p = S.publications.find((q) => q.id === i); if (!p) return ""; const v = (p.venue || "").split(",")[0].replace(/^Proceedings of /, ""); const href = p.doi ? (p.doi.startsWith("http") ? p.doi : "https://doi.org/" + p.doi) : p.url || "publications.html";
     return `<li><a href="${esc(href)}" target="_blank" rel="noopener">${esc(p.title)}</a><span>${esc(v)}, ${p.year}</span></li>`; };
 
   // ---------- the game cards at the top of the page ----------

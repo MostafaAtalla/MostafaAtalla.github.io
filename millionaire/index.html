@@ -148,6 +148,14 @@ input[type=range]{accent-color:var(--brass)}
 .nb{white-space:nowrap}.scrollhint{display:none;font:400 12px var(--mono);color:var(--ink3);margin:4px 2px 0}
 @media (max-width:760px){.scrollhint{display:block}table.mt td{min-width:30px;padding:3px 3px;font-size:13px}table.mt th{padding:3px 2px}
  .card{padding:12px}.ctl{gap:12px 16px}.au .ph,.au .ini{width:54px;height:54px}.insights .card,.dof p{font-size:15.5px}}
+
+.byline{flex-direction:column;gap:14px}
+#operate,#design{background:linear-gradient(180deg,#1E1A14 0%,#16130E 100%);color:#E4DDCF;border-top:1px solid #3a3326;border-bottom:1px solid #3a3326}
+#operate h2,#design h2,#design h3{color:#FBF6EC}
+#operate>.wrap>p,#design>.wrap>p{color:#CFC7B8}
+#operate .num,#design .num{color:var(--brassL)}
+#operate .card,#design .card{color:var(--ink);border-color:#3a3326;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#design + section{border-top:0}
 </style>
 </head>
 <body>
@@ -160,8 +168,9 @@ input[type=range]{accent-color:var(--brass)}
  <div class="eq">Δ<i>x</i><sub><i>r</i></sub> = 4 mm · digit(<i>r</i> × <i>m</i>)&emsp;<span style="font-size:.7em;color:var(--ink3)">rack <i>r</i>, multiplier digit <i>m</i>, one tooth = 4 mm</span></div>
  <p class="fine">Everything on this page is drawn and animated live from that relation and the machine's published dimensions; nothing is pre-rendered.</p>
  <div class="byline">
-  <div class="au"><img class="ph" src="mostafa.jpg" alt="Mostafa A. Atalla" width="62" height="62"><div><div class="nm">Mostafa A. Atalla, PhD</div><div class="af">TU Delft</div></div></div>
   <div class="au"><img class="ph" src="paul.jpg" alt="Paul Breedveld" width="62" height="62" onerror="this.outerHTML='&lt;div class=&quot;ini&quot; aria-hidden=&quot;true&quot;&gt;PB&lt;/div&gt;'"><div><div class="nm">Prof. dr. ir. Paul Breedveld</div><div class="af">Medical Instruments &amp; Bio-Inspired Technology, TU Delft</div></div></div>
+  <div class="au"><img class="ph" src="mostafa.jpg" alt="Mostafa A. Atalla" width="62" height="62"><div><div class="nm">Mostafa A. Atalla, PhD</div><div class="af">TU Delft</div></div></div>
+ </div>
  </div>
 </div></header>
 

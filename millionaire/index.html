@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
+<script>try{var t=localStorage.getItem("mil-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -191,11 +192,44 @@ section,header,.divider{scroll-margin-top:96px}
 .stage .two>div>p,.stage .two>div>h3{color:#E2DED6}
 footer{border-top:1px solid #3a3326}
 footer{margin-top:0}
+
+/* theme switch */
+.thm{order:2;display:inline-flex;align-items:center;gap:7px;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#E9E2D4;background:transparent;border:1px solid #5a503f;border-radius:16px;padding:5px 11px;cursor:pointer}
+.thm .i{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,#F6F1E6 50%,#16130E 50%);border:1px solid #bfb4a2}
+.top .tw .nav{order:1}
+@media (max-width:760px){.thm{position:absolute;right:12px;top:8px}.top .tw{position:relative}}
+/* ===== light theme: the inverse ===== */
+[data-theme=light] .top{background:rgba(246,241,230,.96);border-bottom-color:var(--brass)}
+[data-theme=light] .top .who{color:var(--ink)}[data-theme=light] .top .who small{color:var(--brass)}
+[data-theme=light] .nav a{color:var(--ink3)}[data-theme=light] .nav a:hover{color:var(--ink);background:#ECE4D5}[data-theme=light] .nav a.on{color:#fff;background:var(--brass)}
+[data-theme=light] .thm{color:var(--ink2);border-color:#cbbfa9}
+[data-theme=light] .hero{background:#F3EDE1;color:var(--ink);box-shadow:none}
+[data-theme=light] .hero h1{color:var(--ink)}[data-theme=light] .hero .eyebrow{color:var(--brass)}
+[data-theme=light] .hero .lead{color:var(--ink2)}
+[data-theme=light] .hero .eq{background:#fff;border-color:var(--rule);color:var(--ink)}[data-theme=light] .hero .eq span{color:var(--ink3)!important}
+[data-theme=light] .hero p.fine{color:var(--ink3)}
+[data-theme=light] .byline{border-top-color:var(--rule)}[data-theme=light] .au .nm{color:var(--ink)}[data-theme=light] .au .af{color:var(--ink3)}[data-theme=light] .au .ini{background:#fff;color:var(--brass)}
+[data-theme=light] .dv1{background:#EFDDB0;color:#2A2110}
+[data-theme=light] .dv2{background:#D8E3EE;color:#1C3049}
+[data-theme=light] .dv3{background:#F0D8D2;color:#55170F}
+[data-theme=light] .stage{background:#E9E3D7;color:var(--ink)}
+[data-theme=light] .stage.ex{background:#EFEAE0}
+[data-theme=light] .stage h2,[data-theme=light] .stage h3{color:var(--ink)}
+[data-theme=light] .stage>.wrap>p,[data-theme=light] .stage .two>div>p,[data-theme=light] .stage .two>div>h3{color:var(--ink2)}
+[data-theme=light] .stage .num{color:var(--brass)}
+[data-theme=light] .stage .card{background:#FFFDF8;border-color:var(--rule);box-shadow:0 2px 10px rgba(60,45,20,.08)}
+[data-theme=light] .stage .opside{background:#FBF8F1}
+[data-theme=light] .stage>.wrap>.note,[data-theme=light] .stage .two>div>.note{color:var(--ink2)}
+[data-theme=light] .stage>.wrap>p a,[data-theme=light] .stage .note a{color:var(--tens)}
+[data-theme=light] footer{background:#E9E3D7;color:var(--ink3);border-top-color:var(--rule)}
+[data-theme=light] .fhead{background:#fff}[data-theme=light] .fhead #fName{color:var(--ink)}
+[data-theme=light] .fhead .btn.o{color:var(--ink);border-color:#bfb4a2}
 </style>
 </head>
 <body>
 <div class="top" id="top"><div class="tw">
  <a class="who" href="#hero"><small>The Millionaire · Steiger, 1892</small>One crank turn per digit</a>
+ <button class="thm" id="thm" type="button" aria-label="Switch colour theme"><span class="i"></span><span class="t">Light</span></button>
  <nav class="nav" id="nav" aria-label="Sections"><a href="#operate">Operation</a><a href="#design">Design</a><a href="#mech">Mechanism</a><a href="#storage">Storage</a><a href="#kinematics">Kinematics</a><a href="#transduction">Transduction</a><a href="#system">System</a><a href="#scope">Scope</a></nav>
 </div></div>
 
@@ -1052,6 +1086,10 @@ window.DZX={DZ,F,openF,closeF,drawMain};
 (function(){const L=[...document.querySelectorAll('#nav a')];const map=new Map(L.map(a=>[a.getAttribute('href').slice(1),a]));
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}});},{rootMargin:'-45% 0px -50% 0px'});
  map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});})();
+
+(function(){const b=document.getElementById('thm'),r=document.documentElement;
+ const sync=()=>{b.querySelector('.t').textContent=r.getAttribute('data-theme')==='dark'?'Light':'Dark';};
+ b.addEventListener('click',()=>{const t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('mil-theme',t);}catch(e){}sync();});sync();})();
 </script>
 </body>
 </html>

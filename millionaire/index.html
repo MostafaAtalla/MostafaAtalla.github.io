@@ -149,33 +149,63 @@ input[type=range]{accent-color:var(--brass)}
 @media (max-width:760px){.scrollhint{display:block}table.mt td{min-width:30px;padding:3px 3px;font-size:13px}table.mt th{padding:3px 2px}
  .card{padding:12px}.ctl{gap:12px 16px}.au .ph,.au .ini{width:54px;height:54px}.insights .card,.dof p{font-size:15.5px}}
 
-.byline{flex-direction:column;gap:14px}
-#operate,#design{background:linear-gradient(180deg,#1E1A14 0%,#16130E 100%);color:#E4DDCF;border-top:1px solid #3a3326;border-bottom:1px solid #3a3326}
-#operate h2,#design h2,#design h3{color:#FBF6EC}
-#operate>.wrap>p,#design>.wrap>p{color:#CFC7B8}
-#operate .num,#design .num{color:var(--brassL)}
-#operate .card,#design .card{color:var(--ink);border-color:#3a3326;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-#design + section{border-top:0}
+
+/* sticky title + navigation */
+.top{position:sticky;top:0;z-index:60;padding:0;background:rgba(22,19,14,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:2px solid var(--brass);display:block}
+.top .tw{max-width:1180px;margin:0 auto;padding:8px max(4vw,14px);display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}
+.top .who{font:300 17px/1.2 var(--sans);color:#FBF6EC}.top .who small{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brassL);display:block;margin-bottom:2px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#BDB5A6;text-decoration:none;padding:7px 10px;border-radius:5px;white-space:nowrap}
+.nav a:hover{color:#FBF6EC;background:#2A251D}.nav a.on{color:var(--lac);background:var(--brassL)}
+section,header,.divider{scroll-margin-top:96px}
+@media (max-width:760px){.top .tw{padding:6px 12px}.top .who{font-size:15px}.nav{width:100%}.nav a{padding:6px 8px;font-size:11px}section,header,.divider{scroll-margin-top:110px}}
+/* dividers between parts */
+.divider{padding:16px max(4vw,14px)}
+.divider .wrap{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.divider .dn{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.divider .dt{font:100 clamp(28px,4vw,40px)/1.1 var(--sans)}
+.divider .dd{font:300 16px var(--sans);opacity:.85}
+.dv1{background:var(--brass);color:#17140F}.dv1 .dt{font-weight:300}
+.dv2{background:var(--tens);color:#F3F6FA}.dv2 .dt{font-weight:300}
+.dv3{background:#D9D4C8;color:var(--ink)}.dv3 .dt{font-weight:300}
+/* activity stage: graphite, distinct from the black header, lower contrast with the cards */
+.stage{background:linear-gradient(180deg,#3B4046 0%,#33373C 100%);color:#E7E3DB}
+.stage h2,.stage h3{color:#F4F0E8}
+.stage>.wrap>p{color:#D0CCC4}
+.stage .card{background:#F1ECE2;color:var(--ink);border:1px solid #2B2F34;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.stage .opside{background:#F8F4EC}
+.stage .exhint{background:rgba(241,236,226,.85)}
+/* accumulator fits its panel at every width */
+.regrow{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;overflow:visible}
+.rd .rw{width:auto;font-size:clamp(13px,1.4vw,18px)}
+
+.stage .card h3,.stage .card #opTitle{color:var(--ink)}
+.nav a{flex:none}
+#operate,#design,#mech{scroll-margin-top:172px}
+@media (max-width:760px){#operate,#design,#mech{scroll-margin-top:196px}}
 </style>
 </head>
 <body>
-<div class="top"><a class="who" href="/"><small>Notes</small>Mostafa A. Atalla, PhD</a><span class="tag">Mechanism study</span></div>
+<div class="top" id="top"><div class="tw">
+ <a class="who" href="#hero"><small>The Millionaire · Steiger, 1892</small>One crank turn per digit</a>
+ <nav class="nav" id="nav" aria-label="Sections"><a href="#operate">Operation</a><a href="#design">Design</a><a href="#mech">Mechanism</a><a href="#storage">Storage</a><a href="#kinematics">Kinematics</a><a href="#transduction">Transduction</a><a href="#system">System</a><a href="#scope">Scope</a></nav>
+</div></div>
 
-<header class="hero"><div class="wrap">
+<header class="hero" id="hero"><div class="wrap">
  <div class="eyebrow">Mechanical computation · Steiger, 1892</div>
  <h1>One crank turn per digit: <span class="nb">the Millionaire's</span> multiplier body</h1>
  <p class="lead">Calculators of the period multiply by repeated addition, so 2789 × 6 costs six crank turns. Otto Steiger's Millionaire (German Patent 72 870, 1892; built by Hans W. Egli, Zürich) stores the multiplication table as brass geometry, so each multiplier digit costs one turn. A single relation carries the whole mechanism:</p>
  <div class="eq">Δ<i>x</i><sub><i>r</i></sub> = 4 mm · digit(<i>r</i> × <i>m</i>)&emsp;<span style="font-size:.7em;color:var(--ink3)">rack <i>r</i>, multiplier digit <i>m</i>, one tooth = 4 mm</span></div>
  <p class="fine">Everything on this page is drawn and animated live from that relation and the machine's published dimensions; nothing is pre-rendered.</p>
  <div class="byline">
-  <div class="au"><img class="ph" src="paul.jpg" alt="Paul Breedveld" width="62" height="62" onerror="this.outerHTML='&lt;div class=&quot;ini&quot; aria-hidden=&quot;true&quot;&gt;PB&lt;/div&gt;'"><div><div class="nm">Prof. dr. ir. Paul Breedveld</div><div class="af">Medical Instruments &amp; Bio-Inspired Technology, TU Delft</div></div></div>
   <div class="au"><img class="ph" src="mostafa.jpg" alt="Mostafa A. Atalla" width="62" height="62"><div><div class="nm">Mostafa A. Atalla, PhD</div><div class="af">TU Delft</div></div></div>
+  <div class="au"><img class="ph" src="paul.jpg" alt="Paul Breedveld" width="62" height="62" onerror="this.outerHTML='&lt;div class=&quot;ini&quot; aria-hidden=&quot;true&quot;&gt;PB&lt;/div&gt;'"><div><div class="nm">Prof. dr. ir. Paul Breedveld</div><div class="af">Medical Instruments &amp; Bio-Inspired Technology, TU Delft</div></div></div>
  </div>
  </div>
 </div></header>
 
-<section id="operate"><div class="wrap">
- <div class="num">Activity 1 · Operation</div>
+<div class="divider dv1"><div class="wrap"><span class="dn">Activity 1</span><span class="dt">Operation</span><span class="dd">watch the mechanism compute your numbers</span></div></div>
+<section id="operate" class="stage"><div class="wrap">
  <h2>Run your own multiplication through the mechanism</h2>
  <p>Enter a multiplicand and a multiplier (up to six digits each) and press Start. The machine works through its own phases: setting, lever, table shift, tens stroke, return and carry, carriage shift, units stroke. Each phase is animated in the assembly, the parts doing the work are outlined, and the caption says what happens and which numbers move. Step mode waits for you after every phase; Play mode runs through.</p>
  <div class="card">
@@ -210,8 +240,8 @@ input[type=range]{accent-color:var(--brass)}
  </div>
 </div></section>
 
-<section id="design"><div class="wrap">
- <div class="num">Activity 2 · Design</div>
+<div class="divider dv2"><div class="wrap"><span class="dn">Activity 2</span><span class="dt">Design</span><span class="dd">take the multiplying unit apart</span></div></div>
+<section id="design" class="stage"><div class="wrap">
  <h2>Take the multiplying unit apart</h2>
  <p>Seventeen part groups on one grounded bedplate, three independent axes. Assembled, the crank drives the whole chain: every moving part is carried by a bearing, guide or slot on the bedplate and driven by a drawn neighbour. Explode it and the motion stops; dashed trails show where each group sits on the ground. Tap any part to open it full screen, with its function, the design decision behind it, how it moves, and what it connects to.</p>
  <div class="card fig" style="padding:10px">
@@ -247,7 +277,8 @@ input[type=range]{accent-color:var(--brass)}
 
 
 
-<section><div class="wrap">
+<div class="divider dv3"><div class="wrap"><span class="dn">Explainers</span><span class="dt">How it works</span><span class="dd">the physics, figure by figure</span></div></div>
+<section id="mech"><div class="wrap">
  <div class="card">
   <div class="scroll"><svg id="iso" aria-label="Isometric view of the multiplier body and racks"></svg></div>
   <div class="ctl">
@@ -262,7 +293,7 @@ input[type=range]{accent-color:var(--brass)}
  </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="storage"><div class="wrap">
  <div class="num">§1 · Storage</div>
  <h2>The table, made solid</h2>
  <p>Each rack <i>r</i> = 1…9 faces a pair of vertical brass plates, one for the units and one for the tens of <i>r</i> × <i>m</i>. Along the plate's height, nine 4 mm rows correspond to the multiplier digit <i>m</i>; along its length, each row protrudes by its digit in steps of one rack tooth. The 9 × 9 table thus becomes eighteen stepped profiles. Rack 0 has no plate: it is fixed, and a column set to zero is locked by it.</p>
@@ -273,7 +304,7 @@ input[type=range]{accent-color:var(--brass)}
  </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="kinematics"><div class="wrap">
  <div class="num">§2 · Kinematics</div>
  <h2>Three translations, three jobs</h2>
  <p>The body is a single rigid part with three orthogonal translational degrees of freedom, each actuated by a different input and each active at a different time. Selection happens before the cycle; table switching and driving happen inside it.</p>
@@ -293,7 +324,7 @@ input[type=range]{accent-color:var(--brass)}
  </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="transduction"><div class="wrap">
  <div class="num">§3 · Transduction</div>
  <h2>Digits become contact delays</h2>
  <p>Every plate travels the same 42 mm; only its arrival time differs. A row protruding <i>v</i> teeth closes the gap after 42 − 4<i>v</i> mm of stroke and then pushes its rack for the remaining 4<i>v</i> mm. The value is encoded as timing within one common stroke, so one crank produces nine different displacements at once. On the return, each rack stays put until the crosshead catches it at <i>s</i> = 4<i>v</i>; all arrive home together at <i>s</i> = 0, so the racks need no stops or springs of their own.</p>
@@ -301,7 +332,7 @@ input[type=range]{accent-color:var(--brass)}
   <p class="cap">Figure 4. Rack displacement against body stroke for the lever and table set in Figure 1; the cursor follows its stroke. Solid: forward stroke. Dashed: return, set by the crosshead.</p></div>
 </div></section>
 
-<section><div class="wrap">
+<section id="system"><div class="wrap">
  <div class="num">§4 · System</div>
  <h2>A full multiplication, turn by turn</h2>
  <p>Each multiplicand column has a cross-shaft above the racks. Setting a digit <i>a</i> slides that shaft's pinion onto rack <i>a</i>, so the rack's displacement turns the shaft and, through a bevel differential, the accumulator dial above it. One crank turn makes two strokes: tens, then units. Between them the carriage moves one place left, so the tens land one order above the units. The multiplier is therefore taken from its highest digit down, one turn per digit.</p>
@@ -325,7 +356,7 @@ input[type=range]{accent-color:var(--brass)}
  </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="scope"><div class="wrap">
  <div class="num">§5 · Scope</div>
  <h2>What this schematic leaves out</h2>
  <p>The schematic keeps the multiplier body, the racks, the cross-shaft selection and the carriage shift, and abstracts the rest: the tens-carry mechanism (represented only by its timing window), the double differential that reverses the register drive for subtraction and disengages it for the return stroke, the overrun guard, the counter drive, the setting mechanism, and the Regulator that sequences division. Rack teeth, plate pitch, row height, stroke, clearance, Y shift and the timing angles follow the machine; the crank-to-frame law is drawn as a pure sinusoid.</p>
@@ -1009,6 +1040,10 @@ new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe($('#exWrap'));
 window.DZX={DZ,F,openF,closeF,drawMain};
 })();
 
+
+(function(){const L=[...document.querySelectorAll('#nav a')];const map=new Map(L.map(a=>[a.getAttribute('href').slice(1),a]));
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}});},{rootMargin:'-45% 0px -50% 0px'});
+ map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});})();
 </script>
 </body>
 </html>

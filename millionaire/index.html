@@ -228,6 +228,7 @@ footer{margin-top:0}
 #operate>.wrap>.card,#design>.wrap>.card{border:2px solid var(--brass);border-radius:12px;box-shadow:0 0 0 4px rgba(169,130,47,.18),0 4px 18px rgba(0,0,0,.22)}
 #design .insights .card{border:1px solid rgba(169,130,47,.55)}
 [data-theme=light] #operate>.wrap>.card,[data-theme=light] #design>.wrap>.card{box-shadow:0 0 0 4px rgba(169,130,47,.12),0 2px 10px rgba(60,45,20,.08)}
+#opGnd[aria-pressed=false],#exGnd[aria-pressed=false]{background:#EFE7D6;color:var(--ink3);border-style:dashed}
 </style>
 </head>
 <body>
@@ -260,7 +261,7 @@ footer{margin-top:0}
    <span style="font:300 26px var(--serif)">×</span>
    <span><label for="opB">Multiplier</label><br><input id="opB" type="text" inputmode="numeric" maxlength="6" value="46"></span>
    <span><span class="lbl">Mode</span><br><span class="seg" id="opMode"><button data-v="step" class="on">Step</button><button data-v="play">Play</button></span></span>
-   <span><button class="btn" id="opGo">▶ Start</button> <button class="btn o" id="opRe">Restart</button></span>
+   <span><button class="btn" id="opGo">▶ Start</button> <button class="btn o" id="opRe">Restart</button> <button class="btn o" id="opGnd" aria-pressed="true">Ground: on</button></span>
    <span><span class="lbl">Speed</span><br><span class="seg" id="opSpd"><button data-v=".5">½×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button></span></span>
   </div>
   <div class="opgrid">
@@ -297,7 +298,7 @@ footer{margin-top:0}
    <span><button class="btn o" id="exAsm">◂ Assemble</button> <button class="btn" id="exExp">Explode ▸</button></span>
    <span><label for="exE">Explode</label><br><input id="exE" type="range" min="0" max="1" step="0.01" value="0"></span>
    <span><span class="lbl">Lever m</span><br><span class="seg" id="exLev"></span></span>
-   <span><button class="btn o" id="exPlay">❚❚ Pause crank</button> <button class="btn o" id="exView">Reset view</button></span>
+   <span><button class="btn o" id="exPlay">❚❚ Pause crank</button> <button class="btn o" id="exView">Reset view</button> <button class="btn o" id="exGnd" aria-pressed="true">Ground: on</button></span>
   </div>
   <div id="exChips" class="chips"></div>
  </div>
@@ -900,15 +901,15 @@ function shift(b,o){if(!o[0]&&!o[1]&&!o[2])return b;const n=Object.assign({},b);
  if(b.lab)n.lab=b.lab.map((c,i)=>c+o[i]);return n;}
 function explode(P,e,off){const f=ease(e),O=off||OFF;return f<=0?P:P.map(b=>shift(b,(O[b.id]||[0,0,0]).map(c=>c*f)));}
 /* o: {hl:Set|null, dim:number (opacity of non-hl), labels:bool, sel:id, filter:fn, vbObj:{vb}, fit:[...]} */
-function render(svg,P,V,o){const {out,sb}=sortP(P,V);
- let bnd=o.fit;if(!bnd){let a=1e9,c=-1e9,f=1e9,g=-1e9;sb.forEach((q,i)=>{if(o.fitIds&&!o.fitIds.has(P[i].id))return;a=Math.min(a,q[0]);c=Math.max(c,q[1]);f=Math.min(f,q[2]);g=Math.max(g,q[3]);});bnd=[a,c,f,g];}
+function render(svg,P,V,o){const {out,sb}=sortP(P,V);const isG=id=>id==='ground'||id==='brackets',gOp=o.gOp===undefined?1:o.gOp,gHide=gOp===0;
+ let bnd=o.fit;if(!bnd){let a=1e9,c=-1e9,f=1e9,g=-1e9;sb.forEach((q,i)=>{if(o.fitIds&&!o.fitIds.has(P[i].id))return;if(gHide&&isG(P[i].id)&&P[i].id!==o.sel)return;a=Math.min(a,q[0]);c=Math.max(c,q[1]);f=Math.min(f,q[2]);g=Math.max(g,q[3]);});bnd=[a,c,f,g];}
  const pad=(bnd[1]-bnd[0])*.05+6,fz0=Math.max(5,(bnd[1]-bnd[0])/75);const tgt=[bnd[0]-pad,bnd[2]-pad-(o.labels?fz0*3:0),bnd[1]-bnd[0]+2*pad,bnd[3]-bnd[2]+2*pad+(o.labels?fz0*3:0)];
  const vo=o.vbObj;if(!vo.vb||o.snap)vo.vb=tgt;else vo.vb=vo.vb.map((v,i)=>v+(tgt[i]-v)*(o.lerp||.12));
  svg.setAttribute('viewBox',vo.vb.map(v=>v.toFixed(1)).join(' '));
- let s='';for(const b of out){const hl=o.hl?o.hl.has(b.id):b.id===o.sel;let op=b.op||1;if(o.hl&&!hl)op*=o.dim;if(o.only&&!o.only.has(b.id))op*=o.ghost;if(op<.02)continue;
+ let s='';for(const b of out){const hl=o.hl?o.hl.has(b.id):b.id===o.sel;let op=b.op||1;if(o.hl&&!hl)op*=o.dim;if(o.only&&!o.only.has(b.id))op*=o.ghost;if(isG(b.id)&&b.id!==o.sel)op*=gOp;if(op<.02)continue;
   s+=`<g data-p="${b.id}"${op<1?` opacity="${op.toFixed(2)}"`:''}>${draw(b,V,hl&&o.outline!==false)}</g>`;}
  if(o.labels){const cw=svg.getBoundingClientRect().width||900;const fs=(cw<600?10.5:12.5)*vo.vb[2]/cw;const seen={};
-  for(const b of P){if(!b.lab||seen[b.id])continue;seen[b.id]=1;const p=V.p(...b.lab),hl=b.id===o.sel;
+  for(const b of P){if(!b.lab||seen[b.id])continue;seen[b.id]=1;if(gHide&&isG(b.id)&&b.id!==o.sel)continue;const p=V.p(...b.lab),hl=b.id===o.sel;
    s+=`<g data-p="${b.id}" style="cursor:pointer"><line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(p[1]-fs*1.6).toFixed(1)}" stroke="${hl?'#A3342A':'#9aa3ad'}" stroke-width="${fs/12}"/>`+
     `<text x="${p[0].toFixed(1)}" y="${(p[1]-fs*1.9).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-family="Roboto" font-weight="${hl?500:400}" fill="${hl?'#A3342A':'#1E242B'}" paint-order="stroke" stroke="#fff" stroke-width="${(fs/4).toFixed(1)}">${SN[b.id]}</text></g>`;}}
  if(o.trails){const tw=Math.max(.4,vo.vb[2]/700);for(const [p0,p1] of o.trails){const a=V.p(...p0),c=V.p(...p1);s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="#A3342A" stroke-width="${tw.toFixed(2)}" stroke-dasharray="${(tw*5).toFixed(1)} ${(tw*4).toFixed(1)}" opacity=".55"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="${(tw*1.8).toFixed(1)}" fill="#A3342A" opacity=".55"/>`;}}
@@ -924,7 +925,7 @@ return {INFO,ORDER,SN,GC,mkView,build,explode,render,orbit,rackDisp,COLX,sortP};
 
 /* ================= Activity 1: Operation ================= */
 (function(){
-const OP={az:24,el:40,vbObj:{},mode:'step',speed:1,started:false,run:false,wait:false,hold:0,steps:[],si:-1,p:0,
+const OP={gnd:true,az:24,el:40,vbObj:{},mode:'step',speed:1,started:false,run:false,wait:false,hold:0,steps:[],si:-1,p:0,
  a:[0,0,0,0,0,0],pin:[0,0,0,0,0,0],mb:[],n:0,t:0,th:0,m:0,mD:0,k:0,reg:new Array(15).fill(0),ctr:new Array(8).fill(0),A:'',B:'',dirty:true};
 const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const pow=(i)=>10n**BigInt(i);
@@ -994,6 +995,7 @@ $('#opGo').onclick=()=>{if(!OP.started||(OP.steps[OP.si].ty==='done'&&!OP.run)){
  if(OP.mode==='step'){if(OP.run)return;if(OP.wait){OP.wait=false;enter(OP.si+1);OP.run=true;if(OP.steps[OP.si].ty==='done'){OP.run=false;}}}
  else{OP.run=!OP.run;if(OP.run&&OP.wait){OP.wait=false;enter(OP.si+1);}}ui();};
 $('#opRe').onclick=reset;
+$('#opGnd').onclick=()=>{OP.gnd=!OP.gnd;const b=$('#opGnd');b.textContent='Ground: '+(OP.gnd?'on':'off');b.setAttribute('aria-pressed',OP.gnd);OP.dirty=true;};
 $('#opMode').onclick=e=>{const v=e.target.dataset.v;if(!v)return;OP.mode=v;document.querySelectorAll('#opMode button').forEach(b=>b.classList.toggle('on',b===e.target));
  if(v==='play'&&OP.wait){OP.wait=false;OP.run=true;OP.hold=.2;}ui();};
 $('#opSpd').onclick=e=>{const v=e.target.dataset.v;if(!v)return;OP.speed=+v;document.querySelectorAll('#opSpd button').forEach(b=>b.classList.toggle('on',b===e.target));};
@@ -1022,7 +1024,7 @@ function draw3(){const V=ASM.mkView(OP.az,OP.el);const L=live();
  const dials=[...Array(13)].map((_,j)=>(OP.reg[j]%10)+L[j]);
  const st={th:OP.th,m:OP.started?OP.m:0,mD:OP.mD,a:OP.a,pin:OP.pin,k:OP.k,dials};
  const P=ASM.build(st);
- ASM.render($('#op'),P,V,{vbObj:OP.vbObj,hl:OP.hl||null,dim:.45,labels:false,lerp:.2});}
+ ASM.render($('#op'),P,V,{vbObj:OP.vbObj,hl:OP.hl||null,dim:.45,labels:false,lerp:.2,gOp:OP.gnd?.38:0});}
 ASM.orbit($('#opWrap'),OP,()=>{OP.dirty=true;},null);
 let last=performance.now();
 (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;tick(dt);if(OP.dirty){draw3();regUI();OP.dirty=false;}requestAnimationFrame(loop);})(last);
@@ -1031,7 +1033,7 @@ window.OPX={OP,start,tick,regBig,enter};
 
 /* ================= Activity 2: Design ================= */
 (function(){
-const DZ={az:38,el:28,e:0,eT:null,m:7,th:0,play:true,vbObj:{},a:[9,8,7,2,0,0]};
+const DZ={gnd:true,az:38,el:28,e:0,eT:null,m:7,th:0,play:true,vbObj:{},a:[9,8,7,2,0,0]};
 const F={open:false,sel:'body',ctx:true,th:0,az:38,el:24,vbObj:{}};
 const I=ASM.INFO;
 function dialsAt(th,m){const n=new Array(15).fill(0);const add=(t,ord,ph)=>{const d=ASM.rackDisp(th,m);DZ.a.forEach((a,i)=>{n[i+ord]+=ph?(a?d[a]/4:0):val(a,m,t);});};
@@ -1041,12 +1043,12 @@ function dialsAt(th,m){const n=new Array(15).fill(0);const add=(t,ord,ph)=>{cons
 function state(thx){const th=thx===undefined?DZ.th:thx;return {th,m:DZ.m,mD:DZ.m,a:DZ.a,pin:DZ.a,k:th<100?1:th<200?1-ease((th-100)/100):th<345?0:ease((th-345)/15),dials:dialsAt(th,DZ.m)};}
 function drawMain(){const V=ASM.mkView(DZ.az,DZ.el);const P0=ASM.build(state()),P=ASM.explode(P0,DZ.e);const tr=[],seen={};
  if(DZ.e>.02)P0.forEach((b,i)=>{if(b.lab&&!seen[b.id]&&b.id!=='ground'&&b.id!=='brackets'&&b.id!=='frame'){seen[b.id]=1;tr.push([b.lab,P[i].lab]);}});
- ASM.render($('#ex'),P,V,{vbObj:DZ.vbObj,sel:F.open?F.sel:null,labels:DZ.e>.3,lerp:.15,trails:tr});}
+ ASM.render($('#ex'),P,V,{vbObj:DZ.vbObj,sel:F.open?F.sel:null,labels:DZ.e>.3,lerp:.15,trails:tr,gOp:DZ.gnd?.38:0});}
 function fitFor(id,V){let a=1e9,c=-1e9,f=1e9,g=-1e9;for(let th=0;th<360;th+=30){const st=state(th);for(const b of ASM.build(st)){if(b.id!==id)continue;
   for(const x of [b.x0,b.x1])for(const y of [b.y0,b.y1])for(const z of [b.z0,b.z1]){const p=V.p(x,y,z);a=Math.min(a,p[0]);c=Math.max(c,p[0]);f=Math.min(f,p[1]);g=Math.max(g,p[1]);}}}
  if(F.ctx){const s=(c-a);a-=s*.6;c+=s*.6;const t=(g-f);f-=t*.6;g+=t*.6;}return [a,c,f,g];}
 function drawFocus(){const V=ASM.mkView(F.az,F.el);if(!F.fit||F.fitKey!==F.sel+F.az.toFixed(1)+F.el.toFixed(1)+F.ctx){F.fit=fitFor(F.sel,V);F.fitKey=F.sel+F.az.toFixed(1)+F.el.toFixed(1)+F.ctx;}
- ASM.render($('#fsvg'),ASM.build(state(F.th)),V,{vbObj:F.vbObj,sel:F.sel,only:new Set([F.sel]),ghost:F.ctx?.14:0,outline:false,fit:F.fit,lerp:.25});}
+ ASM.render($('#fsvg'),ASM.build(state(F.th)),V,{vbObj:F.vbObj,sel:F.sel,only:new Set([F.sel]),ghost:F.ctx?.14:0,outline:false,fit:F.fit,lerp:.25,gOp:DZ.gnd?1:0});}
 function infoHTML(id){const d=I[id];
  return `<div class="lbl">Function</div><p>${d.f}</p><div class="lbl">Design insight</div><p>${d.i}</p><div class="lbl">How it moves</div><p>${d.mv}</p><div class="lbl">Numbers</div><p style="font-family:var(--mono);font-size:13.5px">${d.k}</p>`+
  `<div class="lbl">Connects to</div><div class="chips" style="margin:4px 0 12px">${d.l.map(x=>`<button data-go="${x}">${ASM.SN[x]}</button>`).join('')}</div>`+
@@ -1069,6 +1071,7 @@ $('#exE').oninput=e=>{DZ.eT=null;DZ.e=+e.target.value;};
 $('#exExp').onclick=()=>{DZ.eT=1;};$('#exAsm').onclick=()=>{DZ.eT=0;};
 $('#exPlay').onclick=()=>{DZ.play=!DZ.play;sync();};
 $('#exView').onclick=()=>{DZ.az=38;DZ.el=28;};
+$('#exGnd').onclick=()=>{DZ.gnd=!DZ.gnd;const b=$('#exGnd');b.textContent='Ground: '+(DZ.gnd?'on':'off');b.setAttribute('aria-pressed',DZ.gnd);};
 const ch=$('#exChips');let lg='';for(const id of ASM.ORDER){const g=I[id].g;if(g!==lg){const s=document.createElement('span');s.className='chipg';s.textContent=g;s.style.color=ASM.GC[g];ch.appendChild(s);lg=g;}
  const b=document.createElement('button');b.textContent=ASM.SN[id];b.dataset.p=id;ch.appendChild(b);}
 ch.onclick=e=>{const p=e.target.dataset.p;if(p)openF(p);};

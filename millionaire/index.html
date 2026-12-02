@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>The Millionaire, schematically · Mostafa A. Atalla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto+Serif:opsz,wght@8..144,300;8..144,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
 :root{--ink:#1E242B;--ink2:#4A535E;--ink3:#7D8691;--rule:#E1DCD2;--bg:#F7F4EE;--card:#fff;
- --brass:#B88A2E;--brassL:#F0C75E;--tens:#3B6FA0;--tensL:#7FB2E5;--rack:#9AA3AD;--accent:#A8432A;
+ --brass:#B88A2E;--brassL:#F0C75E;--tens:#46698C;--tensL:#7FB2E5;--rack:#9AA3AD;--accent:#A3342A;
  --sans:Roboto,system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace;--serif:"Roboto Serif",Georgia,serif}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;font:300 16.5px/1.62 var(--sans);color:var(--ink);background:var(--bg)}
@@ -100,6 +100,54 @@ footer{padding:30px max(4vw,16px) 50px;color:var(--ink3);font-size:14px}
 @media (max-width:1000px){.opgrid{grid-template-columns:1fr}.opside{position:static}}
 @media (max-width:760px){.fbody{grid-template-columns:1fr;grid-template-rows:42vh 1fr}.finfo{border-left:0;border-top:1px solid var(--rule)}}
 @media (max-width:860px){.two,.three{grid-template-columns:1fr}}
+
+/* ===== theme: black-painted plates, brass mechanism, German-silver levers, red decimal markers ===== */
+:root{--ink:#1A1814;--ink2:#3F3A32;--ink3:#6B6458;--rule:#E3DACB;--bg:#F6F1E6;--card:#FFFDF8;--brass:#A9822F;--brassL:#E2BE62;--tens:#46698C;--tensL:#8DB4D9;--rack:#9AA3AD;--accent:#A3342A;--lac:#16130E;--lac2:#221E17;--gs:#C9CDD1;
+ --sans:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Roboto,system-ui,-apple-system,sans-serif;--mono:"Roboto Mono",ui-monospace,SFMono-Regular,monospace}
+body{font:300 clamp(16px,.94rem + .28vw,18px)/1.68 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+b,strong{font-weight:500}a{color:var(--tens)}
+p{max-width:68ch}
+h1{font:100 clamp(38px,6.2vw,68px)/1.03 var(--sans);letter-spacing:-.015em;margin:12px 0 18px}
+h2{font:100 clamp(28px,3.8vw,42px)/1.12 var(--sans);letter-spacing:-.01em;margin:0 0 14px}
+h3{font:500 16.5px/1.35 var(--sans)}
+.top{background:var(--lac);border-bottom:1px solid #3a3326}
+.top .who{color:#F3EBDD;font:300 16px var(--sans)}.top .who small{color:var(--brassL)}.top .tag{color:var(--brassL)}
+.hero{background:var(--lac);color:#E9E2D4;padding:clamp(34px,6vw,70px) max(4vw,16px) clamp(28px,4vw,46px);border-bottom:5px solid var(--brass);box-shadow:inset 0 -1px 0 #6d5a2c}
+.hero h1{color:#FBF6EC}.hero .eyebrow{color:var(--brassL)}
+.hero .lead{color:#DAD3C5;font:300 clamp(17.5px,1rem + .45vw,21px)/1.6 var(--sans);max-width:66ch}
+.hero .eq{background:var(--lac2);border:1px solid #3a3326;border-left:4px solid var(--brass);color:#F6F0E4;font:300 clamp(17px,2.2vw,23px) var(--sans)}
+.hero .eq span{color:#A89F8E!important}
+.hero p.fine{color:var(--gs);font-size:15px}
+.byline{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:26px;padding-top:20px;border-top:1px solid #3a3326}
+.au{display:flex;align-items:center;gap:13px;text-decoration:none}
+.au .ph{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--brass);background:var(--lac2);flex:none}
+.au .ini{width:62px;height:62px;border-radius:50%;border:2px solid var(--brass);background:var(--lac2);color:var(--brassL);display:flex;align-items:center;justify-content:center;font:100 25px var(--sans);flex:none}
+.au .nm{color:#FBF6EC;font:400 17px/1.25 var(--sans)}.au .af{color:#A89F8E;font:300 13.5px/1.35 var(--sans)}
+.eyebrow,.num{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+section{padding:clamp(22px,3.5vw,40px) max(4vw,14px)}
+.card{background:var(--card);border-color:var(--rule)}
+.cap{font-size:14px;line-height:1.55;color:var(--ink3)}
+.lbl,.ctl label{font:500 11.5px var(--mono);letter-spacing:.08em;color:var(--ink3)}
+.btn{background:var(--lac);border-color:var(--lac);font:500 14px var(--sans);padding:9px 15px}
+.btn.o{background:#fff;color:var(--ink);border-color:#bfb4a2}
+.seg button{font:500 13.5px var(--mono);padding:8px 11px}
+.seg button.on{background:var(--lac)}
+.seg.tens button.on[data-t="tens"]{background:var(--tens)}.seg.tens button.on[data-t="units"]{background:var(--brass)}
+.dof.x{border-color:var(--accent)}.dof.y{border-color:var(--tens)}.dof.z{border-color:var(--brass)}
+.dof .ax{font:100 28px var(--sans)}.ix{font:100 36px var(--sans);color:var(--brass)}
+.big{font-family:var(--mono)}
+.note{color:var(--ink2);border-left-color:var(--brass)}
+.chips button.on{background:var(--accent);border-color:var(--accent)}
+.opbar i.d{background:var(--brass)}.opbar i.c{background:var(--accent)}
+.rd.on .rw{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.fhead{border-bottom-color:var(--brass);background:var(--lac)}.fhead #fName{color:#FBF6EC;font-weight:100!important}
+.fhead .btn.o{background:transparent;color:#F3EBDD;border-color:#5a503f}.fhead .btn{background:var(--brass);border-color:var(--brass);color:var(--lac)}
+#opTitle{font-weight:300!important}
+footer{background:var(--lac);color:#A89F8E;margin-top:20px}footer a{color:var(--brassL)}
+input[type=range]{accent-color:var(--brass)}
+.nb{white-space:nowrap}.scrollhint{display:none;font:400 12px var(--mono);color:var(--ink3);margin:4px 2px 0}
+@media (max-width:760px){.scrollhint{display:block}table.mt td{min-width:30px;padding:3px 3px;font-size:13px}table.mt th{padding:3px 2px}
+ .card{padding:12px}.ctl{gap:12px 16px}.au .ph,.au .ini{width:54px;height:54px}.insights .card,.dof p{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -107,10 +155,14 @@ footer{padding:30px max(4vw,16px) 50px;color:var(--ink3);font-size:14px}
 
 <header class="hero"><div class="wrap">
  <div class="eyebrow">Mechanical computation · Steiger, 1892</div>
- <h1>One crank turn per digit:<br>the Millionaire's multiplier body</h1>
+ <h1>One crank turn per digit: <span class="nb">the Millionaire's</span> multiplier body</h1>
  <p class="lead">Calculators of the period multiply by repeated addition, so 2789 × 6 costs six crank turns. Otto Steiger's Millionaire (German Patent 72 870, 1892; built by Hans W. Egli, Zürich) stores the multiplication table as brass geometry, so each multiplier digit costs one turn. A single relation carries the whole mechanism:</p>
  <div class="eq">Δ<i>x</i><sub><i>r</i></sub> = 4 mm · digit(<i>r</i> × <i>m</i>)&emsp;<span style="font-size:.7em;color:var(--ink3)">rack <i>r</i>, multiplier digit <i>m</i>, one tooth = 4 mm</span></div>
- <p style="color:var(--ink2);font-size:15px">Everything on this page is drawn and animated live from that relation and the machine's published dimensions; nothing is pre-rendered.</p>
+ <p class="fine">Everything on this page is drawn and animated live from that relation and the machine's published dimensions; nothing is pre-rendered.</p>
+ <div class="byline">
+  <div class="au"><img class="ph" src="../assets/photos/portrait.jpg" alt="Mostafa A. Atalla" width="62" height="62"><div><div class="nm">Mostafa A. Atalla, PhD</div><div class="af">TU Delft</div></div></div>
+  <div class="au"><img class="ph" src="paul.jpg" alt="Paul Breedveld" width="62" height="62" onerror="this.outerHTML='&lt;div class=&quot;ini&quot; aria-hidden=&quot;true&quot;&gt;PB&lt;/div&gt;'"><div><div class="nm">Prof. dr. ir. Paul Breedveld</div><div class="af">Medical Instruments &amp; Bio-Inspired Technology, TU Delft</div></div></div>
+ </div>
 </div></header>
 
 <section id="operate"><div class="wrap">
@@ -129,7 +181,7 @@ footer{padding:30px max(4vw,16px) 50px;color:var(--ink3);font-size:14px}
   <div class="opgrid">
    <div>
     <div id="opWrap" style="position:relative;touch-action:none"><svg id="op" aria-label="The mechanism computing your multiplication"></svg><div class="exhint">drag to orbit</div></div>
-    <div class="scroll wide" style="margin-top:4px"><svg id="opTim" aria-label="Timing of the current crank turn"></svg></div>
+    <div class="scrollhint">swipe sideways for the full turn →</div><div class="scroll wide" style="margin-top:4px"><svg id="opTim" aria-label="Timing of the current crank turn"></svg></div>
    </div>
    <aside class="opside">
     <div class="lbl" id="opNo">Ready</div>
@@ -252,7 +304,7 @@ footer{padding:30px max(4vw,16px) 50px;color:var(--ink3);font-size:14px}
    <span><button class="btn" id="simPlay">▶ Turn crank</button> <button class="btn o" id="simStep">Step ¼</button> <button class="btn o" id="simReset">Reset</button></span>
    <span><label>Speed</label><br><span class="seg" id="simSpd"><button data-v=".5">½×</button><button data-v="1" class="on">1×</button><button data-v="2.5">2.5×</button></span></span>
   </div>
-  <div class="scroll wide"><svg id="plan" aria-label="Plan view of the full machine"></svg></div>
+  <div class="scrollhint">swipe sideways for the full schematic →</div><div class="scroll wide"><svg id="plan" aria-label="Plan view of the full machine"></svg></div>
   <div class="scroll wide"><svg id="timing" aria-label="Timing diagram"></svg></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px 30px;align-items:baseline;margin-top:8px">
    <span><span class="lbl">Accumulator</span><br><span class="big" id="accR">0</span></span>
@@ -289,7 +341,9 @@ function latOf(th){                                  // 1 = tens aligned, 0 = un
  if(th<350) return 0;
  return .5*ease((th-350)/10);
 }
-const C={brass:'#B88A2E',brassL:'#F2C14E',tens:'#3B6FA0',tensL:'#86BCEB',rack:'#A9B1BA',rack0:'#7E858D',block:'#8F6B2A',rail:'#6E6253',ink:'#1E242B',accent:'#A8432A'};
+const C={brass:'#A9822F',brassL:'#EBC25A',tens:'#46698C',tensL:'#8DB4D9',rack:'#A9B1BA',rack0:'#7E858D',block:'#8F6B2A',rail:'#6E6253',ink:'#1A1814',accent:'#A3342A'};
+function fitText(svg,cap){if(!svg)return;const vb=svg.viewBox&&svg.viewBox.baseVal;const cw=svg.getBoundingClientRect().width;if(!cw||!vb||!vb.width)return;
+ const k=Math.min(cap||1.45,Math.max(1,vb.width/cw));svg.querySelectorAll('text').forEach(t=>{let b=t.dataset.fs;if(!b){b=t.getAttribute('font-size');if(!b)return;t.dataset.fs=b;}t.setAttribute('font-size',(parseFloat(b)*k).toFixed(1));});}
 function hex2rgb(h){h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}
 function mix(h,k,t){const a=hex2rgb(h),b=hex2rgb(k);return '#'+a.map((c,i)=>Math.round(c+(b[i]-c)*t).toString(16).padStart(2,'0')).join('');}
 function shade(h,f){return f>=1?mix(h,'#ffffff',f-1):mix(h,'#000000',1-f);}
@@ -356,11 +410,11 @@ function build3D(){
  bs.push({x0:tx-13,x1:tx+146,y0:yB,y1:yB+3,z0:-3,z1:1,c:C.rail});
  bs.push({x0:142+tx,x1:146+tx,y0:yF+3,y1:yB,z0:-3,z1:7.5,c:C.rail});
  return bs;}
-function bounds3D(){const P=7*S3.e;let a=1e9,b=-1e9,c=1e9,d=-1e9;
- for(const x of [-14,215])for(const y of [-P/2-8,9*P+8])for(const z of [-40,40]){const p=P3(x,y,z);a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1]);}
+function bounds3D(){const P=7*S3.e;let a=1e9,b=-1e9,c=1e9,d=-1e9;const nar=($('#iso').getBoundingClientRect().width||900)<600;
+ for(const x of [-14,nar?150:215])for(const y of [-P/2-8,9*P+8])for(const z of [-40,40]){const p=P3(x,y,z);a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1]);}
  return [a-4,c-2,b-a+8,d-c+4];}
 function render3D(){
- const svg=$('#iso');const bb=bounds3D();svg.setAttribute('viewBox',bb.map(v=>v.toFixed(1)).join(' '));
+ const svg=$('#iso');const bb=bounds3D();svg.setAttribute('viewBox',bb.map(v=>v.toFixed(1)).join(' '));const kk=bb[2]/(svg.getBoundingClientRect().width||1000),F1=(13*kk).toFixed(2),F2=(11.5*kk).toFixed(2);
  const bs=sortBoxes(build3D());let o='';
  for(const b of bs){const f=faces(b);const st=shade(b.c,.55);if(b.op&&b.op<1)o+=`<g opacity="${b.op}">`;
   o+=`<polygon points="${pts(f.top)}" fill="${shade(b.c,1.22)}" stroke="${st}" stroke-width=".12"/>`+
@@ -369,14 +423,15 @@ function render3D(){
   if(b.teeth){for(let x=b.x0+2;x<b.x1;x+=4){const a=P3(x,b.y0,b.z1),c=P3(x,b.y1,b.z1);o+=`<line x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${c[0].toFixed(2)}" y2="${c[1].toFixed(2)}" stroke="${shade(b.c,.6)}" stroke-width=".25"/>`;}}}
  // labels
  const P=7*S3.e;
- for(let r=0;r<=9;r++){const p=P3(196,P*(9-r),2);const dv=r?S3.d[r]/4:0;
-  o+=`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="3.4" font-family="Roboto Mono" fill="${C.ink}">${r}<tspan fill="${r&&dv>.05?C.accent:'#9aa'}" dx="1.5">${r?(dv>.005?'+'+dv.toFixed(1):'·'):'fixed'}</tspan></text>`;}
- const pb=P3(S3.s-13,-P/2-8,4*S3.mD-36);o+=`<text x="${(pb[0]-2).toFixed(1)}" y="${(pb[1]+6).toFixed(1)}" font-size="3.6" font-family="Roboto" fill="${C.ink}">multiplier body</text>`;
- const pc=P3(S3.s+146,-P/2-8,-3);o+=`<text x="${(pc[0]-6).toFixed(1)}" y="${(pc[1]+6).toFixed(1)}" font-size="3.2" font-family="Roboto" fill="#6E6253">crosshead</text>`;
- const pr=P3(205,9*P+2,8);o+=`<text x="${(pr[0]-10).toFixed(1)}" y="${(pr[1]-5).toFixed(1)}" font-size="3.2" font-family="Roboto Mono" fill="#7D8691">rack · teeth</text>`;
+ const showR=($('#iso').getBoundingClientRect().width||900)>=600;
+ for(let r=0;r<=9&&showR;r++){const p=P3(196,P*(9-r),2);const dv=r?S3.d[r]/4:0;
+  o+=`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="${F1}" font-family="Roboto Mono" fill="${C.ink}">${r}<tspan fill="${r&&dv>.05?C.accent:'#9aa'}" dx="1.5">${r?(dv>.005?'+'+dv.toFixed(1):'·'):'fixed'}</tspan></text>`;}
+ const pb=P3(S3.s-13,-P/2-8,4*S3.mD-36);o+=`<text x="${(pb[0]-2).toFixed(1)}" y="${(pb[1]+6).toFixed(1)}" font-size="${F1}" font-family="Roboto" fill="${C.ink}">multiplier body</text>`;
+ const pc=P3(S3.s+146,-P/2-8,-3);o+=`<text x="${(pc[0]-6).toFixed(1)}" y="${(pc[1]+6).toFixed(1)}" font-size="${F2}" font-family="Roboto" fill="#6E6253">crosshead</text>`;
+ const pr=P3(205,9*P+2,8);if(showR)o+=`<text x="${(pr[0]-10).toFixed(1)}" y="${(pr[1]-5).toFixed(1)}" font-size="${F2}" font-family="Roboto Mono" fill="#7D8691">rack · teeth</text>`;
  // axis triad
  const O=[bb[0]+14,bb[1]+bb[3]-10];const ax=[[1,0,0,'X',C.accent],[0,1,0,'Y',C.tens],[0,0,1,'Z',C.brass]];
- for(const a of ax){const p=P3(a[0]*12,a[1]*12,a[2]*12);o+=`<line x1="${O[0]}" y1="${O[1]}" x2="${(O[0]+p[0]).toFixed(1)}" y2="${(O[1]+p[1]).toFixed(1)}" stroke="${a[4]}" stroke-width=".7"/><text x="${(O[0]+p[0]*1.25).toFixed(1)}" y="${(O[1]+p[1]*1.25+1.2).toFixed(1)}" font-size="3.6" font-family="Roboto Mono" fill="${a[4]}" text-anchor="middle">${a[3]}</text>`;}
+ for(const a of ax){const p=P3(a[0]*12,a[1]*12,a[2]*12);o+=`<line x1="${O[0]}" y1="${O[1]}" x2="${(O[0]+p[0]).toFixed(1)}" y2="${(O[1]+p[1]).toFixed(1)}" stroke="${a[4]}" stroke-width=".7"/><text x="${(O[0]+p[0]*1.25).toFixed(1)}" y="${(O[1]+p[1]*1.25+1.2).toFixed(1)}" font-size="${F1}" font-family="Roboto Mono" fill="${a[4]}" text-anchor="middle">${a[3]}</text>`;}
  svg.innerHTML=o;
  // readout
  const al=alignedTable(S3.lat);
@@ -410,8 +465,9 @@ let R1=7;
 $('#mt').addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;R1=+td.dataset.r;setM(+td.dataset.m);});
 function renderProf(){const r=R1,m=S3.m,k=5.2,rowH=4*k,top=34;let o='';
  $('#profT').textContent=`Rack ${r}: the two plates encoding ${r} × m`;
- const panels=[['units',18,C.brass,C.brassL],['tens',348,C.tens,C.tensL]];
- for(const [t,x0,c,cl] of panels){
+ const nar=($('#prof').getBoundingClientRect().width||600)<520,PH=top+9*rowH+58;
+ const panels=nar?[['units',18,C.brass,C.brassL,0],['tens',18,C.tens,C.tensL,PH]]:[['units',18,C.brass,C.brassL,0],['tens',348,C.tens,C.tensL,0]];
+ for(const [t,x0,c,cl,oy] of panels){o+=`<g transform="translate(0 ${oy})">`;
   o+=`<text x="${x0}" y="20" font-size="14" font-family="Roboto Mono" fill="${c}" font-weight="500">${t} plate</text>`;
   o+=`<rect x="${x0-14}" y="${top}" width="14" height="${9*rowH}" fill="${C.block}"/>`;
   for(let q=1;q<=9;q++){const v=val(r,q,t),y=top+(q-1)*rowH;const on=q===m;
@@ -423,10 +479,10 @@ function renderProf(){const r=R1,m=S3.m,k=5.2,rowH=4*k,top=34;let o='';
   o+=`<rect x="${xn}" y="${y+2}" width="58" height="${rowH-4}" fill="${C.rack}"/><rect x="${xn+28}" y="${y-8}" width="30" height="${rowH+16}" fill="${C.rack}"/>`;
   if(v<10.5){const xa=x0+4*v*k+14;o+=`<line x1="${xa}" x2="${xn-1}" y1="${y+rowH/2}" y2="${y+rowH/2}" stroke="${C.accent}" stroke-width="1.6" marker-start="url(#pa)" marker-end="url(#pa)"/>`;}
   o+=`<text x="${x0}" y="${top+9*rowH+22}" font-size="12" font-family="Roboto Mono" fill="${C.ink}">row ${m}: v = ${v}</text>`;
-  o+=`<text x="${x0}" y="${top+9*rowH+40}" font-size="12" font-family="Roboto Mono" fill="${C.accent}">gap ${42-4*v} mm → push ${4*v} mm</text>`;}
- o='<defs><marker id="pa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#A8432A"/></marker></defs>'+o;
+  o+=`<text x="${x0}" y="${top+9*rowH+40}" font-size="12" font-family="Roboto Mono" fill="${C.accent}">gap ${42-4*v} mm → push ${4*v} mm</text></g>`;}
+ o='<defs><marker id="pa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#A3342A"/></marker></defs>'+o;
  o+=`<text x="${18+42*k+2}" y="${top-8}" font-size="10" font-family="Roboto Mono" fill="#999">rack nose, home</text>`;
- const svg=$('#prof');svg.setAttribute('viewBox',`-30 0 690 ${top+9*rowH+50}`);svg.innerHTML=o;}
+ const svg=$('#prof');svg.setAttribute('viewBox',nar?`-30 0 340 ${2*PH}`:`-30 0 690 ${top+9*rowH+50}`);svg.innerHTML=o;}
 
 /* ---------- §2 lift schematic ---------- */
 function renderLift(){const m=S3.m,k=2.4,lift=4*m*k;let o='';
@@ -454,15 +510,15 @@ function renderLift(){const m=S3.m,k=2.4,lift=4*m*k;let o='';
  o+=`<line x1="130" y1="${by+6}" x2="130" y2="${by+44}" stroke="${C.ink}" stroke-width="2" marker-end="url(#ah)"/><text x="138" y="${by+40}" font-size="12" font-family="Roboto Mono">W</text>`;
  // lever dial
  const lx=355,ly=250,lr=48;o+=`<path d="M${lx+lr*Math.cos(-150*deg)},${ly+lr*Math.sin(-150*deg)} A${lr},${lr} 0 0 1 ${lx+lr*Math.cos(-90*deg)},${ly+lr*Math.sin(-90*deg)}" fill="none" stroke="#bbb"/>`;
- for(let i=0;i<=9;i++){const a=(-150+i*60/9)*deg;o+=`<line x1="${lx+(lr-4)*Math.cos(a)}" y1="${ly+(lr-4)*Math.sin(a)}" x2="${lx+(lr+4)*Math.cos(a)}" y2="${ly+(lr+4)*Math.sin(a)}" stroke="#999"/><text x="${lx+(lr+13)*Math.cos(a)}" y="${ly+(lr+13)*Math.sin(a)+4}" font-size="10" text-anchor="middle" font-family="Roboto Mono" fill="${i===m?C.ink:'#aaa'}">${i}</text>`;}
+ for(let i=0;i<=9;i++){const a=(-150+i*60/9)*deg;o+=`<line x1="${lx+(lr-4)*Math.cos(a)}" y1="${ly+(lr-4)*Math.sin(a)}" x2="${lx+(lr+4)*Math.cos(a)}" y2="${ly+(lr+4)*Math.sin(a)}" stroke="#999"/><text x="${lx+(lr+13)*Math.cos(a)}" y="${ly+(lr+13)*Math.sin(a)+4}" font-size="10" text-anchor="middle" font-family="Roboto Mono" fill="${i===m?C.ink:'#aaa'}">${(i===m||i===0||i===9)?i:''}</text>`;}
  const a=(-150+m*60/9)*deg;o+=`<line x1="${lx}" y1="${ly}" x2="${lx+lr*Math.cos(a)}" y2="${ly+lr*Math.sin(a)}" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="5" fill="${C.ink}"/>`;
  o+=`<text x="${lx-60}" y="${ly+12}" font-size="11" font-family="Roboto" fill="#7D8691">lever, ≈60°</text>`;
  o+=`<text x="22" y="22" font-size="12" font-family="Roboto Mono" fill="${C.ink}">lift = ${4*m} mm (row ${m})</text>`;
  o='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1E242B"/></marker></defs>'+o;
- const svg=$('#lift');svg.setAttribute('viewBox','0 0 430 290');svg.innerHTML=o;}
+ const svg=$('#lift');svg.setAttribute('viewBox','0 0 430 290');svg.innerHTML=o;fitText(svg,1.35);}
 
 /* ---------- §3 chart ---------- */
-function renderChart(){const m=S3.m,t=S3.table;const W=640,H=330,x0=58,y0=290,sx=(W-150)/42,sy=(y0-24)/36;let o='';
+function renderChart(){const m=S3.m,t=S3.table;const W=Math.round(clamp($('#chart').getBoundingClientRect().width||640,330,820)),H=320,x0=50,y0=278,sx=(W-x0-118)/42,sy=(y0-24)/36;let o='';
  $('#chT').textContent=`m = ${m}, ${t} table`;
  for(let k=0;k<=9;k++){const y=y0-k*4*sy;o+=`<line x1="${x0}" x2="${x0+42*sx}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${x0-8}" y="${y+4}" text-anchor="end" font-size="11" font-family="Roboto Mono" fill="#999">${k}</text>`;}
  for(let s=0;s<=42;s+=6){const x=x0+s*sx;o+=`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y0+5}" stroke="#999"/><text x="${x}" y="${y0+18}" text-anchor="middle" font-size="11" font-family="Roboto Mono" fill="#999">${s}</text>`;}
@@ -558,7 +614,7 @@ function renderPlan(){const W=1240,H=560,sx=3.2,ry0=206,rp=30,p=52,x0=860,bx0=90
   o+=`<g transform="rotate(${rot.toFixed(1)} ${x} ${y})"><circle cx="${x}" cy="${y}" r="10" fill="${C.ink}"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y-10}" stroke="#fff" stroke-width="2"/></g>`;
   o+=`<text x="${x}" y="${yR(9)+30}" text-anchor="middle" font-size="16" font-family="Roboto Mono" fill="${C.ink}">${a}</text>`;}
  o+=`<text x="${x0-5.5*p}" y="${yR(9)+48}" font-size="12" font-family="Roboto" fill="#7D8691">multiplicand columns: pinion on rack a, one cross-shaft per column</text>`;
- const svg=$('#plan');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;}
+ const svg=$('#plan');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;fitText(svg,1.3);}
 function renderTiming(){const W=1240,x0=200,x1=1215,sx=(x1-x0)/360;const rows=[['frame stroke X',0],['table Y',1],['differential',2],['carry sweep',3],['carriage shift',4]];const rh=34,y0=40;let o='';
  o+=`<rect x="${x0}" y="10" width="${180*sx}" height="22" fill="#EAF1F8"/><rect x="${x0+180*sx}" y="10" width="${180*sx}" height="22" fill="#F7EEDB"/>`;
  o+=`<text x="${x0+90*sx}" y="26" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="${C.tens}">tens pass</text><text x="${x0+270*sx}" y="26" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="${C.brass}">units pass</text>`;
@@ -570,7 +626,7 @@ function renderTiming(){const W=1240,x0=200,x1=1215,sx=(x1-x0)/360;const rows=[[
  bar(2,20,90,'#7A8B99');bar(2,200,270,'#7A8B99');bar(3,100,155,'#D0342C');bar(3,280,335,'#D0342C');bar(4,100,200,C.brass);
  for(let t=0;t<=360;t+=45)o+=`<text x="${x0+t*sx}" y="${y0+5*rh+16}" text-anchor="middle" font-size="11" font-family="Roboto Mono" fill="#999">${t}°</text>`;
  o+=`<line id="tcur" x1="${x0}" x2="${x0}" y1="8" y2="${y0+5*rh+4}" stroke="${C.ink}" stroke-width="2"/>`;
- const svg=$('#timing');svg.setAttribute('viewBox',`0 0 ${W} ${y0+5*rh+26}`);svg.innerHTML=o;}
+ const svg=$('#timing');svg.setAttribute('viewBox',`0 0 ${W} ${y0+5*rh+26}`);svg.innerHTML=o;fitText(svg,1.45);}
 function moveCursor(){const x=200+SIM.th*(1015/360);const c=$('#tcur');if(c){c.setAttribute('x1',x);c.setAttribute('x2',x);}}
 $('#simPlay').onclick=()=>{if(SIM.done)simInit();SIM.play=!SIM.play;SIM.stopAt=null;simRead();};
 $('#simStep').onclick=()=>{if(SIM.done)simInit();SIM.stopAt=[90,180,270,360].find(a=>a>SIM.th+1e-6);SIM.play=true;simRead();};
@@ -593,6 +649,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   renderPlan();moveCursor();simRead();}
  requestAnimationFrame(loop);}
 syncBtns();simInit();SIM.speed=1;requestAnimationFrame(loop);
+let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{renderProf();renderLift();renderTiming();renderPlan();moveCursor();D=true;},120);});
 
 
 /* ================= Shared 3D assembly engine ================= */
@@ -619,7 +676,7 @@ const INFO={
 const _g=1;const ORDER=['ground','brackets','body','plates','carrier','lift','lever','cam','rocker','handle','crank','frame','camshaft','racks','xshaft','diff','carriage'];
 const SN={ground:'Bedplate (ground)',body:'Multiplier body',plates:'Plates',carrier:'Carrier',lift:'Lift gears + spring',lever:'Lever',cam:'Tens/units cam',rocker:'Rocking frame + bar',handle:'Handle',crank:'Crank + rod',frame:'Frame',camshaft:'Camshaft',racks:'Racks 0–9',brackets:'Rack supports',xshaft:'Cross-shafts',diff:'Double bevel',carriage:'Carriage'};
 const OFF={ground:[0,0,0],brackets:[0,0,0],body:[-60,0,55],plates:[-25,0,55],carrier:[-95,0,55],lift:[0,45,25],lever:[0,45,80],racks:[0,0,30],frame:[0,0,0],crank:[0,0,45],handle:[0,0,85],camshaft:[0,-45,0],cam:[-45,-45,0],rocker:[0,-30,-10],xshaft:[0,0,50],diff:[0,-25,28],carriage:[0,-35,75]};
-const GC={'Ground':'#5E646B','Store':'#B88A2E','Z · selection':'#8F6B2A','Y · table':'#3B6FA0','X · drive':'#A8432A','Sequence':'#6E6253','Signal':'#5E6B78'};
+const GC={'Ground':'#5E646B','Store':'#A9822F','Z · selection':'#8F6B2A','Y · table':'#46698C','X · drive':'#A3342A','Sequence':'#6E6253','Signal':'#5E6B78'};
 const COLX=i=>210-22*i;
 function mkView(azd,eld){const az=azd*deg,el=eld*deg;const v=[Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)];
  let R=[-v[1],v[0],0];const n=Math.hypot(R[0],R[1])||1;R=R.map(c=>c/n);const d=v.map(c=>-c);
@@ -734,7 +791,7 @@ function cylCap(b,side,V,n,fn){const ai='xyz'.indexOf(b.ax),c=[b.cx,b.cy,b.cz];c
  const e1=[0,0,0],e2=[0,0,0];const o=[0,1,2].filter(k=>k!==ai);e1[o[0]]=1;e2[o[1]]=1;
  const at=(rr,a)=>V.p(c[0]+rr*(Math.cos(a)*e1[0]+Math.sin(a)*e2[0]),c[1]+rr*(Math.cos(a)*e1[1]+Math.sin(a)*e2[1]),c[2]+rr*(Math.cos(a)*e1[2]+Math.sin(a)*e2[2]));
  const pts=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI+(b.rot||0);pts.push(at(fn?fn(i):b.r,a));}return {pts,c,at};}
-function draw(b,V,hl){const st=hl?'#A8432A':shade(b.c,.5),sw=hl?.8:.15;let o='';
+function draw(b,V,hl){const st=hl?'#A3342A':shade(b.c,.5),sw=hl?.8:.15;let o='';
  if(b.t==='b'){const v=V.v;const X=v[0]>0?b.x1:b.x0,Y=v[1]<0?b.y0:b.y1;
   const top=[V.p(b.x0,b.y0,b.z1),V.p(b.x1,b.y0,b.z1),V.p(b.x1,b.y1,b.z1),V.p(b.x0,b.y1,b.z1)];
   const fy=[V.p(b.x0,Y,b.z0),V.p(b.x1,Y,b.z0),V.p(b.x1,Y,b.z1),V.p(b.x0,Y,b.z1)];
@@ -747,10 +804,10 @@ function draw(b,V,hl){const st=hl?'#A8432A':shade(b.c,.5),sw=hl?.8:.15;let o='';
   o+=`<polygon points="${PS(hull(P0.pts.concat(P1.pts)))}" fill="${shade(b.c,.78)}" stroke="${st}" stroke-width="${sw}"/><polygon points="${PS(vis.pts)}" fill="${shade(b.c,1.12)}" stroke="${st}" stroke-width="${sw}"/>`;
   const cen=V.p(...vis.c);
   if(b.r>4&&b.dial===undefined){const q=vis.at(b.r*.8,b.rot||0);o+=`<line x1="${cen[0].toFixed(1)}" y1="${cen[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${shade(b.c,.45)}" stroke-width="${Math.max(.4,b.r/14)}"/>`;}
-  if(b.spiral){let p='';for(let i=0;i<=120;i++){const t=i/120;const q=vis.at(2+t*(b.r-3),t*8*Math.PI+(b.rot||0));p+=(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}o+=`<path d="${p}" fill="none" stroke="#A8432A" stroke-width=".5"/>`;}
+  if(b.spiral){let p='';for(let i=0;i<=120;i++){const t=i/120;const q=vis.at(2+t*(b.r-3),t*8*Math.PI+(b.rot||0));p+=(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}o+=`<path d="${p}" fill="none" stroke="#A3342A" stroke-width=".5"/>`;}
   if(b.groove){let p='';for(let i=0;i<=90;i++){const psi=i*4;const q=vis.at(13+8*latOf(psi),-Math.PI/2+(b.rot||0)-psi*deg);p+=(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}o+=`<path d="${p}" fill="none" stroke="#5a4210" stroke-width="1.6" stroke-linejoin="round"/>`;}
   if(b.dial!==undefined){const f=b.dial,bb=Math.floor(f+1e-9);o+=`<text x="${cen[0].toFixed(1)}" y="${(cen[1]+2.8).toFixed(1)}" text-anchor="middle" font-size="8" font-family="Roboto Mono" fill="#1E242B">${((bb%10)+10)%10}</text>`;}}
- else{const a=V.p(...b.a),c=V.p(...b.b);o+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${hl?'#A8432A':shade(b.c,.5)}" stroke-width="${b.w+.6}" stroke-linecap="round"/><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${b.c}" stroke-width="${b.w}" stroke-linecap="round"/>`;}
+ else{const a=V.p(...b.a),c=V.p(...b.b);o+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${hl?'#A3342A':shade(b.c,.5)}" stroke-width="${b.w+.6}" stroke-linecap="round"/><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${b.c}" stroke-width="${b.w}" stroke-linecap="round"/>`;}
  return o;}
 function shift(b,o){if(!o[0]&&!o[1]&&!o[2])return b;const n=Object.assign({},b);n.x0+=o[0];n.x1+=o[0];n.y0+=o[1];n.y1+=o[1];n.z0+=o[2];n.z1+=o[2];
  if(b.t==='c'){n.cx+=o[0];n.cy+=o[1];n.cz+=o[2];}if(b.t==='s'){n.a=b.a.map((c,i)=>c+o[i]);n.b=b.b.map((c,i)=>c+o[i]);}
@@ -764,11 +821,11 @@ function render(svg,P,V,o){const {out,sb}=sortP(P,V);
  svg.setAttribute('viewBox',vo.vb.map(v=>v.toFixed(1)).join(' '));
  let s='';for(const b of out){const hl=o.hl?o.hl.has(b.id):b.id===o.sel;let op=b.op||1;if(o.hl&&!hl)op*=o.dim;if(o.only&&!o.only.has(b.id))op*=o.ghost;if(op<.02)continue;
   s+=`<g data-p="${b.id}"${op<1?` opacity="${op.toFixed(2)}"`:''}>${draw(b,V,hl&&o.outline!==false)}</g>`;}
- if(o.labels){const fs=Math.max(5,vo.vb[2]/80);const seen={};
+ if(o.labels){const cw=svg.getBoundingClientRect().width||900;const fs=(cw<600?10.5:12.5)*vo.vb[2]/cw;const seen={};
   for(const b of P){if(!b.lab||seen[b.id])continue;seen[b.id]=1;const p=V.p(...b.lab),hl=b.id===o.sel;
-   s+=`<g data-p="${b.id}" style="cursor:pointer"><line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(p[1]-fs*1.6).toFixed(1)}" stroke="${hl?'#A8432A':'#9aa3ad'}" stroke-width="${fs/12}"/>`+
-    `<text x="${p[0].toFixed(1)}" y="${(p[1]-fs*1.9).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-family="Roboto" font-weight="${hl?500:400}" fill="${hl?'#A8432A':'#1E242B'}" paint-order="stroke" stroke="#fff" stroke-width="${(fs/4).toFixed(1)}">${SN[b.id]}</text></g>`;}}
- if(o.trails){const tw=Math.max(.4,vo.vb[2]/700);for(const [p0,p1] of o.trails){const a=V.p(...p0),c=V.p(...p1);s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="#A8432A" stroke-width="${tw.toFixed(2)}" stroke-dasharray="${(tw*5).toFixed(1)} ${(tw*4).toFixed(1)}" opacity=".55"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="${(tw*1.8).toFixed(1)}" fill="#A8432A" opacity=".55"/>`;}}
+   s+=`<g data-p="${b.id}" style="cursor:pointer"><line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(p[1]-fs*1.6).toFixed(1)}" stroke="${hl?'#A3342A':'#9aa3ad'}" stroke-width="${fs/12}"/>`+
+    `<text x="${p[0].toFixed(1)}" y="${(p[1]-fs*1.9).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-family="Roboto" font-weight="${hl?500:400}" fill="${hl?'#A3342A':'#1E242B'}" paint-order="stroke" stroke="#fff" stroke-width="${(fs/4).toFixed(1)}">${SN[b.id]}</text></g>`;}}
+ if(o.trails){const tw=Math.max(.4,vo.vb[2]/700);for(const [p0,p1] of o.trails){const a=V.p(...p0),c=V.p(...p1);s+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="#A3342A" stroke-width="${tw.toFixed(2)}" stroke-dasharray="${(tw*5).toFixed(1)} ${(tw*4).toFixed(1)}" opacity=".55"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="${(tw*1.8).toFixed(1)}" fill="#A3342A" opacity=".55"/>`;}}
  if(o.extra)s+=o.extra(V);
  svg.innerHTML=s;}
 function orbit(wrap,state,onChange,onTap){let dr=null,moved=0;
@@ -857,16 +914,16 @@ $('#opSpd').onclick=e=>{const v=e.target.dataset.v;if(!v)return;OP.speed=+v;docu
 // timing strip
 (function(){const W=1240,x0=170,x1=1225,sx=(x1-x0)/360,rh=26,y0=30;let o='';
  o+=`<rect x="${x0}" y="4" width="${180*sx}" height="20" fill="#EAF1F8"/><rect x="${x0+180*sx}" y="4" width="${180*sx}" height="20" fill="#F7EEDB"/>`;
- o+=`<text x="${x0+90*sx}" y="18" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="#3B6FA0">tens stroke</text><text x="${x0+270*sx}" y="18" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="#B88A2E">units stroke</text>`;
+ o+=`<text x="${x0+90*sx}" y="18" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="#46698C">tens stroke</text><text x="${x0+270*sx}" y="18" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="#B88A2E">units stroke</text>`;
  const rows=['frame stroke X','table Y','differential','carry','carriage shift'];
  rows.forEach((n,i)=>{o+=`<text x="${x0-10}" y="${y0+i*rh+rh/2+4}" text-anchor="end" font-size="12" font-family="Roboto" fill="#1E242B">${n}</text>`;});
- let p='';for(let t=0;t<=360;t+=3)p+=(t?'L':'M')+(x0+t*sx).toFixed(1)+','+(y0+rh-3-sOf(t)/42*(rh-6)).toFixed(1);o+=`<path d="${p}" fill="none" stroke="#A8432A" stroke-width="2"/>`;
- p='';for(let t=0;t<=360;t+=3)p+=(t?'L':'M')+(x0+t*sx).toFixed(1)+','+(y0+2*rh-5-latOf(t)*(rh-10)).toFixed(1);o+=`<path d="${p}" fill="none" stroke="#3B6FA0" stroke-width="2"/>`;
+ let p='';for(let t=0;t<=360;t+=3)p+=(t?'L':'M')+(x0+t*sx).toFixed(1)+','+(y0+rh-3-sOf(t)/42*(rh-6)).toFixed(1);o+=`<path d="${p}" fill="none" stroke="#A3342A" stroke-width="2"/>`;
+ p='';for(let t=0;t<=360;t+=3)p+=(t?'L':'M')+(x0+t*sx).toFixed(1)+','+(y0+2*rh-5-latOf(t)*(rh-10)).toFixed(1);o+=`<path d="${p}" fill="none" stroke="#46698C" stroke-width="2"/>`;
  const bar=(i,a,b,c)=>{o+=`<rect x="${x0+a*sx}" y="${y0+i*rh+7}" width="${(b-a)*sx}" height="${rh-14}" fill="${c}" rx="3"/>`;};
  bar(2,20,90,'#7A8B99');bar(2,200,270,'#7A8B99');bar(3,100,155,'#D0342C');bar(3,280,335,'#D0342C');bar(4,100,200,'#B88A2E');
  for(let t=0;t<=360;t+=45)o+=`<text x="${x0+t*sx}" y="${y0+5*rh+14}" text-anchor="middle" font-size="11" font-family="Roboto Mono" fill="#999">${t}°</text>`;
- o+=`<rect id="opSpan" x="0" y="4" width="0" height="${5*rh+26}" fill="#A8432A" opacity=".08"/><line id="opCur" x1="${x0}" x2="${x0}" y1="2" y2="${y0+5*rh+2}" stroke="#1E242B" stroke-width="2"/>`;
- const s=$('#opTim');s.setAttribute('viewBox',`0 0 ${W} ${y0+5*rh+20}`);s.innerHTML=o;OP.tx=[x0,sx];})();
+ o+=`<rect id="opSpan" x="0" y="4" width="0" height="${5*rh+26}" fill="#A3342A" opacity=".08"/><line id="opCur" x1="${x0}" x2="${x0}" y1="2" y2="${y0+5*rh+2}" stroke="#1E242B" stroke-width="2"/>`;
+ const s=$('#opTim');s.setAttribute('viewBox',`0 0 ${W} ${y0+5*rh+20}`);s.innerHTML=o;OP.tx=[x0,sx];fitText(s,1.45);window.addEventListener('resize',()=>fitText(s,1.45));})();
 function regUI(){const L=live();let h='';const pend=[];for(let j=0;j<14;j++)if(OP.reg[j]>=10)pend[j+1]=1;
  for(let j=12;j>=0;j--){const f=(OP.reg[j]%10)+L[j];const b=Math.floor(f+1e-9),fr=f-b;
   h+=`<div class="rd${L[j]>0?' on':''}"><div class="rw"><span style="transform:translateY(${(-fr*50).toFixed(1)}%)">${b%10}<br>${(b+1)%10}</span></div>${pend[j]?'<b></b>':''}<small>${j}</small></div>`;}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PHYS 200, played · Mostafa A. Atalla, PhD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto+Serif:opsz,wght@8..144,300;8..144,400&display=swap">
+<style>
+:root{--yale:#00356B;--yale2:#286DC0;--yale3:#63AAFF;--ink:#1D2733;--ink2:#4C5866;--ink3:#7A8592;--rule:#DDE2E8;--bg:#F5F7FA;--card:#fff;
+ --grip:#1F4E79;--slide:#C0532F;--slideT:#F6DDD3;--ok:#2F7D63;--okT:#DDEFE7;--band:#CFE3F7;
+ --sans:Roboto,system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace;--serif:"Roboto Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;font:300 16.5px/1.6 var(--sans);color:var(--ink);background:var(--bg)}
+b,strong{font-weight:500}a{color:var(--yale2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px);background:#fff;border-bottom:3px solid var(--yale)}
+.top .who{font-family:var(--serif);font-size:16px;color:var(--yale)}.top .who small{display:block;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.top .pos{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--yale)}
+.hero{background:var(--yale);color:#fff;padding:clamp(36px,6vw,64px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#BFD6F2}
+.hero h1{font:300 clamp(36px,5vw,58px)/1.05 var(--serif);margin:12px 0 14px}
+.hero p{max-width:66ch;color:#E3ECF7;margin:0}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{font:500 14px var(--sans);border-radius:6px;padding:10px 16px;border:1px solid #fff;text-decoration:none;cursor:pointer}
+.btn.w{background:#fff;color:var(--yale)}.btn.o{color:#fff;background:transparent}
+.hero .fine{font-size:13px;color:#BFD6F2;margin-top:18px}
+main{padding:28px max(4vw,16px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.k{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--yale2)}
+h2{font:300 clamp(26px,3vw,34px)/1.15 var(--serif);color:var(--yale);margin:6px 0 14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.asg{border:2px solid var(--yale)}
+.asg h3{margin:6px 0 8px;font:500 16px/1.35 var(--sans);color:var(--ink)}
+.asg ol{margin:8px 0 10px;padding-left:22px;font-size:14.5px;color:var(--ink2)}.asg ol li{margin:3px 0}
+.asg .links a{font-weight:500;margin-right:12px}
+.rail{display:grid;gap:14px}
+.rail .card p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.rail ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2)}.rail ul li{margin:3px 0}
+.stage{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.modes{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:20px;padding:3px;background:#fff}
+.seg button{font:500 14px var(--sans);border:0;background:transparent;padding:7px 16px;border-radius:16px;cursor:pointer;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--yale);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-top:1px solid var(--rule);background:#FAFBFD}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.ctl input[type=range]{width:200px;accent-color:var(--yale)}
+.ctl output{font:500 13px var(--mono);color:var(--ink);min-width:62px}
+.ctl button{font:500 13px var(--sans);border:1px solid var(--rule);background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+.ctl button:hover{border-color:var(--yale2)}
+.ctl [hidden]{display:none}
+.task{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px 16px;border-top:1px solid var(--rule)}
+.task .pill{font:500 12px var(--mono);background:var(--yale);color:#fff;border-radius:14px;padding:4px 10px;white-space:nowrap}
+.task p{margin:0;font-size:15px}.task .fb{margin-top:6px;font-size:14px;color:var(--ok)}.task .fb.bad{color:var(--slide)}
+.task .next{margin-top:8px;font:500 13px var(--sans);border:0;background:var(--yale);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer}
+.steps{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--rule)}
+.steps span{font:500 12px var(--mono);padding:4px 9px;border-radius:12px;border:1px solid var(--rule);color:var(--ink3)}
+.steps span.on{border-color:var(--yale);color:var(--yale)}.steps span.done{background:var(--okT);border-color:var(--ok);color:var(--ok)}
+.foot{background:var(--yale);color:#E3ECF7;padding:36px max(4vw,16px)}
+.foot h2{color:#fff}.foot .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px}
+.foot .cols div{border-top:1px solid #5B7FA8;padding-top:10px;font-size:14.5px}.foot .cols b{display:block;color:#fff;margin-bottom:4px}
+@media(max-width:760px){.foot .cols{grid-template-columns:1fr}}
+.legal{padding:16px max(4vw,16px) 30px;font-size:12.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<header class="top"><div class="who">Mostafa A. Atalla, PhD<small>A teaching demonstration</small></div><div class="pos">Yale Mechanical Engineering · Faculty application</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">A lecture, gamified · Yale PHYS 200 Fundamentals of Physics I</div>
+  <h1>PHYS 200, played</h1>
+  <p>Professor Shankar's Fundamentals of Physics teaches mechanics from first principles. Here one of its friction problems becomes a game: Problem 12 of Problem Set III, a block on an incline tied over a pulley to a hanging mass. You vary the hanging mass, feel where the block holds, slides and climbs, and only then meet the inequalities that the problem asks for. This is how I would teach a core subject: feel the physics first, then meet the equations.</p>
+  <div class="btns"><a class="btn w" href="#lab">▶ Play Problem 12</a><a class="btn o" href="#idea">The idea behind it</a></div>
+  <p class="fine">Prepared for the faculty search in robotics of the Department of Mechanical Engineering, Yale University (appointments from July 1, 2027).</p>
+</div></section>
+
+<main><div class="wrap">
+  <div class="k">Problem Set III · Problem 12 · played part by part</div>
+  <h2 id="lab">Static friction on a plane</h2>
+  <div class="modes"><span class="k" style="color:var(--ink3)">Five levels follow the five parts of the problem</span><span class="seg" role="group" aria-label="Mode"><button type="button" data-m="game" aria-pressed="true">🎮 Game</button><button type="button" data-m="explore" aria-pressed="false">🔬 Explore</button></span></div>
+  <div class="grid">
+    <div class="stage">
+      <svg id="sc" viewBox="0 0 760 420" role="img" aria-label="Block on an incline connected over a pulley to a hanging mass, with a friction gauge"></svg>
+      <div class="ctl">
+        <label>hanging mass m <input type="range" id="m" min="0" max="3" step="0.01" value="1.00"><output id="mo">1.00 kg</output></label>
+        <button type="button" id="pu">Push M uphill</button><button type="button" id="pd">Push M downhill</button><button type="button" id="rs">Reset</button>
+        <span id="ex" hidden><label>block M <input type="range" id="M" min="0.5" max="6" step="0.1" value="2"><output id="Mo">2.0 kg</output></label>
+        <label>angle α <input type="range" id="al" min="5" max="45" step="1" value="30"><output id="alo">30°</output></label>
+        <label>μs <input type="range" id="us" min="0.05" max="0.9" step="0.01" value="0.40"><output id="uso">0.40</output></label>
+        <label>μk <input type="range" id="uk" min="0.02" max="0.9" step="0.01" value="0.30"><output id="uko">0.30</output></label></span>
+      </div>
+      <div class="task" id="task"></div>
+      <div class="steps" id="steps"><span>i · slides down</span><span>ii · pulled up</span><span>iii · in between</span><span>iv · a small push</span><span>v · why not the reverse</span></div>
+    </div>
+    <aside class="rail">
+      <div class="card asg"><div class="k">The assignment</div>
+        <h3>PHYS 200 Problem Set III, Problem 12 (R. Shankar, Fall 2006)</h3>
+        <div style="font-size:14.5px;color:var(--ink2)">A block of mass M rests on a plane inclined at α, with static and kinetic friction coefficients μs and μk. A rope over a pulley ties it to a hanging mass m. Both start at rest and m is varied continuously. The problem asks:</div>
+        <ol><li>for which m the block starts sliding down as m is reduced</li><li>for which m it starts moving up as m is increased</li><li>what happens between these values</li><li>for which m motion can continue after a small push</li><li>why a large m drags M uphill, but no M lifts m</li></ol>
+        <div class="links"><a href="https://oyc.yale.edu/sites/default/files/problem_set_3_4.pdf" target="_blank" rel="noopener">Problem set ↗</a><a href="https://oyc.yale.edu/sites/default/files/problem_set_3_solutions_1.pdf" target="_blank" rel="noopener">Solutions ↗</a></div></div>
+      <div class="card"><div class="k">What you'll learn</div><p>Static friction is not a force with a value but a window: anything up to μs·N in either direction. The block holds for a whole range of m, and once it slides, kinetic friction narrows the window, so a push can keep it moving where it could never start on its own.</p></div>
+      <div class="card"><div class="k">The course material behind it</div><p><a href="https://oyc.yale.edu/physics/phys-200/lecture-4" target="_blank" rel="noopener">Lecture 4: Newton's laws, kinetic and static friction, inclined planes ↗</a><br><span style="font-size:13px;color:var(--ink3)">PHYS 200, Open Yale Courses · R. Shankar · CC BY-NC-SA</span></p></div>
+      <div class="card"><div class="k">Modelled vs illustrative</div>
+        <ul><li>Modelled: Newton's second law for M and m with an ideal rope and frictionless pulley; N = Mg cos α; static friction up to μs·N, kinetic μk·N; exactly the model of the problem and its posted solution.</li>
+        <li>Illustrative: the numbers (M = 2 kg, α = 30°, μs = 0.40, μk = 0.30; the problem is symbolic), push speed, drawing scale and scoring.</li></ul></div>
+    </aside>
+  </div>
+</div></main>
+
+<section class="foot" id="idea"><div class="wrap">
+  <div class="eyebrow">AI in the service of learning</div>
+  <h2>Feel it, explore it, then reflect on it</h2>
+  <p style="max-width:70ch;margin:0">Each idea is first felt through play with the course's own problem, then explored with the real model, with pauses to reflect, so that understanding comes from experience and stays honest about what is modelled and what is not. AI makes it practical to build such games for every course I teach.</p>
+  <div class="cols"><div><b>Feel</b>Vary m and watch the block hold, slip and climb, before any inequality.</div><div><b>Explore</b>Explore mode exposes M, α, μs and μk and every force on both masses.</div><div><b>Reflect</b>Each level ends by matching what you saw to the problem's own answer.</div></div>
+</div></section>
+<p class="legal">Built on the open course materials of PHYS 200 Fundamentals of Physics I (Open Yale Courses, R. Shankar), licensed CC BY-NC-SA 3.0. Prepared by Mostafa A. Atalla as a teaching demonstration for a faculty application. Not affiliated with or endorsed by Yale University. Nothing on this page is sent anywhere.</p>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const g = 9.81, D = Math.PI / 180;
+const P = { M: 2, al: 30, us: 0.40, uk: 0.30 };
+let m = 1.0, s = 0.45, v = 0, moving = 0, mode = 'game', lvl = 0, hist = [], t = 0, lastT = performance.now();
+const L = 1.0;                         /* incline travel, m */
+const lims = () => { const a = P.al * D, sa = Math.sin(a), ca = Math.cos(a);
+  return { dS: P.M * (sa - P.us * ca), uS: P.M * (sa + P.us * ca), dK: P.M * (sa - P.uk * ca), uK: P.M * (sa + P.uk * ca) }; };
+/* ---------- physics: x up the incline for M ---------- */
+function step(dt) {
+  const a = P.al * D, N = P.M * g * Math.cos(a), Fd = m * g - P.M * g * Math.sin(a), mt = P.M + m;
+  if (v === 0) {
+    if (Math.abs(Fd) > P.us * N) { v = 1e-6 * Math.sign(Fd); event(Fd > 0 ? 'up' : 'down'); }
+    else return;
+  }
+  const dir = Math.sign(v), acc = (Fd - dir * P.uk * N) / mt;
+  const nv = v + acc * dt;
+  if (Math.sign(nv) !== dir) { v = 0; }      /* kinetic friction stopped it */
+  else v = nv;
+  s += v * dt;
+  if (s > L - 0.02 || s < 0.06) { s = Math.min(L - 0.02, Math.max(0.06, s)); v = 0; event('end'); }
+}
+/* ---------- drawing ---------- */
+const svg = $('#sc');
+const X0 = 70, Y0 = 360, Lp = 430;
+function draw() {
+  const a = P.al * D, ca = Math.cos(a), sa = Math.sin(a), top = [X0 + Lp * ca, Y0 - Lp * sa];
+  const N = P.M * g * ca, Fd = m * g - P.M * g * sa, fmax = P.us * N;
+  const fr = v === 0 ? Math.max(-fmax, Math.min(fmax, -Fd)) : -Math.sign(v) * P.uk * N;   /* friction on M, + up the slope */
+  let h = `<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A97E"/><stop offset="1" stop-color="#9C7A50"/></linearGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EDF0"/><stop offset=".5" stop-color="#B7BFC7"/><stop offset="1" stop-color="#858E97"/></linearGradient>
+    <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C77F"/><stop offset=".55" stop-color="#C79A45"/><stop offset="1" stop-color="#9C7330"/></linearGradient>
+    <marker id="ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2F7D63"/></marker><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#C0532F"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1F4E79"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7A5A24"/></marker><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5E6670"/></marker></defs>
+    <rect x="0" y="${Y0}" width="560" height="60" fill="#E9ECEF"/><line x1="0" y1="${Y0}" x2="560" y2="${Y0}" stroke="#9AA3AC" stroke-width="1.5"/>
+    <polygon points="${X0},${Y0} ${top[0]},${top[1]} ${top[0]},${Y0}" fill="url(#wd)" stroke="#7C6040"/>`;
+  for (let i = 1; i < 7; i++) { const u = i / 7; h += `<line x1="${X0 + Lp * ca * u}" y1="${Y0 - Lp * sa * u + 6}" x2="${X0 + Lp * ca * u}" y2="${Y0 - 4}" stroke="#8A6A44" stroke-opacity=".25"/>`; }
+  h += `<path d="M${X0 + 60} ${Y0} A60 60 0 0 0 ${X0 + 60 * ca} ${Y0 - 60 * sa}" fill="none" stroke="#5A4630"/><text x="${X0 + 70}" y="${Y0 - 10}" font-size="13" fill="#3A2C1C">α = ${P.al}°</text>`;
+  /* pulley */
+  const pc = [top[0] + 4, top[1] - 16], pr = 15;
+  h += `<rect x="${pc[0] - 4}" y="${pc[1]}" width="8" height="${Y0 - pc[1]}" fill="url(#st)"/>`;
+  /* block M */
+  const bw = 74, bh = 46, sp = 40 + s / L * (Lp - 110), c = [X0 + sp * ca, Y0 - sp * sa];
+  const bc = [c[0] - sa * bh / 2 + ca * bw / 2, c[1] - ca * bh / 2 - sa * bw / 2];
+  const ropeA = [bc[0] + ca * bw / 2, bc[1] - sa * bw / 2];
+  const tang = [pc[0] - pr * sa, pc[1] - pr * ca];
+  h += `<line x1="${ropeA[0]}" y1="${ropeA[1]}" x2="${tang[0]}" y2="${tang[1]}" stroke="#3A3A3A" stroke-width="2"/>`;
+  /* hanging mass: rope length fixed */
+  const hx = pc[0] + pr, drop = 60 + s / L * 170;
+  const ms = 26 + 18 * Math.sqrt(m), hy = pc[1] + drop;
+  h += `<line x1="${hx}" y1="${pc[1]}" x2="${hx}" y2="${hy}" stroke="#3A3A3A" stroke-width="2"/>`;
+  h += `<circle cx="${pc[0]}" cy="${pc[1]}" r="${pr}" fill="url(#st)" stroke="#5E6670"/><circle cx="${pc[0]}" cy="${pc[1]}" r="3" fill="#3E454C"/>`;
+  h += `<g transform="translate(${hx} ${hy})"><rect x="${-ms / 2}" y="0" width="${ms}" height="${ms * 0.9}" rx="3" fill="url(#br)" stroke="#7A5A24"/><text x="0" y="${ms * 0.55}" text-anchor="middle" font-size="12" font-weight="500" fill="#3A2A10">m</text></g>`;
+  const col = v > 0 ? '#2F7D63' : v < 0 ? '#C0532F' : '#1F4E79';
+  h += `<g transform="translate(${bc[0]} ${bc[1]}) rotate(${-P.al})"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="3" fill="url(#st)" stroke="#5E6670"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="500" fill="#1D2733">M</text>
+    <rect x="${-bw / 2 + 4}" y="${bh / 2}" width="${bw - 8}" height="3" fill="${col}"/></g>`;
+  /* forces on M (explore, or always the friction arrow) */
+  const k = 6.2, AR = (o, len, dx, dy, c2, lab, lx = 5, ly = -4) => { const e = [o[0] + dx * len * k, o[1] + dy * len * k]; return Math.abs(len) < .05 ? '' : `<line x1="${o[0]}" y1="${o[1]}" x2="${e[0]}" y2="${e[1]}" stroke="${c2}" stroke-width="2.4" marker-end="url(#ah${{"#2F7D63":0,"#C0532F":1,"#1F4E79":2,"#7A5A24":3,"#5E6670":4}[c2]})"/><text x="${e[0] + lx}" y="${e[1] + ly}" font-size="12" fill="${c2}">${lab}</text>`; };
+  const fcol = Math.abs(fr) >= fmax - 1e-9 && v === 0 ? '#C0532F' : '#2F7D63';
+  const bot = [bc[0] + sa * bh / 2, bc[1] + ca * bh / 2];
+  h += AR(bot, Math.abs(fr), ca * Math.sign(fr || 1), -sa * Math.sign(fr || 1), fcol, 'friction', 4, 16);
+  if (mode === 'explore') { h += AR(ropeA, m * g, ca, -sa, '#1F4E79', 'T'); h += AR(bc, P.M * g * sa, -ca, sa, '#7A5A24', 'Mg sin α', -70, 18); h += AR(bot, N, -sa, -ca, '#5E6670', 'N', -18, 0); }
+  /* status */
+  const st = v > 0 ? ['M climbs', '#2F7D63'] : v < 0 ? ['M slides down', '#C0532F'] : ['M holds', '#1F4E79'];
+  h += `<text x="20" y="34" font-size="18" font-weight="500" fill="${st[1]}">${st[0]}</text><text x="20" y="56" font-size="13" fill="#4C5866" font-family="Roboto Mono, monospace">M = ${P.M.toFixed(1)} kg · α = ${P.al}° · μs = ${P.us.toFixed(2)} · μk = ${P.uk.toFixed(2)} · m = ${m.toFixed(2)} kg</text>`;
+  /* friction gauge */
+  const gx = 592, gy = 64, gh = 262, gw = 36, sc = gh / 2 / (P.us * P.M * g * ca * 1.6 + 1e-9), mid = gy + gh / 2;
+  const fneed = -Fd, Ym = val => mid - val * sc;
+  h += `<rect x="${gx - 14}" y="${gy - 40}" width="172" height="${gh + 96}" rx="10" fill="#fff" stroke="#DDE2E8"/>
+    <text x="${gx}" y="${gy - 18}" font-size="11.5" fill="#4C5866" font-family="Roboto Mono, monospace" letter-spacing="1">FRICTION ON M</text>
+    <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="4" fill="#F1F4F7"/>
+    <rect x="${gx}" y="${Ym(fmax)}" width="${gw}" height="${2 * fmax * sc}" fill="#CFE3F7"/>
+    <line x1="${gx - 4}" y1="${Ym(fmax)}" x2="${gx + gw + 4}" y2="${Ym(fmax)}" stroke="#C0532F" stroke-dasharray="4 3"/><line x1="${gx - 4}" y1="${Ym(-fmax)}" x2="${gx + gw + 4}" y2="${Ym(-fmax)}" stroke="#C0532F" stroke-dasharray="4 3"/>
+    <line x1="${gx - 4}" y1="${mid}" x2="${gx + gw + 4}" y2="${mid}" stroke="#9AA3AC"/>
+    <text x="${gx + gw + 8}" y="${Ym(fmax) + 4}" font-size="11.5" fill="#C0532F">+μs·N, up</text><text x="${gx + gw + 8}" y="${Ym(-fmax) + 4}" font-size="11.5" fill="#C0532F">−μs·N, down</text>
+    <text x="${gx + gw + 8}" y="${mid + 4}" font-size="11.5" fill="#7A8592">0</text>`;
+  const clamp = Math.max(-fmax * 1.55, Math.min(fmax * 1.55, fneed));
+  h += `<rect x="${gx - 3}" y="${Ym(clamp) - 4}" width="${gw + 6}" height="8" rx="3" fill="${Math.abs(fneed) > fmax ? '#C0532F' : '#1F4E79'}"/>`;
+  h += `<text x="${gx}" y="${gy + gh + 24}" font-size="12" fill="#1D2733">needed: ${fneed.toFixed(2)} N</text>`;
+  h += `<text x="${gx}" y="${gy + gh + 42}" font-size="12" fill="#4C5866">${v !== 0 ? 'sliding: μk·N = ' + (P.uk * N).toFixed(2) + ' N' : Math.abs(fneed) > fmax ? 'outside the window: slips' : 'inside the window: holds'}</text>`;
+  svg.innerHTML = h;
+}
+/* ---------- game ---------- */
+const T = lims();
+const lv = [
+  { pill: 'Part i', text: 'Start at m = 1.00 kg: the block holds. <b>Lower m slowly</b> until the block starts sliding down. Before you do: predict the value.', setup: () => { m = 1.0; }, ev: 'down', check: () => `It slipped at m = ${m.toFixed(2)} kg. The problem's answer: it slides when m &lt; M(sin α − μs cos α) = ${T.dS.toFixed(2)} kg.` },
+  { pill: 'Part ii', text: 'Reset and <b>raise m slowly</b> from 1.00 kg until the block starts moving up the slope.', setup: () => { m = 1.0; }, ev: 'up', check: () => `It moved at m = ${m.toFixed(2)} kg. The answer: m &gt; M(sin α + μs cos α) = ${T.uS.toFixed(2)} kg.` },
+  { pill: 'Part iii', text: 'Now sweep m anywhere between those two values and <b>watch the friction gauge</b>, not the block. Where does friction point at m = 1.00 kg? At 0.6 kg? At 1.5 kg? Press Next when you can say what static friction is doing.', setup: () => { m = 1.0; }, ev: null, check: () => 'Static friction takes whatever value keeps M at rest, anywhere inside the blue window, in either direction. It is zero exactly at m = M sin α = 1.00 kg. Nothing moves for the whole range.' },
+  { pill: 'Part iv', text: 'Set m = 0.40 kg, between the two windows, and press <b>Push M downhill</b>. Then try m = 1.60 kg and <b>Push M uphill</b>. Does the motion continue?', setup: () => { m = 0.40; }, ev: 'end', check: () => `Yes: once sliding, only μk·N resists, and μk &lt; μs. A push keeps M going down for m &lt; ${T.dK.toFixed(2)} kg and up for m &gt; ${T.uK.toFixed(2)} kg, values at which it could never start on its own.` },
+  { pill: 'Part v', text: 'Switch to <b>Explore</b> and make M as large as you like with m small. Can the block ever lift the hanging mass? Press Next when you have an answer.', setup: () => { m = 1.0; }, ev: null, check: () => 'No. Only the component Mg sin α pulls along the slope, so M can never lift more than Mg sin α ≤ Mg, and friction can only oppose motion. A heavy m hangs straight down with all of mg along the rope.' }];
+function showTask(msg, bad) {
+  if (mode === 'explore') { $('#task').innerHTML = '<span class="pill">Explore</span><div><p>All parameters are open. Every force on M is drawn; the gauge shows the friction M needs against the window ±μs·N.</p></div>'; return; }
+  const L0 = lv[lvl];
+  $('#task').innerHTML = `<span class="pill">${L0.pill}</span><div><p>${L0.text}</p>${msg ? `<p class="fb${bad ? ' bad' : ''}">${msg}</p><button class="next" type="button" id="nx">${lvl < 4 ? 'Next part →' : 'Start over'}</button>` : (L0.ev ? '' : '<button class="next" type="button" id="nx">Show the answer</button>')}</div>`;
+  const nx = $('#nx'); if (nx) nx.onclick = () => { if (msg) { lvl = (lvl + 1) % 5; reset(); } else showTask(L0.check()); };
+  $$('#steps span').forEach((e, i) => { e.className = i < lvl ? 'done' : i === lvl ? 'on' : ''; });
+}
+function event(kind) {
+  if (mode !== 'game') return;
+  const L0 = lv[lvl];
+  if (L0.ev && (L0.ev === kind || (L0.ev === 'end' && kind === 'end'))) showTask(L0.check());
+}
+function reset() { s = 0.45; v = 0; if (mode === 'game') { lv[lvl].setup(); } $('#m').value = m; $('#mo').textContent = m.toFixed(2) + ' kg'; showTask(); draw(); }
+$('#m').addEventListener('input', e => { m = +e.target.value; $('#mo').textContent = m.toFixed(2) + ' kg'; draw(); });
+$('#pu').onclick = () => { if (v === 0) v = 0.35; };
+$('#pd').onclick = () => { if (v === 0) v = -0.35; };
+$('#rs').onclick = reset;
+[['M', 'Mo', 'M', 1, ' kg'], ['al', 'alo', 'al', 0, '°'], ['us', 'uso', 'us', 2, ''], ['uk', 'uko', 'uk', 2, '']].forEach(([id, out, key, dp, u]) => $('#' + id).addEventListener('input', e => { P[key] = +e.target.value; if (P.uk > P.us) { P.uk = P.us; $('#uk').value = P.uk; $('#uko').textContent = P.uk.toFixed(2); } $('#' + out).textContent = (+e.target.value).toFixed(dp) + u; v = 0; draw(); }));
+$$('.seg button').forEach(b => b.onclick = () => { $$('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); mode = b.dataset.m; $('#ex').hidden = mode !== 'explore';
+  if (mode === 'game') { Object.assign(P, { M: 2, al: 30, us: 0.40, uk: 0.30 }); ['M', 'al', 'us', 'uk'].forEach(id => $('#' + id).value = P[id]); } reset(); });
+function loop(now) { const dt = Math.min(0.03, (now - lastT) / 1000); lastT = now; for (let i = 0; i < 4; i++) step(dt / 4); draw(); requestAnimationFrame(loop); }
+reset(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

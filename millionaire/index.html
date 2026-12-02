@@ -80,6 +80,25 @@ footer{padding:30px max(4vw,16px) 50px;color:var(--ink3);font-size:14px}
 .ix{font:300 30px var(--serif);color:var(--brass);line-height:1;margin-bottom:6px}
 @media (max-width:1000px){.exgrid{grid-template-columns:1fr}.exinfo{position:static}.insights{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.insights{grid-template-columns:1fr}}
+.opgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start;margin-top:10px}
+#op{min-height:280px;cursor:grab}
+.opside{background:#FBF9F5;border:1px solid var(--rule);border-radius:8px;padding:14px 16px;position:sticky;top:12px}
+.opbar{display:flex;gap:2px;flex-wrap:wrap}.opbar i{flex:1 1 6px;height:6px;background:#E6E0D4;border-radius:2px;min-width:4px}
+.opbar i.lv{background:#D9CDB4}.opbar i.d{background:var(--brass)}.opbar i.c{background:var(--accent)}
+.regrow{display:flex;gap:3px;margin-top:6px;flex-wrap:nowrap;overflow-x:auto}
+.rd{position:relative;text-align:center}.rd .rw{width:21px;height:30px;overflow:hidden;border:1px solid #D8CBB0;border-radius:3px;background:#fff;font:500 18px/30px var(--mono)}
+.rd .rw span{display:block}.rd.on .rw{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.rd small{display:block;font:400 9px var(--mono);color:var(--ink3)}.rd b{position:absolute;top:-3px;right:-3px;width:7px;height:7px;border-radius:50%;background:#D0342C}
+.focus{position:fixed;inset:0;z-index:100;background:#F7F4EE;display:flex;flex-direction:column}
+.focus[hidden]{display:none}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(3vw,14px);background:#fff;border-bottom:3px solid var(--brass)}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+.fbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);min-height:0}
+.fview{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;cursor:grab}
+.fview svg{width:100%;height:100%;max-height:100%}
+.finfo{overflow:auto;padding:16px 20px;background:#fff;border-left:1px solid var(--rule)}.finfo p{font-size:15.5px;margin:2px 0 14px}
+@media (max-width:1000px){.opgrid{grid-template-columns:1fr}.opside{position:static}}
+@media (max-width:760px){.fbody{grid-template-columns:1fr;grid-template-rows:42vh 1fr}.finfo{border-left:0;border-top:1px solid var(--rule)}}
 @media (max-width:860px){.two,.three{grid-template-columns:1fr}}
 </style>
 </head>
@@ -94,23 +113,56 @@ footer{padding:30px max(4vw,16px) 50px;color:var(--ink3);font-size:14px}
  <p style="color:var(--ink2);font-size:15px">Everything on this page is drawn and animated live from that relation and the machine's published dimensions; nothing is pre-rendered.</p>
 </div></header>
 
-<section id="exploded"><div class="wrap">
- <div class="num">§0 · Assembly</div>
- <h2>Exploded view of the multiplying unit</h2>
- <p>Sixteen part groups, three independent axes, one stroke. Pull the assembly apart, orbit it, and tap any part: the panel gives its function, the design decision behind it, and the numbers. The mechanism keeps running while exploded, so each part's motion can be read in isolation.</p>
- <div class="exgrid fig">
-  <div class="card" style="padding:10px">
-   <div id="exWrap" style="position:relative;touch-action:none"><svg id="ex" aria-label="Exploded isometric view of the multiplier unit"></svg>
-    <div class="exhint">drag to orbit · tap a part</div></div>
-   <div class="ctl" style="margin-top:6px">
-    <span><label for="exE">Explode</label><br><input id="exE" type="range" min="0" max="1" step="0.01" value="0.65"></span>
-    <span><span class="lbl">Lever m</span><br><span class="seg" id="exLev"></span></span>
-    <span><label for="exTh">Crank</label> <span class="lbl" id="exThv" style="color:var(--ink)">0°</span><br><input id="exTh" type="range" min="0" max="359" step="1" value="0"></span>
-    <span><button class="btn" id="exPlay">❚❚ Pause</button> <button class="btn o" id="exIso">Isolate: off</button> <button class="btn o" id="exView">Reset view</button></span>
-   </div>
-   <div id="exChips" class="chips"></div>
+<section id="operate"><div class="wrap">
+ <div class="num">Activity 1 · Operation</div>
+ <h2>Run your own multiplication through the mechanism</h2>
+ <p>Enter a multiplicand and a multiplier (up to six digits each) and press Start. The machine works through its own phases: setting, lever, table shift, tens stroke, return and carry, carriage shift, units stroke. Each phase is animated in the assembly, the parts doing the work are outlined, and the caption says what happens and which numbers move. Step mode waits for you after every phase; Play mode runs through.</p>
+ <div class="card">
+  <div class="ctl" style="margin-top:0">
+   <span><label for="opA">Multiplicand</label><br><input id="opA" type="text" inputmode="numeric" maxlength="6" value="2789"></span>
+   <span style="font:300 26px var(--serif)">×</span>
+   <span><label for="opB">Multiplier</label><br><input id="opB" type="text" inputmode="numeric" maxlength="6" value="46"></span>
+   <span><span class="lbl">Mode</span><br><span class="seg" id="opMode"><button data-v="step" class="on">Step</button><button data-v="play">Play</button></span></span>
+   <span><button class="btn" id="opGo">▶ Start</button> <button class="btn o" id="opRe">Restart</button></span>
+   <span><span class="lbl">Speed</span><br><span class="seg" id="opSpd"><button data-v=".5">½×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button></span></span>
   </div>
-  <aside class="card exinfo" id="exInfo"></aside>
+  <div class="opgrid">
+   <div>
+    <div id="opWrap" style="position:relative;touch-action:none"><svg id="op" aria-label="The mechanism computing your multiplication"></svg><div class="exhint">drag to orbit</div></div>
+    <div class="scroll wide" style="margin-top:4px"><svg id="opTim" aria-label="Timing of the current crank turn"></svg></div>
+   </div>
+   <aside class="opside">
+    <div class="lbl" id="opNo">Ready</div>
+    <h3 id="opTitle" style="font:300 23px/1.2 var(--serif);margin:4px 0 8px">Press Start</h3>
+    <p id="opText" style="font-size:15px;margin:0 0 10px">The mechanism will clear, take your multiplicand on its cross-shafts, and then process the multiplier from its highest digit down, one crank turn per digit.</p>
+    <div class="opbar" id="opBar"></div>
+    <div class="lbl" style="margin-top:14px">Accumulator (carriage)</div>
+    <div class="regrow" id="opReg"></div>
+    <div style="display:flex;gap:26px;margin-top:10px;flex-wrap:wrap">
+     <span><span class="lbl">Counter</span><br><span class="big" id="opCtr" style="font-size:22px">0</span></span>
+     <span><span class="lbl">Lever</span><br><span class="big" id="opLev" style="font-size:22px">–</span></span>
+     <span><span class="lbl">Crank</span><br><span class="big" id="opCr" style="font-size:22px">0°</span></span>
+    </div>
+   </aside>
+  </div>
+  <div class="log" id="opLog"></div>
+ </div>
+</div></section>
+
+<section id="design"><div class="wrap">
+ <div class="num">Activity 2 · Design</div>
+ <h2>Take the multiplying unit apart</h2>
+ <p>Sixteen part groups and three independent axes. Explode and reassemble the unit, orbit it, and tap any part to open it full screen, with its function, the design decision behind it, how it moves, and what it connects to. The crank keeps turning, so each part's own motion stays visible.</p>
+ <div class="card fig" style="padding:10px">
+  <div id="exWrap" style="position:relative;touch-action:none"><svg id="ex" aria-label="Exploded view of the multiplying unit"></svg>
+   <div class="exhint">drag to orbit · tap a part to open it</div></div>
+  <div class="ctl" style="margin-top:6px">
+   <span><button class="btn o" id="exAsm">◂ Assemble</button> <button class="btn" id="exExp">Explode ▸</button></span>
+   <span><label for="exE">Explode</label><br><input id="exE" type="range" min="0" max="1" step="0.01" value="0"></span>
+   <span><span class="lbl">Lever m</span><br><span class="seg" id="exLev"></span></span>
+   <span><button class="btn o" id="exPlay">❚❚ Pause crank</button> <button class="btn o" id="exView">Reset view</button></span>
+  </div>
+  <div id="exChips" class="chips"></div>
  </div>
  <h3 style="margin-top:22px">Four design decisions that make it work</h3>
  <div class="insights">
@@ -120,6 +172,19 @@ footer{padding:30px max(4vw,16px) 50px;color:var(--ink3);font-size:14px}
   <div class="card"><div class="ix">4</div><b>Two tables, one rack set.</b> Interleaving units and tens plates at half the rack pitch, and shifting the carriage one place between strokes, lets ten racks deliver both digits of every product without any tens hardware in the multiplier.</div>
  </div>
 </div></section>
+
+<div id="focus" class="focus" hidden>
+ <div class="fhead">
+  <div><span class="lbl" id="fGrp"></span><div id="fName" style="font:300 clamp(22px,3vw,30px)/1.1 var(--serif)"></div></div>
+  <div class="fbtns"><button class="btn o" id="fPrev">←</button><button class="btn o" id="fNext">→</button><button class="btn o" id="fCtx">Show in context</button><button class="btn" id="fClose">✕ Close</button></div>
+ </div>
+ <div class="fbody">
+  <div class="fview" id="fWrap" style="touch-action:none"><svg id="fsvg"></svg><div class="exhint">drag to orbit</div></div>
+  <div class="finfo" id="finfo"></div>
+ </div>
+</div>
+
+
 
 <section><div class="wrap">
  <div class="card">
@@ -529,90 +594,77 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  requestAnimationFrame(loop);}
 syncBtns();simInit();SIM.speed=1;requestAnimationFrame(loop);
 
-/* ================= Exploded assembly (§0) ================= */
-(function(){
-const EX={az:38,el:28,e:.65,m:7,th:0,play:true,sel:'body',iso:false,vb:null,drag:null};
-const A=[9,8,7,2]; // multiplicand 2789, column 0 = units
+
+/* ================= Shared 3D assembly engine ================= */
+const ASM=(function(){
 const INFO={
- body:{n:'Multiplier body',g:'Store',f:'Brass block, 35 × 58 × 13 mm, carrying nine pairs of stepped plates: the complete 1–9 table, units and tens stored separately.',i:'All 81 products sit in one rigid part, so one stroke delivers nine partial products in parallel. The speed comes from geometry rather than from additional mechanism; the cost is about 0.7 kg (with carrier) lifted, shifted and accelerated every stroke.',k:'9 plate pairs · 9 rows × 4 mm'},
- plates:{n:'Units and tens plates',g:'Store',f:'2 mm plates on 3.5 mm centres. Each 4 mm row protrudes by one digit of r × m, in steps of one rack tooth.',i:'Interleaving the two tables at half the rack pitch turns "which digit of the product" into a 3.5 mm sideways translation. One rack set serves both digits; aligning the tens one order higher is left to the carriage shift, not to extra hardware.',k:'2 mm · 3.5 mm centres · 4 mm per step'},
- carrier:{n:'Carrier',g:'Z · selection',f:'Holds the body. Its side lugs are driven fore-aft by vertical arms at the ends of the rails; its rear face carries the two lift racks.',i:'A serrated rack gives a detent every 4 mm while setting. During the cycle a notched rack and a plate sliding between the rack teeth lock the height. <i>Reading:</i> the stroke loads therefore never have to travel back through the lever train.',k:'≈0.7 kg with body · 9 × 4 mm lift'},
- lift:{n:'Lift shaft, Ø37 gear pair, clock spring',g:'Z · selection',f:'A short horizontal shaft drives two 37 mm gears symmetrically into the carrier racks. On motorised machines a clock spring balances the weight; hand machines omit it.',i:'Two racks driven from one shaft lift the body level without a guide carrying a moment. Full lift turns the gears ≈112°, a small part of a preloaded spring\'s range, so the balance stays near-neutral at every row (estimate from mass and gear size).',k:'τ ≈ 6.9 N × 18.5 mm ≈ 0.13 N·m (derived)',u:'Not stated in the source: whether these gears stay in mesh during the stroke. Drawn at the home position.'},
- lever:{n:'Lever and bevel pair',g:'Z · selection',f:'Ten positions on an arc of about 60°, connected through a pair of bevel gears to the lift shaft.',i:'<i>Reading:</i> ≈60° of lever for ≈112° of gear implies a step-up of roughly 2:1 in the bevel pair, giving ≈6.7° of lever per digit: coarse enough to set by feel against the detent.',k:'10 positions · ≈60° arc',u:'Lever location and bevel ratio are not given in the source; both are drawn schematically.'},
- racks:{n:'Racks 0–9',g:'Signal',f:'Brass, 3.5 × 10 × 314 mm, teeth at 4 mm pitch, on 7 mm centres. Pushed left to right by the plates; returned by the crosshead.',i:'The left end is reduced to 3.5 mm height to meet the body. <i>Reading:</i> being lower than the 4 mm row pitch, it can be met by only the selected row; row selection is a geometric filter rather than a clutch. Rack 0 never moves and locks any column set to zero.',k:'0–9 teeth · ≤ 36 mm travel'},
- brackets:{n:'Rack supports',g:'Signal',f:'Three cast-iron brackets with slots guide the racks; leaf springs under the left support give a detent at home.',i:'The racks are free sliders constrained only by their slots. Motor-driven machines add a spring-steel rubbing strip to each rack: friction placed deliberately where higher speed would make the racks over-run.',k:'3 brackets · slots on 7 mm centres'},
- frame:{n:'Frame: rails and crosshead',g:'X · drive',f:'Two brass rails of almost 400 mm and a solid crosshead form a rigid frame around the racks. It travels 42 mm, twice per turn.',i:'One rigid body both pushes (through the multiplier body) and returns (through the crosshead), so every rack is positively driven in both directions. Because the crosshead leads the racks, the return needs no spring and no separate timing.',k:'42 mm = 6 mm clearance + 9 × 4 mm'},
- crank:{n:'Crankshaft, crank and rod',g:'X · drive',f:'A short crankshaft driven 1:2 from the handle reciprocates the frame through a solid brass connecting rod: one handle turn, two strokes (tens, then units).',i:'Slider-crank kinematics bring the frame to zero velocity at the end of every stroke, and each rack stops where the frame reverses. At hand speed rack inertia is negligible; at motor speed (95 rpm) the racks tend to over-run, which is why motor machines carry the friction strips.',k:'1:2 from handle · 2 strokes per turn'},
- handle:{n:'Handle and 1:2 bevel',g:'X · drive',f:'Vertical driveshaft turned clockwise, one full turn per multiplier digit, never backwards.',i:'The handle is the only input during the cycle: stroke, table shift, carriage shift and carry all follow from its angle through the crankshaft and camshaft.',k:'1 turn per digit'},
- camshaft:{n:'Camshaft',g:'Sequence',f:'Runs across the front, one turn per cycle, driven 2:1 from the crankshaft. Carries the cams for table shift, differentials, carry and carriage shift.',i:'Everything except the stroke is a function of camshaft angle: the control logic is stored in cam profiles, the same way the arithmetic is stored in plates.',k:'1 turn per cycle',u:'Its drive from the crankshaft (a bevel pair) is indicated, not drawn.'},
- cam:{n:'Tens/units cam disc',g:'Y · table',f:'Brass, Ø57 × 10 mm, at the left end of the camshaft. Its groove rocks the frame that shifts the body 3.5 mm; a slot round its edge drives the carrier locking plate.',i:'A groove drives its follower in both directions, so the shift needs no return spring and its timing holds at any crank speed. The groove drawn here is the Y-position law of the timing diagram in §4, wrapped round the disc.',k:'Ø57 × 10 mm · 3.5 mm throw'},
- rocker:{n:'Rocking frame, rods and square bar',g:'Y · table',f:'A vertical 4 mm square bar on an arm at the top left of the body passes between two parallel rods on a cam-driven rocking frame.',i:'<i>Reading:</i> the bar slides freely up and down and along the rods, so this joint constrains only Y. The cam can position Y while the lever sets Z and the frame drives X: three actuators on one rigid body, none interfering. During the push a blade on the rear support arm enters a notch in the upper lug and takes over the Y lock.',k:'4 mm bar · 2 locking notches'},
- xshaft:{n:'Cross-shafts and sliding pinions',g:'Signal',f:'One shaft per column, at right angles above the racks. Setting a multiplicand digit a slides that column\'s pinion onto rack a.',i:'The product is formed as selection × displacement: the multiplicand chooses which rack each column reads, the multiplier sets how far every rack moves. Ten racks serve all columns. Shown here: 2789, four of the columns.',k:'1 pinion per column · rack a ↦ digit a'},
- diff:{n:'Double bevel ("differential")',g:'Signal',f:'Slides along each cross-shaft to drive the register from either side (add or subtract), and moves to neutral while the racks return.',i:'Reversal and declutching are one sliding part, switched by the camshaft: the return stroke cannot undo what the forward stroke added.',k:'engaged ≈20–90° and 200–270°'},
- carriage:{n:'Carriage: accumulator dials',g:'Signal',f:'16-digit accumulator (8-digit counter not drawn). Moves left one place between the tens and units strokes; returned by hand.',i:'The shift between strokes places the tens one order above the units, so one two-stroke turn adds a complete partial product. Watch the dials read 2789 × m at the end of each turn.',k:'16 + 8 digits · 1 place per digit'}
+ body:{n:'Multiplier body',g:'Store',f:'Brass block, 35 × 58 × 13 mm, carrying nine pairs of stepped plates: the complete 1–9 table, units and tens stored separately.',i:'All 81 products sit in one rigid part, so one stroke delivers nine partial products in parallel. The speed comes from geometry rather than from additional mechanism; the cost is about 0.7 kg (with carrier) lifted, shifted and accelerated every stroke.',k:'35 × 58 × 13 mm · 9 plate pairs · 9 rows × 4 mm',mv:'Z: lifted 4 mm per digit by the lever, before the cycle. Y: 3.5 mm by the cam at 0–20° and 170–200°. X: 42 mm with the frame, twice per turn.',l:['plates','carrier','rocker','frame','racks']},
+ plates:{n:'Units and tens plates',g:'Store',f:'2 mm plates on 3.5 mm centres. Each 4 mm row protrudes by one digit of r × m, in steps of one rack tooth.',i:'Interleaving the two tables at half the rack pitch turns "which digit of the product" into a 3.5 mm sideways translation. One rack set serves both digits; aligning the tens one order higher is left to the carriage shift, not to extra hardware.',k:'2 mm thick · 3.5 mm centres · 4 mm per step',mv:'Fixed in the body; they share all three of its translations.',l:['body','racks']},
+ carrier:{n:'Carrier',g:'Z · selection',f:'Holds the body. Its side lugs are driven fore-aft by vertical arms at the ends of the rails; its rear face carries the two lift racks.',i:'A serrated rack gives a detent every 4 mm while setting. During the cycle a notched rack and a plate sliding between the rack teeth lock the height. <i>Reading:</i> the stroke loads therefore never have to travel back through the lever train.',k:'≈0.7 kg with body · 9 × 4 mm lift',mv:'Z with the lever; X with the frame.',l:['body','lift','frame']},
+ lift:{n:'Lift shaft, Ø37 gear pair, clock spring',g:'Z · selection',f:'A short horizontal shaft drives two 37 mm gears symmetrically into the carrier racks. On motorised machines a clock spring balances the weight; hand machines omit it.',i:'Two racks driven from one shaft lift the body level without a guide carrying a moment. Full lift turns the gears ≈112°, a small part of a preloaded spring\'s range, so the balance stays near-neutral at every row (estimate from mass and gear size).',k:'τ ≈ 6.9 N × 18.5 mm ≈ 0.13 N·m (derived)',mv:'Rotates ≈12.4° per digit (4 mm on an 18.5 mm radius); static during the cycle.',l:['carrier','lever'],u:'Not stated in the source: whether these gears stay in mesh during the stroke. Drawn at the home position.'},
+ lever:{n:'Lever and bevel pair',g:'Z · selection',f:'Ten positions on an arc of about 60°, connected through a pair of bevel gears to the lift shaft.',i:'<i>Reading:</i> ≈60° of lever for ≈112° of gear implies a step-up of roughly 2:1 in the bevel pair, giving ≈6.7° of lever per digit: coarse enough to set by feel against the detent.',k:'10 positions · ≈60° arc',mv:'≈6.7° per digit, set between turns; locked during the cycle.',l:['lift'],u:'Lever location and bevel ratio are not given in the source; both are drawn schematically.'},
+ cam:{n:'Tens/units cam disc',g:'Y · table',f:'Brass, Ø57 × 10 mm, at the left end of the camshaft. Its groove rocks the frame that shifts the body 3.5 mm; a slot round its edge drives the carrier locking plate.',i:'A groove drives its follower in both directions, so the shift needs no return spring and its timing holds at any crank speed. The groove drawn here is the Y-position law of the timing diagram, wrapped round the disc.',k:'Ø57 × 10 mm · 3.5 mm throw',mv:'One turn per cycle with the camshaft.',l:['camshaft','rocker']},
+ rocker:{n:'Rocking frame, rods and square bar',g:'Y · table',f:'A vertical 4 mm square bar on an arm at the top left of the body passes between two parallel rods on a cam-driven rocking frame.',i:'<i>Reading:</i> the bar slides freely up and down and along the rods, so this joint constrains only Y. The cam can position Y while the lever sets Z and the frame drives X: three actuators on one rigid body, none interfering. During the push a blade on the rear support arm enters a notch in the upper lug and takes over the Y lock.',k:'4 mm square bar · 2 locking notches',mv:'Rods move ±1.75 mm in Y about mid position; the bar slides freely in X and Z between them.',l:['cam','body']},
+ handle:{n:'Handle and 1:2 bevel',g:'X · drive',f:'Vertical driveshaft turned clockwise, one full turn per multiplier digit, never backwards.',i:'The handle is the only input during the cycle: stroke, table shift, carriage shift and carry all follow from its angle through the crankshaft and camshaft.',k:'1 turn per digit · 1:2 to the crankshaft',mv:'One clockwise turn per multiplier digit.',l:['crank']},
+ crank:{n:'Crankshaft, crank and rod',g:'X · drive',f:'A short crankshaft driven 1:2 from the handle reciprocates the frame through a solid brass connecting rod: one handle turn, two strokes (tens, then units).',i:'Slider-crank kinematics bring the frame to zero velocity at the end of every stroke, and each rack stops where the frame reverses. At hand speed rack inertia is negligible; at motor speed (95 rpm) the racks tend to over-run, which is why motor machines carry friction strips.',k:'1:2 from handle · 2 strokes per turn',mv:'Two turns per handle turn; 42 mm of frame stroke per turn of the crank.',l:['handle','frame','camshaft']},
+ frame:{n:'Frame: rails and crosshead',g:'X · drive',f:'Two brass rails of almost 400 mm and a solid crosshead form a rigid frame around the racks. It travels 42 mm, twice per turn.',i:'One rigid body both pushes (through the multiplier body) and returns (through the crosshead), so every rack is positively driven in both directions. Because the crosshead leads the racks, the return needs no spring and no separate timing.',k:'42 mm = 6 mm clearance + 9 × 4 mm',mv:'X: 0 → 42 → 0 mm, twice per turn.',l:['crank','body','carrier','racks']},
+ camshaft:{n:'Camshaft',g:'Sequence',f:'Runs across the front, one turn per cycle, driven 2:1 from the crankshaft. Carries the cams for table shift, differentials, carry and carriage shift.',i:'Everything except the stroke is a function of camshaft angle: the control logic is stored in cam profiles, the same way the arithmetic is stored in plates.',k:'1 turn per cycle',mv:'One turn per cycle.',l:['crank','cam','diff','carriage'],u:'Its drive from the crankshaft (a bevel pair) is indicated, not drawn.'},
+ racks:{n:'Racks 0–9',g:'Signal',f:'Brass, 3.5 × 10 × 314 mm, teeth at 4 mm pitch, on 7 mm centres. Pushed left to right by the plates; returned by the crosshead.',i:'The left end is reduced to 3.5 mm height to meet the body. <i>Reading:</i> being lower than the 4 mm row pitch, it can be met by only the selected row; row selection is a geometric filter rather than a clutch. Rack 0 never moves and locks any column set to zero.',k:'0–9 teeth · ≤ 36 mm travel',mv:'X: out by 0–9 teeth when a plate meets them, home with the crosshead.',l:['plates','frame','xshaft','brackets']},
+ brackets:{n:'Rack supports',g:'Signal',f:'Three cast-iron brackets with slots guide the racks; leaf springs under the left support give a detent at home.',i:'The racks are free sliders constrained only by their slots. Motor-driven machines add a spring-steel rubbing strip to each rack: friction placed deliberately where higher speed would make the racks over-run.',k:'3 brackets · slots on 7 mm centres',mv:'Static.',l:['racks']},
+ xshaft:{n:'Cross-shafts and sliding pinions',g:'Signal',f:'One shaft per column, at right angles above the racks. Setting a multiplicand digit a slides that column\'s pinion onto rack a.',i:'The product is formed as selection × displacement: the multiplicand chooses which rack each column reads, the multiplier sets how far every rack moves. Ten racks serve all columns.',k:'1 pinion per column · rack a ↦ digit a',mv:'Pinions slide along Y when the multiplicand is set; each shaft turns with the rack under its pinion.',l:['racks','diff']},
+ diff:{n:'Double bevel ("differential")',g:'Signal',f:'Slides along each cross-shaft to drive the register from either side (add or subtract), and moves to neutral while the racks return.',i:'Reversal and declutching are one sliding part, switched by the camshaft: the return stroke cannot undo what the forward stroke added.',k:'engaged ≈20–90° and 200–270°',mv:'Slides to engage (add), reverse (subtract) or neutral (return).',l:['xshaft','carriage','camshaft']},
+ carriage:{n:'Carriage: accumulator dials',g:'Signal',f:'16-digit accumulator (the 8-digit counter is not drawn). Moves left one place between the tens and units strokes; returned by hand.',i:'The shift between strokes places the tens one order above the units, so one two-stroke turn adds a complete partial product.',k:'16 + 8 digits · 1 place per digit',mv:'X: one place left per multiplier digit, during 100–200°; dials turn with their shafts.',l:['diff','camshaft']}
 };
 const ORDER=['body','plates','carrier','lift','lever','cam','rocker','handle','crank','frame','camshaft','racks','brackets','xshaft','diff','carriage'];
 const SN={body:'Multiplier body',plates:'Plates',carrier:'Carrier',lift:'Lift gears + spring',lever:'Lever',cam:'Tens/units cam',rocker:'Rocking frame + bar',handle:'Handle',crank:'Crank + rod',frame:'Frame',camshaft:'Camshaft',racks:'Racks 0–9',brackets:'Rack supports',xshaft:'Cross-shafts',diff:'Double bevel',carriage:'Carriage'};
 const OFF={body:[-70,0,38],plates:[-30,0,38],carrier:[-70,40,38],lift:[-70,85,50],lever:[-105,110,80],racks:[0,0,0],brackets:[0,0,-32],
  frame:[0,0,-20],crank:[55,0,-8],handle:[80,-30,40],camshaft:[0,-55,-28],cam:[-45,-55,-28],rocker:[-25,-28,-45],xshaft:[15,0,30],diff:[90,-30,30],carriage:[190,-30,40]};
 const GC={'Store':'#B88A2E','Z · selection':'#8F6B2A','Y · table':'#3B6FA0','X · drive':'#A8432A','Sequence':'#6E6253','Signal':'#5E6B78'};
-let Vw;
-function view(){const az=EX.az*deg,el=EX.el*deg;const v=[Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)];
+const COLX=i=>210-22*i;
+function mkView(azd,eld){const az=azd*deg,el=eld*deg;const v=[Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)];
  let R=[-v[1],v[0],0];const n=Math.hypot(R[0],R[1])||1;R=R.map(c=>c/n);const d=v.map(c=>-c);
- const Up=[R[1]*d[2]-R[2]*d[1],R[2]*d[0]-R[0]*d[2],R[0]*d[1]-R[1]*d[0]];Vw={v,R,U:Up};}
-const pj=(x,y,z)=>[x*Vw.R[0]+y*Vw.R[1]+z*Vw.R[2],-(x*Vw.U[0]+y*Vw.U[1]+z*Vw.U[2])];
+ const Up=[R[1]*d[2]-R[2]*d[1],R[2]*d[0]-R[0]*d[2],R[0]*d[1]-R[1]*d[0]];
+ return {v,R,U:Up,p:(x,y,z)=>[x*R[0]+y*R[1]+z*R[2],-(x*Up[0]+y*Up[1]+z*Up[2])]};}
 const PS=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-/* primitives */
 function box(id,x0,x1,y0,y1,z0,z1,c,o={}){return Object.assign({t:'b',id,x0,x1,y0,y1,z0,z1,c},o);}
-function cyl(id,ax,cx,cy,cz,r,h,c,o={}){const e=[r,r,r];const ai='xyz'.indexOf(ax);e[ai]=h/2;const rt=r+(o.teeth?1.6:0);const E=[rt,rt,rt];E[ai]=h/2;
+function cyl(id,ax,cx,cy,cz,r,h,c,o={}){const ai='xyz'.indexOf(ax);const rt=r+(o.teeth?1.6:0);const E=[rt,rt,rt];E[ai]=h/2;
  return Object.assign({t:'c',id,ax,cx,cy,cz,r,h,c,x0:cx-E[0],x1:cx+E[0],y0:cy-E[1],y1:cy+E[1],z0:cz-E[2],z1:cz+E[2]},o);}
 function seg(id,a,b,w,c,o={}){return Object.assign({t:'s',id,a,b,w,c,x0:Math.min(a[0],b[0])-w/2,x1:Math.max(a[0],b[0])+w/2,y0:Math.min(a[1],b[1])-w/2,y1:Math.max(a[1],b[1])+w/2,z0:Math.min(a[2],b[2])-w/2,z1:Math.max(a[2],b[2])+w/2},o);}
-function regAt(th,m){const n=new Array(9).fill(0);const live=(t,ord,ph)=>{const s=sOf(th);A.forEach((a,i)=>{const v=val(a,m,t);n[i+ord]+= ph?Math.max(0,s-(42-4*v))/4:v;});};
- if(th<90)live('tens',1,true);else{live('tens',1,false);if(th>=155)carry(n);
-  if(th>=180&&th<270)live('units',0,true);else if(th>=270){live('units',0,false);if(th>=335)carry(n);}}
- return n;}
-function carry(n){for(let j=0;j<8;j++)while(n[j]>=10-1e-9){n[j]-=10;n[j+1]++;}}
-function build(){const th=EX.th,m=EX.m,s=sOf(th),lat=latOf(th),ty=-lat*3.5,tz=4*m,tx=s,P=[];
+function rackDisp(th,m){const d=[0];const s=sOf(th);for(let r=1;r<=9;r++){const t=th<180?'tens':'units',v=m?val(r,m,t):0,ph=th%180;d[r]=ph<=90?Math.max(0,s-(42-4*v)):Math.min(4*v,s);}return d;}
+/* st: {th, m, mD, a[6], pin[6], k, dials[13]} */
+function build(st){const th=st.th,m=st.m,s=sOf(th),lat=latOf(th),ty=-lat*3.5,tz=4*st.mD,tx=s,P=[];
  const al=lat>.98?'tens':lat<.02?'units':null;
- // body
  P.push(box('body',tx-13,tx,-2+ty,61.5+ty,tz-36,tz,C.block,{lab:[tx-13,30+ty,tz]}));
- P.push(box('rocker',tx-12,tx-4,-10+ty,-2+ty,tz-5,tz,'#7a5a22'));           // arm on body (moves with body; part of joint)
- P.push(box('rocker',tx-10,tx-6,-10+ty,-6+ty,tz-100,tz-5,'#5b636c'));        // vertical square bar
+ P.push(box('rocker',tx-12,tx-4,-10+ty,-2+ty,tz-5,tz,'#7a5a22'));
+ P.push(box('rocker',tx-10,tx-6,-10+ty,-6+ty,tz-100,tz-5,'#5b636c'));
  for(let r=1;r<=9;r++)for(const t of ['units','tens']){const yc=7*(9-r)+(t==='tens'?3.5:0)+ty;
   for(let q=1;q<=9;q++){const v=val(r,q,t);if(!v)continue;const on=q===m&&al===t;
-   P.push(box('plates',tx,tx+4*v,yc-1,yc+1,tz-4*q+.3,tz-4*q+3.7,on?(t==='units'?C.brassL:C.tensL):(t==='units'?C.brass:C.tens),{op:on?1:(al===t?.55:.25)}));}}
- // carrier + lift racks (rear face = +Y)
+   P.push(box('plates',tx,tx+4*v,yc-1,yc+1,tz-4*q+.3,tz-4*q+3.7,on?(t==='units'?C.brassL:C.tensL):(t==='units'?C.brass:C.tens),{op:on?1:(al===t?.5:.22)}));}}
  P.push(box('carrier',tx-13,tx,61.5+ty,64.5+ty,tz-40,tz+4,'#9C7A3C',{lab:[tx-6,64+ty,tz+4]}));
  P.push(box('carrier',tx-12,tx-8.5,64.5+ty,67+ty,tz-48,tz+10,C.rack,{teeth:'z'}));
  P.push(box('carrier',tx-4.5,tx-1,64.5+ty,67+ty,tz-48,tz+10,C.rack,{teeth:'z'}));
- // lift shaft + gears + spring (fixed, at home), axis X
- const gy=67+18.5,ga=(4*m)/18.5;
+ const gy=67+18.5,ga=(4*st.mD)/18.5;
  P.push(cyl('lift','x',-14,gy,0,2,40,'#6b7178',{lab:[-30,gy,4]}));
  P.push(cyl('lift','x',-10.25,gy,0,18.5,3.5,'#D9C79F',{teeth:26,rot:ga}));
  P.push(cyl('lift','x',-2.75,gy,0,18.5,3.5,'#D9C79F',{teeth:26,rot:ga}));
  P.push(cyl('lift','x',-22,gy,0,13,4,'#E8DCC2',{spiral:1,rot:ga}));
  P.push(cyl('lift','x',-31,gy,0,8,4,'#C9B27A',{teeth:12,rot:ga}));
- // lever (axis Z bevel + shaft + arm)
- const la=(-30+m*60/9)*deg, lx=-46,lz=10;
+ const la=(-30+st.mD*60/9)*deg,lx=-46,lz=10;
  P.push(cyl('lever','z',lx,gy,lz,15,4,'#C9B27A',{teeth:22,rot:la,lab:[lx,gy,lz+50]}));
  P.push(cyl('lever','z',lx,gy,lz+25,2,50,'#6b7178'));
  P.push(seg('lever',[lx,gy,lz+50],[lx+30*Math.sin(la),gy-30*Math.cos(la),lz+50],3,'#1E242B'));
  P.push(cyl('lever','z',lx+30*Math.sin(la),gy-30*Math.cos(la),lz+54,3.5,8,'#1E242B'));
- // racks
- const d=[0];for(let r=1;r<=9;r++){const t=th<180?'tens':'units',v=val(r,m,t),ph=th%180;d[r]=ph<=90?Math.max(0,s-(42-4*v)):Math.min(4*v,s);}
+ const d=rackDisp(th,m);
  for(let r=0;r<=9;r++){const y=7*(9-r),dd=d[r],c=r?C.rack:C.rack0;
   P.push(box('racks',42+dd,82+dd,y-1.75,y+1.75,.3,3.7,c));
-  P.push(box('racks',82+dd,182+dd,y-1.75,y+1.75,-3,7,c,{teeth:'x'}));}
- P[P.length-1].lab=[150,0,7];
- for(const bx of [64,140,176])P.push(box('brackets',bx-3,bx+3,-5,68,-14,-3.2,'#5c6168',{lab:bx===176?[bx,-5,-14]:null}));
- // frame
- P.push(box('frame',tx-22,tx+186,-12,-8,-26,-22,C.rail,{lab:[tx+90,-12,-26]}));
- P.push(box('frame',tx-22,tx+186,71,75,-26,-22,C.rail));
+  P.push(box('racks',82+dd,242+dd,y-1.75,y+1.75,-3,7,c,{teeth:'x',lab:r===9?[160,0,7]:null}));}
+ for(const bx of [64,150,236])P.push(box('brackets',bx-3,bx+3,-5,68,-14,-3.2,'#5c6168',{lab:bx===236?[bx,-5,-14]:null}));
+ P.push(box('frame',tx-22,tx+246,-12,-8,-26,-22,C.rail,{lab:[tx+110,-12,-26]}));
+ P.push(box('frame',tx-22,tx+246,71,75,-26,-22,C.rail));
  P.push(box('frame',tx-22,tx-16,-8,-2,-22,-2,C.rail));P.push(box('frame',tx-22,tx-16,65,71,-22,-2,C.rail));
- P.push(box('frame',182+tx,186+tx,-12,75,-22,7.5,C.rail));
- // crank, rod, handle
- const XC=267,ph=2*th*deg,px=XC-21*Math.cos(ph),pz=21*Math.sin(ph);
- P.push(seg('crank',[186+tx,22,2],[px,22,pz],5,'#B8892E'));
+ P.push(box('frame',242+tx,246+tx,-12,75,-22,7.5,C.rail));
+ const XC=327,ph=2*th*deg,px=XC-21*Math.cos(ph),pz=21*Math.sin(ph);
+ P.push(seg('crank',[246+tx,22,2],[px,22,pz],5,'#B8892E'));
  P.push(cyl('crank','y',XC,27,0,27,5,'#A9A08C',{rot:ph,lab:[XC,27,27]}));
  P.push(cyl('crank','y',px,22,pz,3,6,'#4a4f55'));
  P.push(cyl('crank','y',XC,5,0,3,62,'#6b7178'));
@@ -621,38 +673,33 @@ function build(){const th=EX.th,m=EX.m,s=sOf(th),lat=latOf(th),ty=-lat*3.5,tz=4*
  P.push(cyl('handle','z',XC,-38,52,3,80,'#6b7178'));
  const ha=th*deg;P.push(seg('handle',[XC,-38,92],[XC+40*Math.cos(ha),-38+40*Math.sin(ha),92],5,'#1E242B'));
  P.push(cyl('handle','z',XC+40*Math.cos(ha),-38+40*Math.sin(ha),100,4,16,'#3a2e22'));
- // camshaft + cam disc + rocker
- P.push(cyl('camshaft','x',95,-40,-60,3,320,'#6b7178',{lab:[180,-40,-57]}));
- P.push(cyl('camshaft','x',245,-40,-60,15,6,'#C9B27A',{teeth:20,rot:th*deg}));
+ P.push(cyl('camshaft','x',120,-40,-60,3,380,'#6b7178',{lab:[200,-40,-57]}));
+ P.push(cyl('camshaft','x',300,-40,-60,15,6,'#C9B27A',{teeth:20,rot:th*deg}));
  P.push(cyl('cam','x',-65,-40,-60,28.5,10,'#D8B567',{groove:1,rot:th*deg,lab:[-60,-40,-31]}));
  const fz=-60+13+8*lat;
  P.push(cyl('rocker','x',10,-12+ty,-50,1.1,80,'#3a4048'));P.push(cyl('rocker','x',10,-4+ty,-50,1.1,80,'#3a4048'));
  P.push(box('rocker',-31,-29,-14+ty,-2+ty,-53,-47,'#7d858e',{lab:[-30,-14+ty,-53]}));P.push(box('rocker',49,51,-14+ty,-2+ty,-53,-47,'#7d858e'));
  P.push(seg('rocker',[-30,-8+ty,-53],[-59,-40,fz],2,'#7d858e'));
- // cross-shafts, pinions, diff, carriage
- const kc=th<100?1:th<200?1-ease((th-100)/100):th<345?0:ease((th-345)/15);
- const reg=regAt(th,m);
- A.forEach((a,i)=>{const x=178-26*i,y=7*(9-a);
-  P.push(cyl('xshaft','y',x,21,13,1.6,98,'#6b7178',{lab:i===1?[x,70,13]:null}));
-  P.push(cyl('xshaft','y',x,y,12.5,5.5,3.5,'#2d3238',{teeth:10,rot:(a?d[a]:0)/5.5}));
-  P.push(cyl('diff','y',x,-30,13,6,3,'#C9B27A',{teeth:12,rot:(a?d[a]:0)/5.5,lab:i===0?[x,-30,19]:null}));
-  P.push(cyl('diff','z',x,-38,21,6,3,'#C9B27A',{teeth:12,rot:(a?d[a]:0)/5.5}));
-  P.push(cyl('diff','z',x,-38,30,1.4,16,'#6b7178'));});
- const cx0=178+26*kc;
- P.push(box('carriage',cx0-26*8+12,cx0+16,-52,-24,38,42,'#EFE7D6',{lab:[cx0-80,-52,42]}));
- for(let j=0;j<8;j++){const x=cx0-26*j,v=reg[j]%10;P.push(cyl('carriage','z',x,-38,44,10,4,'#ffffff',{dial:v}));}
+ for(let i=0;i<6;i++){const x=COLX(i),a=st.a[i],py=7*(9-st.pin[i]),ai=Math.round(st.pin[i]);const rot=(ai===st.pin[i]&&ai?d[ai]:0)/5.5;
+  P.push(cyl('xshaft','y',x,21,13,1.6,98,'#6b7178',{lab:i===2?[x,70,13]:null}));
+  P.push(cyl('xshaft','y',x,py,12.5,5.5,3.5,'#2d3238',{teeth:10,rot}));
+  P.push(cyl('diff','y',x,-30,13,6,3,'#C9B27A',{teeth:12,rot,lab:i===0?[x,-30,19]:null}));
+  P.push(cyl('diff','z',x,-38,21,6,3,'#C9B27A',{teeth:12,rot}));
+  P.push(cyl('diff','z',x,-38,30,1.4,16,'#6b7178'));}
+ const xj=j=>COLX(0)-22*(j-st.k);
+ P.push(box('carriage',xj(12)-12,xj(0)+12,-52,-24,38,42,'#EFE7D6',{lab:[xj(6),-52,42]}));
+ for(let j=0;j<13;j++)P.push(cyl('carriage','z',xj(j),-38,44,9,4,'#ffffff',{dial:st.dials[j]||0,ord:j}));
  return P;}
-function before(A,B){const e=1e-6,v=Vw.v;let r=0;const vote=x=>{if(r===0)r=x;else if(r!==x)r=2;};
- const sx=v[0]>0?1:-1,sy=v[1]<0?1:-1;
- if(A.x1<=B.x0+e)vote(-sx);else if(B.x1<=A.x0+e)vote(sx);
- if(A.y0>=B.y1-e)vote(-sy);else if(B.y0>=A.y1-e)vote(sy);
- if(A.z1<=B.z0+e)vote(-1);else if(B.z1<=A.z0+e)vote(1);
- return r===2?0:r;}
-function sbx(b){let a=1e9,c=-1e9,e=1e9,f=-1e9;for(const x of [b.x0,b.x1])for(const y of [b.y0,b.y1])for(const z of [b.z0,b.z1]){const p=pj(x,y,z);a=Math.min(a,p[0]);c=Math.max(c,p[0]);e=Math.min(e,p[1]);f=Math.max(f,p[1]);}return [a,c,e,f];}
-function order(bs){const n=bs.length,sb=bs.map(sbx),adj=Array.from({length:n},()=>[]),ind=new Array(n).fill(0);
+function sortP(bs,V){const n=bs.length,v=V.v,sx=v[0]>0?1:-1,sy=v[1]<0?1:-1;
+ const sb=bs.map(b=>{let a=1e9,c=-1e9,e=1e9,f=-1e9;for(const x of [b.x0,b.x1])for(const y of [b.y0,b.y1])for(const z of [b.z0,b.z1]){const p=V.p(x,y,z);a=Math.min(a,p[0]);c=Math.max(c,p[0]);e=Math.min(e,p[1]);f=Math.max(f,p[1]);}return [a,c,e,f];});
+ const bef=(A,B)=>{const e=1e-6;let r=0;const vote=x=>{if(r===0)r=x;else if(r!==x)r=2;};
+  if(A.x1<=B.x0+e)vote(-sx);else if(B.x1<=A.x0+e)vote(sx);
+  if(A.y0>=B.y1-e)vote(-sy);else if(B.y0>=A.y1-e)vote(sy);
+  if(A.z1<=B.z0+e)vote(-1);else if(B.z1<=A.z0+e)vote(1);return r===2?0:r;};
+ const adj=Array.from({length:n},()=>[]),ind=new Array(n).fill(0);
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=sb[i],b=sb[j];if(a[1]<=b[0]||b[1]<=a[0]||a[3]<=b[2]||b[3]<=a[2])continue;
-  const o=before(bs[i],bs[j]);if(o===-1){adj[i].push(j);ind[j]++;}else if(o===1){adj[j].push(i);ind[i]++;}}
- const dep=bs.map(b=>((b.x0+b.x1)*Vw.v[0]+(b.y0+b.y1)*Vw.v[1]+(b.z0+b.z1)*Vw.v[2])/2);
+  const o=bef(bs[i],bs[j]);if(o===-1){adj[i].push(j);ind[j]++;}else if(o===1){adj[j].push(i);ind[i]++;}}
+ const dep=bs.map(b=>((b.x0+b.x1)*v[0]+(b.y0+b.y1)*v[1]+(b.z0+b.z1)*v[2])/2);
  const out=[],done=new Array(n).fill(false);
  for(let k=0;k<n;k++){let best=-1;for(let i=0;i<n;i++)if(!done[i]&&ind[i]===0&&(best<0||dep[i]<dep[best]))best=i;
   if(best<0)for(let i=0;i<n;i++)if(!done[i]&&(best<0||dep[i]<dep[best]))best=i;
@@ -662,78 +709,216 @@ function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=
  const lo=[],up=[];for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q);}
  for(const q of p.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q);}
  return lo.slice(0,-1).concat(up.slice(0,-1));}
-function cylPts(b,side,rad,n,rot,fn){const ai='xyz'.indexOf(b.ax),c=[b.cx,b.cy,b.cz];c[ai]+=side*b.h/2;
- const e1=[0,0,0],e2=[0,0,0];const o=[0,1,2].filter(k=>k!==ai);e1[o[0]]=1;e2[o[1]]=1;const pts=[];
- for(let i=0;i<n;i++){const a=i/n*2*Math.PI+(rot||0);const rr=fn?fn(i,a):rad;pts.push(pj(c[0]+rr*(Math.cos(a)*e1[0]+Math.sin(a)*e2[0]),c[1]+rr*(Math.cos(a)*e1[1]+Math.sin(a)*e2[1]),c[2]+rr*(Math.cos(a)*e1[2]+Math.sin(a)*e2[2])));}
- return {pts,c,e1,e2};}
-function draw(b,hl){const st=hl?'#A8432A':shade(b.c,.5),sw=hl?.9:.15;let o='';
- if(b.t==='b'){const v=Vw.v;const X=v[0]>0?b.x1:b.x0,Y=v[1]<0?b.y0:b.y1;
-  const top=[pj(b.x0,b.y0,b.z1),pj(b.x1,b.y0,b.z1),pj(b.x1,b.y1,b.z1),pj(b.x0,b.y1,b.z1)];
-  const fy=[pj(b.x0,Y,b.z0),pj(b.x1,Y,b.z0),pj(b.x1,Y,b.z1),pj(b.x0,Y,b.z1)];
-  const fx=[pj(X,b.y0,b.z0),pj(X,b.y1,b.z0),pj(X,b.y1,b.z1),pj(X,b.y0,b.z1)];
+function cylCap(b,side,V,n,fn){const ai='xyz'.indexOf(b.ax),c=[b.cx,b.cy,b.cz];c[ai]+=side*b.h/2;
+ const e1=[0,0,0],e2=[0,0,0];const o=[0,1,2].filter(k=>k!==ai);e1[o[0]]=1;e2[o[1]]=1;
+ const at=(rr,a)=>V.p(c[0]+rr*(Math.cos(a)*e1[0]+Math.sin(a)*e2[0]),c[1]+rr*(Math.cos(a)*e1[1]+Math.sin(a)*e2[1]),c[2]+rr*(Math.cos(a)*e1[2]+Math.sin(a)*e2[2]));
+ const pts=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI+(b.rot||0);pts.push(at(fn?fn(i):b.r,a));}return {pts,c,at};}
+function draw(b,V,hl){const st=hl?'#A8432A':shade(b.c,.5),sw=hl?.8:.15;let o='';
+ if(b.t==='b'){const v=V.v;const X=v[0]>0?b.x1:b.x0,Y=v[1]<0?b.y0:b.y1;
+  const top=[V.p(b.x0,b.y0,b.z1),V.p(b.x1,b.y0,b.z1),V.p(b.x1,b.y1,b.z1),V.p(b.x0,b.y1,b.z1)];
+  const fy=[V.p(b.x0,Y,b.z0),V.p(b.x1,Y,b.z0),V.p(b.x1,Y,b.z1),V.p(b.x0,Y,b.z1)];
+  const fx=[V.p(X,b.y0,b.z0),V.p(X,b.y1,b.z0),V.p(X,b.y1,b.z1),V.p(X,b.y0,b.z1)];
   o+=`<polygon points="${PS(top)}" fill="${shade(b.c,1.2)}" stroke="${st}" stroke-width="${sw}"/><polygon points="${PS(fy)}" fill="${b.c}" stroke="${st}" stroke-width="${sw}"/><polygon points="${PS(fx)}" fill="${shade(b.c,.74)}" stroke="${st}" stroke-width="${sw}"/>`;
-  if(b.teeth==='x'){for(let x=b.x0+2;x<b.x1;x+=4){const a=pj(x,b.y0,b.z1),c=pj(x,b.y1,b.z1);o+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${shade(b.c,.6)}" stroke-width=".3"/>`;}}
-  if(b.teeth==='z'){for(let z=b.z0+2;z<b.z1;z+=4){const a=pj(b.x0,Y,z),c=pj(b.x1,Y,z);o+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${shade(b.c,.6)}" stroke-width=".3"/>`;}}}
- else if(b.t==='c'){const n=b.teeth?b.teeth*2:28,tf=b.teeth?((i)=>i%2?b.r+1.6:b.r):null;
-  const P0=cylPts(b,-1,b.r,n,b.rot,tf),P1=cylPts(b,1,b.r,n,b.rot,tf);
-  const ai='xyz'.indexOf(b.ax);const vis=Vw.v[ai]>0?P1:P0;
+  if(b.teeth==='x'){for(let x=b.x0+2;x<b.x1;x+=4){const a=V.p(x,b.y0,b.z1),c=V.p(x,b.y1,b.z1);o+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${shade(b.c,.6)}" stroke-width=".3"/>`;}}
+  if(b.teeth==='z'){for(let z=b.z0+2;z<b.z1;z+=4){const a=V.p(b.x0,Y,z),c=V.p(b.x1,Y,z);o+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${shade(b.c,.6)}" stroke-width=".3"/>`;}}}
+ else if(b.t==='c'){const n=b.teeth?b.teeth*2:28,tf=b.teeth?(i=>i%2?b.r+1.6:b.r):null;
+  const P0=cylCap(b,-1,V,n,tf),P1=cylCap(b,1,V,n,tf);const ai='xyz'.indexOf(b.ax);const vis=V.v[ai]>0?P1:P0;
   o+=`<polygon points="${PS(hull(P0.pts.concat(P1.pts)))}" fill="${shade(b.c,.78)}" stroke="${st}" stroke-width="${sw}"/><polygon points="${PS(vis.pts)}" fill="${shade(b.c,1.12)}" stroke="${st}" stroke-width="${sw}"/>`;
-  const cen=pj(...vis.c);const at=(rr,a)=>pj(vis.c[0]+rr*(Math.cos(a)*vis.e1[0]+Math.sin(a)*vis.e2[0]),vis.c[1]+rr*(Math.cos(a)*vis.e1[1]+Math.sin(a)*vis.e2[1]),vis.c[2]+rr*(Math.cos(a)*vis.e1[2]+Math.sin(a)*vis.e2[2]));
-  if(b.r>4&&b.dial===undefined){const q=at(b.r*.8,b.rot||0);o+=`<line x1="${cen[0].toFixed(1)}" y1="${cen[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${shade(b.c,.45)}" stroke-width="${Math.max(.4,b.r/14)}"/>`;}
-  if(b.spiral){let p='';for(let i=0;i<=120;i++){const t=i/120;const q=at(2+t*(b.r-3),t*8*Math.PI+(b.rot||0));p+=(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}o+=`<path d="${p}" fill="none" stroke="#A8432A" stroke-width=".5"/>`;}
-  if(b.groove){let p='';for(let i=0;i<=90;i++){const psi=i*4;const ang=Math.PI/2+(b.rot||0)-psi*deg;const rr=13+8*latOf(psi);const q=at(rr,ang);p+=(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}
-   o+=`<path d="${p}" fill="none" stroke="#5a4210" stroke-width="1.6" stroke-linejoin="round"/>`;}
-  if(b.dial!==undefined){const f=b.dial,bb=Math.floor(f),fr=f-bb;o+=`<text x="${cen[0].toFixed(1)}" y="${(cen[1]+2.6).toFixed(1)}" text-anchor="middle" font-size="8" font-family="Roboto Mono" fill="#1E242B" opacity="${(1-fr*.6).toFixed(2)}">${bb%10}</text>`;}}
- else{const a=pj(...b.a),c=pj(...b.b);o+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${hl?'#A8432A':shade(b.c,.5)}" stroke-width="${b.w+.6}" stroke-linecap="round"/><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${b.c}" stroke-width="${b.w}" stroke-linecap="round"/>`;}
+  const cen=V.p(...vis.c);
+  if(b.r>4&&b.dial===undefined){const q=vis.at(b.r*.8,b.rot||0);o+=`<line x1="${cen[0].toFixed(1)}" y1="${cen[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${shade(b.c,.45)}" stroke-width="${Math.max(.4,b.r/14)}"/>`;}
+  if(b.spiral){let p='';for(let i=0;i<=120;i++){const t=i/120;const q=vis.at(2+t*(b.r-3),t*8*Math.PI+(b.rot||0));p+=(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}o+=`<path d="${p}" fill="none" stroke="#A8432A" stroke-width=".5"/>`;}
+  if(b.groove){let p='';for(let i=0;i<=90;i++){const psi=i*4;const q=vis.at(13+8*latOf(psi),Math.PI/2+(b.rot||0)-psi*deg);p+=(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}o+=`<path d="${p}" fill="none" stroke="#5a4210" stroke-width="1.6" stroke-linejoin="round"/>`;}
+  if(b.dial!==undefined){const f=b.dial,bb=Math.floor(f+1e-9);o+=`<text x="${cen[0].toFixed(1)}" y="${(cen[1]+2.8).toFixed(1)}" text-anchor="middle" font-size="8" font-family="Roboto Mono" fill="#1E242B">${((bb%10)+10)%10}</text>`;}}
+ else{const a=V.p(...b.a),c=V.p(...b.b);o+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${hl?'#A8432A':shade(b.c,.5)}" stroke-width="${b.w+.6}" stroke-linecap="round"/><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="${b.c}" stroke-width="${b.w}" stroke-linecap="round"/>`;}
  return o;}
 function shift(b,o){if(!o[0]&&!o[1]&&!o[2])return b;const n=Object.assign({},b);n.x0+=o[0];n.x1+=o[0];n.y0+=o[1];n.y1+=o[1];n.z0+=o[2];n.z1+=o[2];
- if(b.t==='c'){n.cx+=o[0];n.cy+=o[1];n.cz+=o[2];}if(b.t==='s'){n.a=[b.a[0]+o[0],b.a[1]+o[1],b.a[2]+o[2]];n.b=[b.b[0]+o[0],b.b[1]+o[1],b.b[2]+o[2]];}
- if(b.lab)n.lab=[b.lab[0]+o[0],b.lab[1]+o[1],b.lab[2]+o[2]];return n;}
-function render(){view();const e=ease(EX.e);
- const prims=build().map(b=>shift(b,OFF[b.id].map(c=>c*e)));
- const {out,sb}=order(prims);
- let a=1e9,c=-1e9,f=1e9,g=-1e9;for(const q of sb){a=Math.min(a,q[0]);c=Math.max(c,q[1]);f=Math.min(f,q[2]);g=Math.max(g,q[3]);}
- const fz0=Math.max(6,(c-a)/80);const tgt=[a-14,f-fz0*3.5,c-a+28,g-f+fz0*3.5+10];if(!EX.vb)EX.vb=tgt;else EX.vb=EX.vb.map((v,i)=>v+(tgt[i]-v)*.12);
- const svg=$('#ex');svg.setAttribute('viewBox',EX.vb.map(v=>v.toFixed(1)).join(' '));
- let o='';let cur=null;
- for(const b of out){const hl=b.id===EX.sel;const dim=EX.iso&&!hl;
-  const op=(b.op||1)*(dim?.12:1);o+=`<g data-p="${b.id}"${op<1?` opacity="${op.toFixed(2)}"`:''}>${draw(b,hl)}</g>`;}
- // labels
- const fs=Math.max(6,EX.vb[2]/80);const seen={};
- for(const b of prims){if(!b.lab||seen[b.id])continue;seen[b.id]=1;if(e<.35&&b.id!==EX.sel)continue;
-  const p=pj(...b.lab),hl=b.id===EX.sel;const nm=SN[b.id];
-  o+=`<g data-p="${b.id}" style="cursor:pointer"><line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(p[1]-fs*1.6).toFixed(1)}" stroke="${hl?'#A8432A':'#9aa3ad'}" stroke-width="${fs/12}"/>`+
-   `<text x="${p[0].toFixed(1)}" y="${(p[1]-fs*1.9).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-family="Roboto" font-weight="${hl?500:400}" fill="${hl?'#A8432A':'#1E242B'}" paint-order="stroke" stroke="#fff" stroke-width="${(fs/4).toFixed(1)}">${nm}</text></g>`;}
- svg.innerHTML=o;$('#exThv').textContent=Math.round(EX.th)+'°';$('#exTh').value=Math.round(EX.th);}
-function info(){const d=INFO[EX.sel];const col=GC[d.g];
- $('#exInfo').innerHTML=`<div class="lbl" style="color:${col}">${d.g}</div><h3 style="font:300 24px/1.15 var(--serif);margin:4px 0 10px">${d.n}</h3>`+
- `<div class="lbl">Function</div><p>${d.f}</p><div class="lbl">Design insight</div><p>${d.i}</p><div class="lbl">Numbers</div><p style="font-family:var(--mono);font-size:13.5px">${d.k}</p>`+
- (d.u?`<p class="note" style="font-size:13px">${d.u}</p>`:'')+`<div class="exnav"><button class="btn o" data-nav="-1">← prev</button><button class="btn o" data-nav="1">next →</button></div>`;
- document.querySelectorAll('#exChips button').forEach(b=>b.classList.toggle('on',b.dataset.p===EX.sel));}
-function pick(id){EX.sel=id;info();render();}
-// UI
-(function(){const L=$('#exLev');for(let m=1;m<=9;m++){const b=document.createElement('button');b.textContent=m;b.dataset.m=m;L.appendChild(b);}
- const sync=()=>{L.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===EX.m));$('#exPlay').textContent=EX.play?'❚❚ Pause':'▶ Run';$('#exIso').textContent='Isolate: '+(EX.iso?'on':'off');};
- L.onclick=e=>{const m=+e.target.dataset.m;if(m){EX.m=m;EX.th=0;sync();render();}};
- $('#exE').oninput=e=>{EX.e=+e.target.value;render();};
- $('#exTh').oninput=e=>{EX.play=false;EX.th=+e.target.value;sync();render();};
- $('#exPlay').onclick=()=>{EX.play=!EX.play;sync();};
- $('#exIso').onclick=()=>{EX.iso=!EX.iso;sync();render();};
- $('#exView').onclick=()=>{EX.az=38;EX.el=28;render();};
- const ch=$('#exChips');let lastG='';for(const id of ORDER){const g=INFO[id].g;if(g!==lastG){const s=document.createElement('span');s.className='chipg';s.textContent=g;s.style.color=GC[g];ch.appendChild(s);lastG=g;}
-  const b=document.createElement('button');b.textContent=SN[id];b.dataset.p=id;ch.appendChild(b);}
- ch.onclick=e=>{const p=e.target.dataset.p;if(p)pick(p);};
- $('#exInfo').onclick=e=>{const n=+e.target.dataset.nav;if(n){const i=(ORDER.indexOf(EX.sel)+n+ORDER.length)%ORDER.length;pick(ORDER[i]);}};
- const W=$('#exWrap');let moved=0;
- W.addEventListener('pointerdown',e=>{EX.drag=[e.clientX,e.clientY,EX.az,EX.el];moved=0;W.setPointerCapture(e.pointerId);});
- W.addEventListener('pointermove',e=>{if(!EX.drag)return;const dx=e.clientX-EX.drag[0],dy=e.clientY-EX.drag[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
-  if(moved>4){EX.az=EX.drag[2]-dx*.35;EX.el=clamp(EX.drag[3]+dy*.25,8,75);if(!EX.play)render();}});
- W.addEventListener('pointerup',e=>{const was=EX.drag;EX.drag=null;if(was&&moved<=4){const t=document.elementFromPoint(e.clientX,e.clientY);const g=t&&t.closest('[data-p]');if(g)pick(g.dataset.p);}});
- sync();info();render();
- let last=performance.now();(function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(EX.play){EX.th=(EX.th+dt*45)%360;render();}requestAnimationFrame(tick);})(last);
+ if(b.t==='c'){n.cx+=o[0];n.cy+=o[1];n.cz+=o[2];}if(b.t==='s'){n.a=b.a.map((c,i)=>c+o[i]);n.b=b.b.map((c,i)=>c+o[i]);}
+ if(b.lab)n.lab=b.lab.map((c,i)=>c+o[i]);return n;}
+function explode(P,e,off){const f=ease(e),O=off||OFF;return f<=0?P:P.map(b=>shift(b,(O[b.id]||[0,0,0]).map(c=>c*f)));}
+/* o: {hl:Set|null, dim:number (opacity of non-hl), labels:bool, sel:id, filter:fn, vbObj:{vb}, fit:[...]} */
+function render(svg,P,V,o){const {out,sb}=sortP(P,V);
+ let bnd=o.fit;if(!bnd){let a=1e9,c=-1e9,f=1e9,g=-1e9;sb.forEach((q,i)=>{if(o.fitIds&&!o.fitIds.has(P[i].id))return;a=Math.min(a,q[0]);c=Math.max(c,q[1]);f=Math.min(f,q[2]);g=Math.max(g,q[3]);});bnd=[a,c,f,g];}
+ const pad=(bnd[1]-bnd[0])*.05+6,fz0=Math.max(5,(bnd[1]-bnd[0])/75);const tgt=[bnd[0]-pad,bnd[2]-pad-(o.labels?fz0*3:0),bnd[1]-bnd[0]+2*pad,bnd[3]-bnd[2]+2*pad+(o.labels?fz0*3:0)];
+ const vo=o.vbObj;if(!vo.vb||o.snap)vo.vb=tgt;else vo.vb=vo.vb.map((v,i)=>v+(tgt[i]-v)*(o.lerp||.12));
+ svg.setAttribute('viewBox',vo.vb.map(v=>v.toFixed(1)).join(' '));
+ let s='';for(const b of out){const hl=o.hl?o.hl.has(b.id):b.id===o.sel;let op=b.op||1;if(o.hl&&!hl)op*=o.dim;if(o.only&&!o.only.has(b.id))op*=o.ghost;if(op<.02)continue;
+  s+=`<g data-p="${b.id}"${op<1?` opacity="${op.toFixed(2)}"`:''}>${draw(b,V,hl&&o.outline!==false)}</g>`;}
+ if(o.labels){const fs=Math.max(5,vo.vb[2]/80);const seen={};
+  for(const b of P){if(!b.lab||seen[b.id])continue;seen[b.id]=1;const p=V.p(...b.lab),hl=b.id===o.sel;
+   s+=`<g data-p="${b.id}" style="cursor:pointer"><line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(p[1]-fs*1.6).toFixed(1)}" stroke="${hl?'#A8432A':'#9aa3ad'}" stroke-width="${fs/12}"/>`+
+    `<text x="${p[0].toFixed(1)}" y="${(p[1]-fs*1.9).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-family="Roboto" font-weight="${hl?500:400}" fill="${hl?'#A8432A':'#1E242B'}" paint-order="stroke" stroke="#fff" stroke-width="${(fs/4).toFixed(1)}">${SN[b.id]}</text></g>`;}}
+ if(o.extra)s+=o.extra(V);
+ svg.innerHTML=s;}
+function orbit(wrap,state,onChange,onTap){let dr=null,moved=0;
+ wrap.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY,state.az,state.el];moved=0;wrap.setPointerCapture(e.pointerId);});
+ wrap.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr[0],dy=e.clientY-dr[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+  if(moved>4){state.az=dr[2]-dx*.35;state.el=clamp(dr[3]+dy*.25,8,75);onChange();}});
+ wrap.addEventListener('pointerup',e=>{const was=dr;dr=null;if(was&&moved<=4&&onTap){const t=document.elementFromPoint(e.clientX,e.clientY);const g=t&&t.closest('[data-p]');if(g)onTap(g.dataset.p);}});}
+return {INFO,ORDER,SN,GC,mkView,build,explode,render,orbit,rackDisp,COLX};
 })();
-window.EX=EX;window.exRender=render;
+
+/* ================= Activity 1: Operation ================= */
+(function(){
+const OP={az:30,el:26,vbObj:{},mode:'step',speed:1,started:false,run:false,wait:false,hold:0,steps:[],si:-1,p:0,
+ a:[0,0,0,0,0,0],pin:[0,0,0,0,0,0],mb:[],n:0,t:0,th:0,m:0,mD:0,k:0,reg:new Array(15).fill(0),ctr:new Array(8).fill(0),A:'',B:'',dirty:true};
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const pow=(i)=>10n**BigInt(i);
+function regBig(){let v=0n;for(let j=14;j>=0;j--)v=v*10n+BigInt(OP.reg[j]);return v;}
+function readIn(){const A=($('#opA').value.replace(/\D/g,'')||'0').slice(0,6).replace(/^0+(?=\d)/,''),B=($('#opB').value.replace(/\D/g,'')||'0').slice(0,6).replace(/^0+(?=\d)/,'');$('#opA').value=A;$('#opB').value=B;return [A,B];}
+function partial(t,m,k){let s=0n;OP.a.forEach((a,i)=>{s+=BigInt(t==='tens'?T(a,m):U(a,m))*pow(i+k);});return s;}
+const HL={setup:['xshaft','carriage','diff'],lever:['lever','lift','carrier','body','plates'],s0:['cam','rocker','body','plates','diff','camshaft'],
+ tens:['handle','crank','frame','body','plates','racks','xshaft','diff','carriage'],r1:['frame','racks','diff','carriage','camshaft'],
+ s1:['carriage','cam','rocker','body','plates','camshaft'],units:['handle','crank','frame','body','plates','racks','xshaft','diff','carriage'],r2:['frame','racks','carriage','camshaft'],done:['carriage']};
+function buildSteps(){const S=[{ty:'setup',dur:2.2}];
+ for(let t=0;t<OP.n;t++){S.push({ty:'lever',t,dur:1.3});
+  for(const [key,a0,a1] of [['s0',0,20],['tens',20,90],['r1',90,155],['s1',155,200],['units',200,270],['r2',270,360]])S.push({ty:'arc',key,t,a0,a1,dur:(a1-a0)/32});}
+ S.push({ty:'done',dur:.01});return S;}
+function caption(st){const n=OP.n,t=st.t,m=OP.mb[t],kt=n-t,colTxt=OP.a.slice(0,Math.max(1,OP.A.length)).slice().reverse().join(', ');
+ const nm=`Turn ${t+1} of ${n}`;
+ if(st.ty==='setup')return ['Setting','Clear the register and set the multiplicand',`Each column's pinion slides along its cross-shaft onto the rack named by its digit: racks ${colTxt} for ${OP.A}. The carriage starts ${n} place${n>1?'s':''} to the right, so the first tens land at order ${n}.`];
+ if(st.ty==='lever')return [nm,`Lever to ${m}`,`Multiplier digit ${m}, taken from the highest digit down. The body rises to row ${m} (${4*m} mm); detent and notched rack hold the height for the whole turn.`];
+ if(st.ty==='done'){const ok=regBig()===BigInt(OP.A)*BigInt(OP.B);return ['Result',`${fmtN(OP.A)} × ${fmtN(OP.B)} = ${fmtN(regBig())}`,`${ok?'Correct.':'Mismatch.'} Read from the accumulator after ${n} crank turn${n>1?'s':''}; the counter shows the multiplier, ${OP.B}. A repeated-addition machine would have needed ${OP.B.split('').reduce((s,c)=>s+ +c,0)} turns.`];}
+ const tens=[...Array(9)].map((_,i)=>T(i+1,m)).join(' '),units=[...Array(9)].map((_,i)=>U(i+1,m)).join(' ');
+ switch(st.key){
+  case 's0':return [nm+' · 0–20°','Shift to the tens table','The cam slides the body 3.5 mm: tens plates now face the racks, units plates pass into the gaps. Differentials engage the register. The plates are still within the 6 mm clearance, so nothing touches yet.'];
+  case 'tens':return [nm+' · 20–90°','Tens stroke',`The frame pulls the body 42 mm. Each plate meets its rack after 42 − 4v mm and pushes it v teeth: racks 1…9 advance ${tens} (tens of r × ${m}). Each column's dial turns with the rack under its pinion, at orders ${kt} and up: adding ${fmtN(partial('tens',m,kt))}.`];
+  case 'r1':{const pend=[];for(let j=0;j<14;j++)if(OP.reg[j]>=10)pend.push(j);
+   return [nm+' · 90–155°','Return and carry',`Differentials disengage, so the crosshead can pull the racks home without subtracting. Carry cams sweep the dials: ${pend.length?'dial'+(pend.length>1?'s':'')+' at order '+pend.join(', ')+' passed 9 and carr'+(pend.length>1?'y':'ies')+' 1 upward.':'no dial passed 9, nothing to carry.'} The carriage starts moving left at 100°.`];}
+  case 's1':return [nm+' · 155–200°','Carriage one place left, shift to units',`The carriage completes its one-place move, so the units of this digit will land at order ${kt-1}, one below the tens. The cam slides the body back 3.5 mm: units plates face the racks.`];
+  case 'units':return [nm+' · 200–270°','Units stroke',`Second stroke of the same turn. Racks 1…9 advance ${units} (units of r × ${m}); the dials add ${fmtN(partial('units',m,kt-1))}. The counter advances by ${m} at order ${kt-1}.`];
+  case 'r2':{const pend=[];for(let j=0;j<14;j++)if(OP.reg[j]>=10)pend.push(j);
+   return [nm+' · 270–360°','Return, carry, release',`Racks return with the crosshead; ${pend.length?'carries from order '+pend.join(', ')+' are executed':'no carries are pending'}. Locks release at 350°, and the turn ends with the body halfway between its tables.`];}
+ }}
+function event(e){const t=OP.t,m=OP.mb[t],kt=OP.n-t;
+ if(e===90){OP.a.forEach((a,i)=>{OP.reg[i+kt]+=T(a,m);});log(`turn ${t+1}, m = ${m}: tens  +${fmtN(partial('tens',m,kt))}`);}
+ if(e===155||e===335)for(let j=0;j<14;j++)while(OP.reg[j]>=10){OP.reg[j]-=10;OP.reg[j+1]++;}
+ if(e===270){OP.a.forEach((a,i)=>{OP.reg[i+kt-1]+=U(a,m);});OP.ctr[kt-1]+=m;log(`turn ${t+1}, m = ${m}: units +${fmtN(partial('units',m,kt-1))}   → ${fmtN(regBig())}`);}}
+function log(h){const L=$('#opLog');L.innerHTML+=(L.innerHTML?'<br>':'')+h;L.scrollTop=1e6;}
+function kAt(){const kt=OP.n-OP.t,th=OP.th;return th<100?kt:th<200?kt-ease((th-100)/100):kt-1;}
+function live(){const L=new Array(15).fill(0);if(!OP.started||OP.t>=OP.n)return L;const th=OP.th,m=OP.mb[OP.t],kt=OP.n-OP.t;
+ const tens=th>20&&th<90,units=th>200&&th<270;if(!tens&&!units)return L;const d=ASM.rackDisp(th,m),k=tens?kt:kt-1;
+ OP.a.forEach((a,i)=>{if(a)L[i+k]=d[a]/4;});return L;}
+function enter(i){OP.si=i;OP.p=0;const st=OP.steps[i];
+ if(st.ty==='lever'){OP.t=st.t;OP.m0=OP.mD;OP.m=OP.mb[st.t];}
+ if(st.ty==='arc'){OP.t=st.t;OP.m=OP.mb[st.t];}
+ const c=caption(st);$('#opNo').textContent=c[0]+` · phase ${i+1} of ${OP.steps.length}`;$('#opTitle').textContent=c[1];$('#opText').textContent=c[2];
+ OP.hl=new Set(HL[st.ty==='arc'?st.key:st.ty]);bar();OP.dirty=true;}
+function finishStep(){const st=OP.steps[OP.si];
+ if(st.ty==='arc'&&st.a1===360){OP.th=0;}
+ if(st.ty==='done'){OP.run=false;OP.wait=false;ui();return;}
+ if(OP.mode==='step'){OP.run=false;OP.wait=true;ui();}else{OP.hold=.45;}}
+function tick(dt){if(!OP.run)return;if(OP.hold>0){OP.hold-=dt;if(OP.hold<=0){enter(OP.si+1);if(OP.steps[OP.si].ty==='done'){finishStep();}}return;}
+ const st=OP.steps[OP.si];const p0=OP.p;OP.p=Math.min(1,OP.p+dt*OP.speed/st.dur);const q=OP.p;
+ if(st.ty==='setup'){OP.pin=OP.a.map(a=>a*ease(q));OP.k=OP.n*ease(q);}
+ else if(st.ty==='lever'){OP.mD=OP.m0+(OP.m-OP.m0)*ease(q);}
+ else if(st.ty==='arc'){const th0=st.a0+(st.a1-st.a0)*p0,th1=st.a0+(st.a1-st.a0)*q;for(const e of [90,155,270,335])if(th0<e&&e<=th1)event(e);OP.th=th1;OP.k=kAt();}
+ if(st.ty==='setup'&&q>=1)OP.pin=OP.a.slice();
+ OP.dirty=true;if(OP.p>=1)finishStep();}
+function start(){const [A,B]=readIn();Object.assign(OP,{A,B,a:[...Array(6)].map((_,i)=>+(A[A.length-1-i]||0)),mb:[...B].map(Number),n:B.length,t:0,th:0,m:0,mD:0,k:0,
+ pin:[0,0,0,0,0,0],reg:new Array(15).fill(0),ctr:new Array(8).fill(0),started:true,wait:false,hold:0});
+ OP.steps=buildSteps();$('#opLog').innerHTML='';enter(0);OP.run=true;ui();}
+function reset(){Object.assign(OP,{started:false,run:false,wait:false,th:0,m:0,mD:0,k:0,pin:[0,0,0,0,0,0],a:[0,0,0,0,0,0],reg:new Array(15).fill(0),ctr:new Array(8).fill(0),hl:null,steps:[],si:-1});
+ $('#opNo').textContent='Ready';$('#opTitle').textContent='Press Start';$('#opText').textContent='The mechanism will clear, take your multiplicand on its cross-shafts, and then process the multiplier from its highest digit down, one crank turn per digit.';$('#opLog').innerHTML='';bar();ui();OP.dirty=true;}
+function ui(){const g=$('#opGo');
+ if(!OP.started)g.textContent='▶ Start';
+ else if(OP.steps[OP.si]&&OP.steps[OP.si].ty==='done'&&!OP.run)g.textContent='▶ Start again';
+ else if(OP.mode==='step')g.textContent=OP.run?'… running':'Next step ▸';
+ else g.textContent=OP.run?'❚❚ Pause':'▶ Continue';}
+function bar(){const B=$('#opBar');B.innerHTML=OP.steps.map((s,i)=>`<i class="${i<OP.si?'d':i===OP.si?'c':''}${s.ty==='lever'?' lv':''}"></i>`).join('');}
+$('#opGo').onclick=()=>{if(!OP.started||(OP.steps[OP.si].ty==='done'&&!OP.run)){start();return;}
+ if(OP.mode==='step'){if(OP.run)return;if(OP.wait){OP.wait=false;enter(OP.si+1);OP.run=true;if(OP.steps[OP.si].ty==='done'){OP.run=false;}}}
+ else{OP.run=!OP.run;if(OP.run&&OP.wait){OP.wait=false;enter(OP.si+1);}}ui();};
+$('#opRe').onclick=reset;
+$('#opMode').onclick=e=>{const v=e.target.dataset.v;if(!v)return;OP.mode=v;document.querySelectorAll('#opMode button').forEach(b=>b.classList.toggle('on',b===e.target));
+ if(v==='play'&&OP.wait){OP.wait=false;OP.run=true;OP.hold=.2;}ui();};
+$('#opSpd').onclick=e=>{const v=e.target.dataset.v;if(!v)return;OP.speed=+v;document.querySelectorAll('#opSpd button').forEach(b=>b.classList.toggle('on',b===e.target));};
+// timing strip
+(function(){const W=1240,x0=170,x1=1225,sx=(x1-x0)/360,rh=26,y0=30;let o='';
+ o+=`<rect x="${x0}" y="4" width="${180*sx}" height="20" fill="#EAF1F8"/><rect x="${x0+180*sx}" y="4" width="${180*sx}" height="20" fill="#F7EEDB"/>`;
+ o+=`<text x="${x0+90*sx}" y="18" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="#3B6FA0">tens stroke</text><text x="${x0+270*sx}" y="18" text-anchor="middle" font-size="12" font-family="Roboto Mono" fill="#B88A2E">units stroke</text>`;
+ const rows=['frame stroke X','table Y','differential','carry','carriage shift'];
+ rows.forEach((n,i)=>{o+=`<text x="${x0-10}" y="${y0+i*rh+rh/2+4}" text-anchor="end" font-size="12" font-family="Roboto" fill="#1E242B">${n}</text>`;});
+ let p='';for(let t=0;t<=360;t+=3)p+=(t?'L':'M')+(x0+t*sx).toFixed(1)+','+(y0+rh-3-sOf(t)/42*(rh-6)).toFixed(1);o+=`<path d="${p}" fill="none" stroke="#A8432A" stroke-width="2"/>`;
+ p='';for(let t=0;t<=360;t+=3)p+=(t?'L':'M')+(x0+t*sx).toFixed(1)+','+(y0+2*rh-5-latOf(t)*(rh-10)).toFixed(1);o+=`<path d="${p}" fill="none" stroke="#3B6FA0" stroke-width="2"/>`;
+ const bar=(i,a,b,c)=>{o+=`<rect x="${x0+a*sx}" y="${y0+i*rh+7}" width="${(b-a)*sx}" height="${rh-14}" fill="${c}" rx="3"/>`;};
+ bar(2,20,90,'#7A8B99');bar(2,200,270,'#7A8B99');bar(3,100,155,'#D0342C');bar(3,280,335,'#D0342C');bar(4,100,200,'#B88A2E');
+ for(let t=0;t<=360;t+=45)o+=`<text x="${x0+t*sx}" y="${y0+5*rh+14}" text-anchor="middle" font-size="11" font-family="Roboto Mono" fill="#999">${t}°</text>`;
+ o+=`<rect id="opSpan" x="0" y="4" width="0" height="${5*rh+26}" fill="#A8432A" opacity=".08"/><line id="opCur" x1="${x0}" x2="${x0}" y1="2" y2="${y0+5*rh+2}" stroke="#1E242B" stroke-width="2"/>`;
+ const s=$('#opTim');s.setAttribute('viewBox',`0 0 ${W} ${y0+5*rh+20}`);s.innerHTML=o;OP.tx=[x0,sx];})();
+function regUI(){const L=live();let h='';const pend=[];for(let j=0;j<14;j++)if(OP.reg[j]>=10)pend[j+1]=1;
+ for(let j=12;j>=0;j--){const f=(OP.reg[j]%10)+L[j];const b=Math.floor(f+1e-9),fr=f-b;
+  h+=`<div class="rd${L[j]>0?' on':''}"><div class="rw"><span style="transform:translateY(${(-fr*50).toFixed(1)}%)">${b%10}<br>${(b+1)%10}</span></div>${pend[j]?'<b></b>':''}<small>${j}</small></div>`;}
+ $('#opReg').innerHTML=h;let c=0;for(let j=7;j>=0;j--)c=c*10+OP.ctr[j];$('#opCtr').textContent=fmtN(c);
+ $('#opLev').textContent=OP.started?Math.round(OP.mD):'–';$('#opCr').textContent=Math.round(OP.th)+'°';
+ const st=OP.steps[OP.si];const sp=$('#opSpan'),cu=$('#opCur');
+ if(st&&st.ty==='arc'){sp.setAttribute('x',OP.tx[0]+st.a0*OP.tx[1]);sp.setAttribute('width',(st.a1-st.a0)*OP.tx[1]);}else sp.setAttribute('width',0);
+ cu.setAttribute('x1',OP.tx[0]+OP.th*OP.tx[1]);cu.setAttribute('x2',OP.tx[0]+OP.th*OP.tx[1]);}
+function draw3(){const V=ASM.mkView(OP.az,OP.el);const L=live();
+ const dials=[...Array(13)].map((_,j)=>(OP.reg[j]%10)+L[j]);
+ const st={th:OP.th,m:OP.started?OP.m:0,mD:OP.mD,a:OP.a,pin:OP.pin,k:OP.k,dials};
+ const P=ASM.explode(ASM.build(st),1,{carriage:[-10,-30,62],diff:[0,-18,24],xshaft:[0,0,12],lever:[0,0,0],cam:[0,-14,0],camshaft:[0,-14,0],rocker:[0,-8,0]});
+ ASM.render($('#op'),P,V,{vbObj:OP.vbObj,hl:OP.hl||null,dim:.45,labels:false,lerp:.2});}
+ASM.orbit($('#opWrap'),OP,()=>{OP.dirty=true;},null);
+let last=performance.now();
+(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;tick(dt);if(OP.dirty){draw3();regUI();OP.dirty=false;}requestAnimationFrame(loop);})(last);
+window.OPX={OP,start,tick,regBig,enter};
 })();
+
+/* ================= Activity 2: Design ================= */
+(function(){
+const DZ={az:38,el:28,e:0,eT:null,m:7,th:0,play:true,vbObj:{},a:[9,8,7,2,0,0]};
+const F={open:false,sel:'body',ctx:false,az:38,el:24,vbObj:{}};
+const I=ASM.INFO;
+function dialsAt(th,m){const n=new Array(15).fill(0);const add=(t,ord,ph)=>{const d=ASM.rackDisp(th,m);DZ.a.forEach((a,i)=>{n[i+ord]+=ph?(a?d[a]/4:0):val(a,m,t);});};
+ const cy=x=>{for(let j=0;j<13;j++)while(n[j]>=10-1e-9){n[j]-=10;n[j+1]++;}};
+ if(th<90)add('tens',1,true);else{add('tens',1,false);if(th>=155)cy();if(th>=180&&th<270)add('units',0,true);else if(th>=270){add('units',0,false);if(th>=335)cy();}}
+ return n;}
+function state(){const th=DZ.th;return {th,m:DZ.m,mD:DZ.m,a:DZ.a,pin:DZ.a,k:th<100?1:th<200?1-ease((th-100)/100):th<345?0:ease((th-345)/15),dials:dialsAt(th,DZ.m)};}
+function drawMain(){const V=ASM.mkView(DZ.az,DZ.el);ASM.render($('#ex'),ASM.explode(ASM.build(state()),DZ.e),V,{vbObj:DZ.vbObj,sel:F.open?F.sel:null,labels:DZ.e>.3,lerp:.15});}
+function fitFor(id,V){let a=1e9,c=-1e9,f=1e9,g=-1e9;for(let th=0;th<360;th+=30){const st=state();st.th=th;for(const b of ASM.build(st)){if(b.id!==id)continue;
+  for(const x of [b.x0,b.x1])for(const y of [b.y0,b.y1])for(const z of [b.z0,b.z1]){const p=V.p(x,y,z);a=Math.min(a,p[0]);c=Math.max(c,p[0]);f=Math.min(f,p[1]);g=Math.max(g,p[1]);}}}
+ if(F.ctx){const s=(c-a);a-=s*.6;c+=s*.6;const t=(g-f);f-=t*.6;g+=t*.6;}return [a,c,f,g];}
+function drawFocus(){const V=ASM.mkView(F.az,F.el);if(!F.fit||F.fitKey!==F.sel+F.az.toFixed(1)+F.el.toFixed(1)+F.ctx){F.fit=fitFor(F.sel,V);F.fitKey=F.sel+F.az.toFixed(1)+F.el.toFixed(1)+F.ctx;}
+ ASM.render($('#fsvg'),ASM.build(state()),V,{vbObj:F.vbObj,sel:F.sel,only:new Set([F.sel]),ghost:F.ctx?.14:0,outline:false,fit:F.fit,lerp:.25});}
+function infoHTML(id){const d=I[id];
+ return `<div class="lbl">Function</div><p>${d.f}</p><div class="lbl">Design insight</div><p>${d.i}</p><div class="lbl">How it moves</div><p>${d.mv}</p><div class="lbl">Numbers</div><p style="font-family:var(--mono);font-size:13.5px">${d.k}</p>`+
+ `<div class="lbl">Connects to</div><div class="chips" style="margin:4px 0 12px">${d.l.map(x=>`<button data-go="${x}">${ASM.SN[x]}</button>`).join('')}</div>`+
+ (d.u?`<p class="note" style="font-size:13px">${d.u}</p>`:'')+`<p style="font-size:12.5px;color:var(--ink3)">Lever m = ${DZ.m} · the crank keeps turning so the part's own motion is visible.</p>`;}
+function openF(id){F.sel=id;F.open=true;F.vbObj={};F.fit=null;const d=I[id];$('#fGrp').textContent=d.g;$('#fGrp').style.color=ASM.GC[d.g];$('#fName').textContent=d.n;$('#finfo').innerHTML=infoHTML(id);
+ $('#focus').hidden=false;document.body.style.overflow='hidden';$('#fCtx').textContent=F.ctx?'Hide context':'Show in context';
+ document.querySelectorAll('#exChips button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));drawFocus();}
+function closeF(){F.open=false;$('#focus').hidden=true;document.body.style.overflow='';}
+$('#fClose').onclick=closeF;document.addEventListener('keydown',e=>{if(!F.open)return;if(e.key==='Escape')closeF();if(e.key==='ArrowRight')nav(1);if(e.key==='ArrowLeft')nav(-1);});
+const nav=n=>{const O=ASM.ORDER;openF(O[(O.indexOf(F.sel)+n+O.length)%O.length]);};
+$('#fPrev').onclick=()=>nav(-1);$('#fNext').onclick=()=>nav(1);
+$('#fCtx').onclick=()=>{F.ctx=!F.ctx;F.fit=null;F.vbObj={};$('#fCtx').textContent=F.ctx?'Hide context':'Show in context';};
+$('#finfo').onclick=e=>{const g=e.target.dataset.go;if(g)openF(g);};
+ASM.orbit($('#fWrap'),F,()=>{},null);
+// main controls
+const L=$('#exLev');for(let m=1;m<=9;m++){const b=document.createElement('button');b.textContent=m;b.dataset.m=m;L.appendChild(b);}
+const sync=()=>{L.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===DZ.m));$('#exPlay').textContent=DZ.play?'❚❚ Pause crank':'▶ Run crank';};
+L.onclick=e=>{const m=+e.target.dataset.m;if(m){DZ.m=m;DZ.th=0;sync();}};
+$('#exE').oninput=e=>{DZ.eT=null;DZ.e=+e.target.value;};
+$('#exExp').onclick=()=>{DZ.eT=1;};$('#exAsm').onclick=()=>{DZ.eT=0;};
+$('#exPlay').onclick=()=>{DZ.play=!DZ.play;sync();};
+$('#exView').onclick=()=>{DZ.az=38;DZ.el=28;};
+const ch=$('#exChips');let lg='';for(const id of ASM.ORDER){const g=I[id].g;if(g!==lg){const s=document.createElement('span');s.className='chipg';s.textContent=g;s.style.color=ASM.GC[g];ch.appendChild(s);lg=g;}
+ const b=document.createElement('button');b.textContent=ASM.SN[id];b.dataset.p=id;ch.appendChild(b);}
+ch.onclick=e=>{const p=e.target.dataset.p;if(p)openF(p);};
+ASM.orbit($('#exWrap'),DZ,()=>{},openF);
+sync();
+let last=performance.now(),vis=true;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe($('#exWrap'));
+(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(DZ.play)DZ.th=(DZ.th+dt*45)%360;
+ if(DZ.eT!==null){const d=DZ.eT-DZ.e;DZ.e+=Math.sign(d)*Math.min(Math.abs(d),dt*.75);if(Math.abs(d)<1e-3){DZ.e=DZ.eT;DZ.eT=null;}$('#exE').value=DZ.e;}
+ if(vis&&!F.open)drawMain();if(F.open)drawFocus();
+ requestAnimationFrame(loop);})(last);
+// open exploded on first view: animate explode once
+let did=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!did){did=true;setTimeout(()=>{DZ.eT=.7;},600);}},{threshold:.5}).observe($('#exWrap'));
+window.DZX={DZ,F,openF,closeF,drawMain};
+})();
+
 </script>
 </body>
 </html>

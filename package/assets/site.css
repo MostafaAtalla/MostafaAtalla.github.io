@@ -1,0 +1,54 @@
+/* VOICE   a research program read by a professor: precise, calm, evidence first
+   TYPE    Roboto Light throughout (self-hosted); weight 400 for emphasis, 500 only for tiny labels
+   COLOUR  warm paper, slate ink, PHi²L navy; muted pillar hues: I sage, II steel, III clay
+   SOLID = done (established, record) · DASHED = PHi²L agenda (next, funding) */
+@font-face { font-family: "Roboto PKG"; font-weight: 300; font-style: normal; font-display: swap; src: url(fonts/roboto-300.woff) format("woff") }
+@font-face { font-family: "Roboto PKG"; font-weight: 300; font-style: italic; font-display: swap; src: url(fonts/roboto-300i.woff) format("woff") }
+@font-face { font-family: "Roboto PKG"; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/roboto-400.woff) format("woff") }
+@font-face { font-family: "Roboto PKG"; font-weight: 500; font-style: normal; font-display: swap; src: url(fonts/roboto-500.woff) format("woff") }
+:root { color-scheme: light dark;
+  --bg: light-dark(#F7F6F2, #111519); --bg2: light-dark(#EFEDE7, #181D23); --card: light-dark(#FFFFFF, #1B2128);
+  --ink: light-dark(#1F2833, #E3E7EC); --ink2: light-dark(#4F5B68, #A8B2BE); --ink3: light-dark(#7B8593, #808B98);
+  --rule: light-dark(#E2DFD8, #2A3139); --navy: light-dark(#1F3A5F, #A3BBDA); --navyt: light-dark(#EBF0F6, #18212D);
+  --c1: light-dark(#3D7A6B, #7EC0AE); --t1: light-dark(#EDF4F1, #16221F);
+  --c2: light-dark(#476B93, #92B2D6); --t2: light-dark(#EDF1F6, #172029);
+  --c3: light-dark(#9B6541, #D7A27D); --t3: light-dark(#F6EFE9, #241D18);
+  --sans: "Roboto PKG", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 300 17px/1.65 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased }
+@media (max-width: 640px) { body { font-size: 16px } }
+b, strong { font-weight: 400 }
+a { color: var(--navy); text-underline-offset: 3px; text-decoration-thickness: 1px }
+h1, h2, h3, p, figure, ul, ol { margin: 0 }
+img { max-width: 100%; height: auto; display: block }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px max(4vw, 16px); border-bottom: 1px solid var(--rule) }
+.brand { display: flex; gap: 10px; align-items: center; text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 400 }
+.brand small { display: block; font-size: 13px; font-weight: 300; color: var(--ink2) }
+.brand .logo, .brand img { width: 32px; height: 32px; flex: none }
+.top nav { display: flex; flex-wrap: wrap; gap: 2px }
+.top nav a { text-decoration: none; color: var(--ink2); font-size: 14px; padding: 8px 12px; border-radius: 8px; min-height: 40px; display: inline-flex; align-items: center }
+.top nav a[aria-current=page] { color: var(--navy); font-weight: 400; box-shadow: inset 0 -1.5px 0 var(--navy) }
+.top nav a[aria-disabled=true] { color: var(--ink3); pointer-events: none }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(4vw, 16px) }
+/* logo: film in sage, plates in navy and slate */
+.lg-film { fill: light-dark(#CFE8D3, #2F5A48) } .lg-top { fill: var(--navy) } .lg-bot { fill: light-dark(#8FA3BF, #5D7393) }
+.lg-arw { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+/* calibration tags */
+.tag { display: inline-block; font-size: 11.5px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--rule); color: var(--ink2); white-space: nowrap; font-style: normal }
+.tag.m { color: var(--c1); border-color: color-mix(in srgb, var(--c1) 35%, transparent) }
+.tag.p { color: var(--c3); border-color: color-mix(in srgb, var(--c3) 40%, transparent); border-style: dashed }
+/* hub */
+.hub { padding: clamp(36px, 6vw, 72px) 0 }
+.hub h1 { font-weight: 300; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; color: var(--navy); max-width: 22ch; text-wrap: balance }
+.hub .lede { margin-top: 14px; color: var(--ink2); max-width: 62ch }
+.stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 32px }
+.story-card { display: grid; gap: 8px; align-content: start; padding: 20px; border: 1px solid var(--rule); border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--card) }
+.story-card:hover { border-color: var(--navy) }
+.story-card h2 { font-weight: 300; font-size: 21px; line-height: 1.25; color: var(--navy) }
+.story-card p { color: var(--ink2); font-size: 15px }
+.story-card .st { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--c1); font-weight: 400 }
+.story-card.soon { pointer-events: none; background: transparent; border-style: dashed } .story-card.soon .st { color: var(--ink3) }

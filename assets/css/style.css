@@ -2553,3 +2553,79 @@ html.a11y-calm .bi-links path { animation: none; }
 .mini-grow { container-type: inline-size; }
 .mg { min-width: 0; }
 .mg b { font-size: min(.85rem, 3.7cqi); line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+
+/* ===== Friction in learning: three wheels (home snapshot + teaching page) ===== */
+.fs { container-type: inline-size; }
+.fs-lead { font: 400 1rem/1.45 var(--display); color: var(--ink) !important; margin: 2px 2px 12px; }
+.fs-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fs-sc { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fs-pic { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 6px 4px 2px; }
+.fs-pic svg { display: block; width: 100%; height: auto; }
+.fs-sc figcaption { display: grid; gap: 3px; }
+.fs-sc figcaption b { font: 600 .86rem/1.25 var(--body); color: var(--ink); display: flex; gap: 6px; align-items: baseline; }
+.fs-n { flex: none; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 .7rem var(--mono); transform: translateY(-1px); }
+.fs-sc:last-child .fs-n { background: var(--acc-teal); }
+.fs-sc figcaption span:not(.fs-n) { font-size: .8rem; line-height: 1.35; color: var(--ink-2); }
+.fs-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+.fs-k { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.fs-k b { display: block; font: 600 .8rem/1.3 var(--body); color: var(--ink); margin-bottom: 2px; }
+.fs-k span { font-size: .78rem; line-height: 1.4; color: var(--ink-2); }
+.fs-sw { flex: none; width: 22px; height: 22px; border-radius: 50%; margin-top: 1px; }
+.fs-k-hub .fs-sw { border: 4px solid color-mix(in srgb, var(--acc-teal) 60%, transparent); background: var(--paper-2); box-shadow: inset 0 0 0 2px var(--ink); }
+.fs-k-tread .fs-sw { border-radius: 4px; background: repeating-linear-gradient(135deg, var(--ink-2) 0 2px, transparent 2px 6px); border-bottom: 2px solid var(--ink); }
+.t2-vis:has(.fs) { padding: 14px 14px 16px; }
+/* teaching page: roomier */
+.fs:not(.fs-compact) .fs-row { gap: 16px; }
+.fs:not(.fs-compact) .fs-pic { padding: 12px 10px 6px; border-radius: var(--radius, 12px); }
+.fs:not(.fs-compact) .fs-sc figcaption b { font-size: 1rem; }
+.fs:not(.fs-compact) .fs-sc figcaption span:not(.fs-n) { font-size: .9rem; }
+.fs:not(.fs-compact) .fs-key { gap: 18px; margin-top: 20px; padding-top: 16px; }
+.fs:not(.fs-compact) .fs-k b { font-size: .92rem; } .fs:not(.fs-compact) .fs-k span { font-size: .88rem; }
+/* narrow boxes: each scene becomes a row, picture left, words right */
+@container (max-width: 470px) {
+  .fs-row { grid-template-columns: 1fr; gap: 8px; }
+  .fs-sc { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: 10px; align-items: center; }
+  .fs-key { grid-template-columns: 1fr; }
+}
+/* drawing */
+.ws-road { stroke: var(--ink-2); stroke-width: 2; }
+.ws-hatch { stroke: var(--ink-3); stroke-width: 1.2; opacity: .7; }
+.ws-ice { fill: #D3E9F4; } .ws-gloss { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; opacity: .9; }
+.ws-tire { fill: var(--card); stroke: var(--ink); stroke-width: 5; stroke-dasharray: 5.2 2.4; }
+.ws-spoke { stroke: var(--ink-2); stroke-width: 1.6; stroke-linecap: round; }
+.ws-hub { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.8; }
+.ws-oil { fill: none; stroke: var(--acc-teal); stroke-width: 4; opacity: .55; }
+.ws-spark { stroke: #C9822B; stroke-width: 2; stroke-linecap: round; }
+.ws-spin { fill: none; stroke: #4F95C2; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ws-track { fill: var(--rule); }
+.ws-dist { fill: var(--acc-teal); transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+.ws-grind .ws-dist { fill: var(--ink-3); }
+.ws-pole { stroke: var(--ink-2); stroke-width: 1.6; } .ws-flag { fill: var(--acc-teal); }
+.ws-rot { transform-box: fill-box; transform-origin: center; }
+html[data-theme="dark"] .ws-ice, .dark .ws-ice { fill: #2A4757; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .ws-ice { fill: #2A4757; } }
+/* motion: rolling without slip, angle = distance / radius (24) */
+.ws-grind .ws-move { animation: ws-m-grind 5s ease-in-out infinite; }
+.ws-grind .ws-rot { animation: ws-r-grind 5s ease-in-out infinite; }
+.ws-grind .ws-dist { animation: ws-d-grind 5s ease-in-out infinite; }
+.ws-glide .ws-move { animation: ws-m-glide 5s ease-in-out infinite; }
+.ws-glide .ws-rot { animation: ws-r-glide 5s ease-in-out infinite; }
+.ws-glide .ws-dist { animation: ws-d-glide 5s ease-in-out infinite; }
+.ws-ice .ws-rot { animation: ws-spin .9s linear infinite; }
+.ws-grind .ws-spark { animation: ws-flick .35s steps(2) infinite; }
+@keyframes ws-m-grind { 0%, 12% { transform: translateX(0); } 82%, 100% { transform: translateX(40px); } }
+@keyframes ws-r-grind { 0%, 12% { transform: rotate(0); } 82%, 100% { transform: rotate(95deg); } }
+@keyframes ws-d-grind { 0%, 12% { transform: scaleX(0); } 82%, 100% { transform: scaleX(.286); } }
+@keyframes ws-m-glide { 0%, 12% { transform: translateX(0); } 82%, 100% { transform: translateX(110px); } }
+@keyframes ws-r-glide { 0%, 12% { transform: rotate(0); } 82%, 100% { transform: rotate(263deg); } }
+@keyframes ws-d-glide { 0%, 12% { transform: scaleX(0); } 82%, 100% { transform: scaleX(.786); } }
+@keyframes ws-spin { to { transform: rotate(360deg); } }
+@keyframes ws-flick { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) {
+  .ws .ws-move, .ws .ws-rot, .ws .ws-dist, .ws .ws-spark { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-fill-mode: forwards !important; }
+  .ws-ice .ws-rot { animation: none !important; }
+}
+
+.fs-k span { display: block; }
+.fs-compact .fs-pic { padding: 4px 4px 2px; }
+@container (max-width: 470px) { .fs-compact .fs-sc { grid-template-columns: 52% minmax(0, 1fr); } }

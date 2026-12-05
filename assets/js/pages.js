@@ -103,6 +103,40 @@
     plant: '<path d="M40 66V30" class="pl-stem"/><path d="M40 56c-10 0-15-6-15-12 9 0 15 5 15 12zM40 48c9-1 14-7 14-13-9 0-14 6-14 13zM40 38c-8 0-12-5-12-10 7 0 12 4 12 10zM40 34c7-1 11-5 11-10-7 0-11 4-11 10z" class="pl-leaf"/>',
     tree: '<path d="M40 66V40M40 50l-8-7M40 46l8-8" class="pl-trunk"/><circle cx="40" cy="28" r="17" class="pl-crown"/><circle cx="27" cy="36" r="10" class="pl-crown"/><circle cx="53" cy="35" r="11" class="pl-crown"/>'
   };
+
+  /* Friction in learning, told with a wheel: the hub is repetitive work, the tread is the learner's own reasoning.
+     Rolling without slip: the wheel turns by distance / radius, so the picture is physically honest. */
+  function wheelScene(kind) {
+    const R = 24, spokes = Array.from({ length: 6 }, (_, i) => { const a = i * Math.PI / 3; return `M${(8 * Math.cos(a)).toFixed(1)} ${(8 * Math.sin(a)).toFixed(1)}L${(20 * Math.cos(a)).toFixed(1)} ${(20 * Math.sin(a)).toFixed(1)}`; }).join("");
+    const grip = kind !== "ice";
+    const road = grip
+      ? `<path d="M6 96H194" class="ws-road"/><path d="${Array.from({ length: 24 }, (_, i) => `M${10 + i * 8} 99l-4 5`).join("")}" class="ws-hatch"/>`
+      : `<rect x="6" y="96" width="188" height="9" rx="2" class="ws-ice"/><path d="M30 99h18M92 101h26M150 99h20" class="ws-gloss"/>`;
+    const hub = kind === "grind"
+      ? `<path d="M-13 -9l-5 -3M-14 0h-6M-13 9l-5 3M13 -9l5 -3M14 0h6M13 9l5 3" class="ws-spark"/>`
+      : `<circle r="11" class="ws-oil"/>`;
+    const spin = kind === "ice" ? `<path d="M-30 -14a33 33 0 0 1 22 -20" class="ws-spin"/><path d="M-12 -37l4 3-5 2" class="ws-spin"/><path d="M30 14a33 33 0 0 1 -22 20" class="ws-spin"/><path d="M12 37l-4 -3 5 -2" class="ws-spin"/>` : "";
+    const flag = kind === "glide" ? `<path d="M178 96V70" class="ws-pole"/><path d="M178 70l12 5-12 5z" class="ws-flag"/>` : "";
+    return `<svg viewBox="0 28 200 90" class="ws ws-${kind}" aria-hidden="true">
+      ${road}${flag}
+      <rect x="40" y="111" width="140" height="4" rx="2" class="ws-track"/><rect x="40" y="111" width="140" height="4" rx="2" class="ws-dist"/>
+      <g transform="translate(40 69)"><g class="ws-move"><g class="ws-rot"><circle r="${R}" class="ws-tire"/><path d="${spokes}" class="ws-spoke"/><circle r="8" class="ws-hub"/></g>${hub}${spin}</g></g>
+    </svg>`;
+  }
+  const FRICTION_SCENES = [
+    { kind: "grind", t: "Without AI", c: "Effort is lost to repetitive work, so progress is slow.", s: "Effort lost to repetitive work" },
+    { kind: "ice", t: "AI does the thinking", c: "Answers come effortlessly, but without traction the learner does not move.", s: "Effortless, but no traction" },
+    { kind: "glide", t: "AI by design", c: "AI frees the hub; the learner's own reasoning grips and drives progress.", s: "Free hub, reasoning grips" }
+  ];
+  function frictionStory(compact) {
+    const TP = S.teachingPhilosophy;
+    return `<div class="fs${compact ? " fs-compact" : ""}">
+      <div class="fs-row">${FRICTION_SCENES.map((x, i) => `<figure class="fs-sc"><div class="fs-pic">${wheelScene(x.kind)}</div><figcaption><b><span class="fs-n">${i + 1}</span>${esc(x.t)}</b><span>${esc(compact ? x.s : x.c)}</span></figcaption></figure>`).join("")}</div>
+      <div class="fs-key">
+        <div class="fs-k fs-k-hub"><span class="fs-sw"></span><div><b>The hub: friction to remove</b><span>${compact ? "Repetitive work, development barriers, access to experiments" : esc(TP.friction.remove.join(" · "))}</span></div></div>
+        <div class="fs-k fs-k-tread"><span class="fs-sw"></span><div><b>The tread: friction to keep</b><span>${compact ? "Formulating problems, reasoning, discovery, judgment" : esc(TP.friction.keep.join(" · "))}</span></div></div>
+      </div></div>`;
+  }
   const ICO_T = {
     Teaching: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg>',
     Learning: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
@@ -117,19 +151,8 @@
       tv.innerHTML = `
         <div class="tv-vm"><div><span class="tv-k">Vision</span><p>${esc(TP.vision)}</p></div><div><span class="tv-k">Mission</span><p>${esc(TP.mission)}</p></div></div>
         <h3 class="tv-h">Friction in learning</h3>
-        <p class="tv-sub">My research engineers friction: lowering it where it gets in the way and keeping it where it does the work. Learning needs the same.</p>
-        <div class="fil">
-          <div class="fil-side fil-remove">
-            <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M10 108H290" class="fil-ground"/><path d="${wave}" class="fil-wave"/><rect x="95" y="52" width="110" height="36" rx="6" class="fil-block"/><path d="M215 70h50m-10-7 10 7-10 7" class="fil-arrow"/></svg>
-            <span class="tv-k">Remove · with AI</span><h4>Unnecessary friction</h4>
-            <ul>${TP.friction.remove.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-          </div>
-          <div class="fil-side fil-keep">
-            <svg viewBox="0 0 300 120" aria-hidden="true"><path d="${teeth}" class="fil-teeth"/><rect x="95" y="62" width="110" height="36" rx="6" class="fil-block"/><path d="M215 80h22m-8-6 8 6-8 6" class="fil-arrow"/><path d="M110 56l-6-8M130 56l-4-9M150 56v-9" class="fil-effort"/></svg>
-            <span class="tv-k">Keep · on purpose</span><h4>Productive friction</h4>
-            <ul>${TP.friction.keep.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-          </div>
-        </div>
+        <p class="tv-sub">A wheel needs two kinds of friction treated in opposite ways: low friction in the hub, so effort is not wasted, and high friction at the tread, so the wheel can push against the road. Learning is the same. AI should remove the friction of repetitive work, not the intellectual friction that moves a learner forward.</p>
+        ${frictionStory(false)}
         <h3 class="tv-h">Rethinking three things at once</h3>
         <div class="rethink">${TP.rethink.map((r) => `<div class="rt"><span class="rt-ico">${ICO_T[r.title] || ""}</span><h4>Rethink ${esc(r.title.toLowerCase())}</h4><ul>${r.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
     }
@@ -276,23 +299,7 @@
     const TP = S.teachingPhilosophy, TS = S.teachingStatement;
     const sup = S.mission.supervision, withPaper = sup.filter((x) => x.paper.length).length;
     $("#snap-tp-title").textContent = TP.title;
-    {
-      const saw = Array.from({ length: 15 }, (_, k) => `${k ? "L" : "M"}${8 + k * 10} ${k % 2 ? 40 : 48}`).join(" ");
-      $("#snap-tp-vis").innerHTML = `<div class="fx">
-        <p class="fx-lead">AI removes the friction of repetitive work. Students keep the intellectual friction they need to grow.</p>
-        <div class="fx-cols">
-          <div class="fx-col fx-ai">
-            <svg viewBox="0 0 160 56" aria-hidden="true"><path d="M6 46H154" class="fx-smooth"/><rect x="44" y="24" width="46" height="22" rx="5" class="fx-block"/><path d="M14 30h20M20 37h14" class="fx-speed"/><path d="M98 35h44m-8-6 8 6-8 6" class="fx-arrow"/><path d="M67 6l2.2 5.3L74 13.5l-4.8 2.2L67 21l-2.2-5.3L60 13.5l4.8-2.2z" class="fx-spark"/></svg>
-            <span class="fx-h">AI removes</span>
-            <ul>${TP.friction.remove.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-          </div>
-          <div class="fx-col fx-mind">
-            <svg viewBox="0 0 160 56" aria-hidden="true"><path d="${saw}" class="fx-rough"/><rect x="44" y="18" width="46" height="22" rx="5" class="fx-block"/><path d="M98 29h18m-7-5 7 5-7 5" class="fx-arrow"/><path d="M52 13l-4-7M64 12l-2-8M76 12V4" class="fx-eff"/></svg>
-            <span class="fx-h">Students keep</span>
-            <ul>${TP.friction.keep.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-          </div>
-        </div></div>`;
-    }
+    $("#snap-tp-vis").innerHTML = `<p class="fs-lead">Lubricate the hub, keep the grip: AI should remove the friction of repetitive work, not the intellectual friction that moves a learner forward.</p>${frictionStory(true)}`;
     $("#snap-tp-icons").innerHTML = (TP.rethink || []).map((r) => `<li><span class="rt-ico">${ICO_T[r.title] || ""}</span>Rethink ${esc(r.title.toLowerCase())}</li>`).join("");
     $("#snap-ts-title").textContent = TS.title;
     $("#snap-ts-vis").innerHTML = `<div class="mini-grow">${(TS.growth || []).map((g) => `<span class="mg"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 68H72" class="pl-soil"/>${PLANT[g.stage] || ""}</svg><b>${esc(g.title)}</b></span>`).join("")}</div>`;

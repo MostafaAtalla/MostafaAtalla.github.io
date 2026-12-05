@@ -131,27 +131,27 @@ window.SITE = {
     ],
     "practices": [
       {
-        "title": "Understanding before application",
+        "title": "Understanding before application", "short": "Principles, models and their assumptions first; the tools come after.",
         "text": "Students first understand the physical principles, the mathematical models and the assumptions behind them, and see each idea in its place in the greater landscape of science and history: the problem that demanded it and what it made possible next."
       },
       {
-        "title": "Questions before answers",
+        "title": "Questions before answers", "short": "Each session opens with a question, not a definition.",
         "text": "Sessions open with a question rather than a definition. Students question assumptions, evaluate alternatives and defend their engineering decisions, in open dialogue, in debates (one course I contributed to ran debates among 18 teams) and in regular oral presentations."
       },
       {
-        "title": "Responsibility",
+        "title": "Responsibility", "short": "What should be built, why, and with what consequences.",
         "text": "Engineers must understand not only how to build something but what should be developed, why, and with what consequences. Scientific and ethical responsibility are discussed as part of the engineering itself."
       },
       {
-        "title": "Experience the physics",
+        "title": "Experience the physics", "short": "Feel it through a haptic device, a simulation or a game, then derive it.",
         "text": "Theory meets experiment, prototyping and observation, so computational predictions are reconciled with how things actually behave. Haptic devices such as the Hapkit, interactive simulations and gamified laboratories, like the games of my Lab, let students feel the physics before they meet the equation, and fail safely while exploring."
       },
       {
-        "title": "Assessing understanding",
+        "title": "Assessing understanding", "short": "Oral defenses and open-AI exams separate access to answers from understanding.",
         "text": "Correct answers and working implementations do not necessarily demonstrate learning. Oral assessments, open-AI examinations, critical evaluation of AI-generated solutions and the defense of engineering decisions separate access to solutions from genuine understanding, and every new format is judged by what students actually learn."
       },
       {
-        "title": "Connected to practice",
+        "title": "Connected to practice", "short": "Four and a half years in industry link the classroom to real engineering.",
         "text": "Four and a half years in industry taught me how engineering is practised. Courses connect academic learning to professional practice and to the real challenges engineers face."
       }
     ]
@@ -192,7 +192,7 @@ window.SITE = {
     strands: [
       { k: "Research", title: "Autonomy in the mechanics", text: "Embed mechanical autonomy into physical interaction, so machines rely less on computation and stay safe.", href: "research.html" },
       { k: "Education", title: "AI with independent thinking", text: "Embrace AI in education while preserving the intellectual challenge and physical experimentation that build engineering judgment.", href: "teaching.html" },
-      { k: "Community", title: "Question together, open doors", text: "Challenge prevailing assumptions collectively, as with safety in medical robotics, and make opportunities visible to junior researchers.", href: "mission.html#initiatives" }
+      { k: "Community", title: "Question together, open doors", text: "Challenge prevailing assumptions collectively, as with safety in medical robotics, and make opportunities visible to junior researchers.", href: "mission.html#aim-questions" }
     ]
   },
 
@@ -235,7 +235,7 @@ window.SITE = {
       ]
     },
     {
-      "verb": "Pillar III", "role": "Where the two overlap",
+      "verb": "Pillar III", "role": "Where the two meet",
       "icon": "Grip",
       "title": "Co-engineered interaction",
     "img": "assets/img/pubs/icra26.jpg", "imgPos": "center 78%",
@@ -534,6 +534,55 @@ window.SITE = {
   ],
 
   /* ---------------- MISSION ---------------- */
+  // Broader impact: one mission, three aims, then service and engagement
+  impact: {
+    mission: "A more sustainable future, with more bridges, connections and mutual understanding between people and nations.",
+    aims: [
+      { id: "aim-doors", n: 1, title: "Opening doors for early-career researchers", text: "Helping junior researchers reach better opportunities, find room to speak their minds, and grow." },
+      { id: "aim-questions", n: 2, title: "Questioning assumptions, setting directions", text: "Starting critical discussions about what our field takes for granted, and building roadmaps for where research and resources should go." },
+      { id: "aim-education", n: 3, title: "Education across borders, with AI", text: "Using AI to build learning that travels: free, interactive and open to people without access to labs and classrooms." }
+    ],
+    doors: [
+      { title: "“Approachable! Ask me anything!” badges", when: "ICRA 2026 · Vienna", img: "assets/photos/li/badges-1.jpg", url: "https://www.linkedin.com/feed/update/urn:li:activity:7467154829153517568/", text: "Large conferences can intimidate first-time attendees. I 3D-printed badges for senior researchers who are happy to be approached, so newcomers can see whom they can talk to." },
+      { title: "From Research Idea to Funded Proposal", when: "14 Sep 2026 · TU Delft", art: 2, icon: "grant", text: "A workshop on grant writing for early-career researchers with unconventional paths, which I organise at The Unconventional Robotics Symposium." },
+      { title: "“Community Growing” Virtual Café", when: "2025 · online", art: 4, icon: "cafe", text: "Invited by the Working Group for Diversity and Inclusion in Soft Robotics to share with early-career researchers how a research community grows." },
+      { title: "Notes on intercultural PhD supervision", when: "2026 · posts", img: "assets/photos/li/silence-1.jpg", url: "perspectives.html", text: "How silence, independence and feedback are read differently across academic cultures, written for students and supervisors alike." },
+      { title: "Fulbright Association, Massachusetts Chapter", when: "2020 · board member", img: "assets/journey/fulbright-dc.jpg", text: "Supporting incoming international scholars as they settled into academic life in the United States." }
+    ],
+    wg: {
+      name: "IEEE RAS Working Group on Safety in Surgical Robotics", role: "Corresponding Founding Co-Chair", term: "2026–2028",
+      url: "https://mostafaatalla.github.io/safety-surgical-robotics/",
+      hook: "Safe, for which tissue?",
+      text: "Nearly every surgical robot is motivated by safety, yet the word rarely comes with a hazard, a condition or a measurement attached. Studies support safety with force, stiffness, speed or failure tolerance, and two papers can both report a “safe” robot without sharing a comparable quantity. The group asks what safety means technically, how it is evaluated, and what evidence a safety claim should carry.",
+      origin: "It grew out of the ICRA 2026 workshop Soft ≠ Safe?, which showed that even a property as intuitive as softness does not settle the question.",
+      goals: [["Clarify terms", "How safety, compliance and safe failure are used across communities."], ["Identify dimensions", "Interaction, design, sensing, control, autonomy, operation, failure."], ["Compare evidence", "The measures and tests used to support safety claims."], ["Sharpen claims", "What is claimed, under which conditions, on what evidence."], ["Connect practice", "Clinical and industrial experience in the discussion."]],
+      programme: [["Annual workshop", "at a RAS conference"], ["4–6 expert interviews", "one question each"], ["Community survey", "with a public summary"], ["Perspective paper", "and a journal special collection"]],
+      team: [["Mostafa A. Atalla", "TU Delft", "atalla"], ["Di Wu", "U. Southern Denmark", "wu"], ["Julie Legrand", "TU Eindhoven", "legrand"], ["Linda Paternò", "Sant’Anna Pisa", "paterno"], ["Tim Horeman", "TU Delft", "horeman"], ["Arianna Menciassi", "Senior advisor", "menciassi"]],
+      dims: ["Physical interaction", "Mechanical design", "Sensing", "Control", "Autonomy", "Human operation", "Failure behavior"]
+    },
+    questions: [
+      { title: "Soft ≠ Safe? Rethinking Softness in Medical Robotics", when: "ICRA 2026 · Vienna", img: "assets/photos/li/softsafe-q-1.jpg", url: "https://sites.google.com/view/rethinkingsoftness/home", text: "A workshop built around one question, closing with a structured debate: intrinsic versus engineered softness, and what each can actually claim about safety." },
+      { title: "Smart by Structure: Surgical Devices for Equity and Sustainability", when: "Hamlyn Symposium 2026 · London", art: 1, icon: "earth", text: "A workshop on designing devices that are affordable, repairable and sustainable, asking where the field should spend its effort." },
+      { title: "Perspectives", when: "Essays and posts", img: "assets/photos/li/debate-1.jpg", url: "perspectives.html", text: "Short pieces that question research habits: citation rankings, the safety claims of soft robots, the geography of academic credibility, and how we criticise ideas." }
+    ],
+    education: [
+      { title: "The Lab: play the research", when: "Online · free", img: "assets/img/lab/violin-catheter.jpg", url: "lab.html", text: "Games built with AI tools on the models from my papers. Anyone with a browser can feel how friction lets catheters glide, capsules crawl and skis grip." },
+      { title: "Mechanisms explained", when: "Animation and interactive page", img: "https://i.ytimg.com/vi/F5wwk_rw39A/hqdefault.jpg", url: "millionaire/", text: "How the 1892 Millionaire calculator multiplies with one crank turn per digit: a two-minute animation made with Paul Breedveld and an interactive page to explore it." },
+      { title: "Open lectures", when: "YouTube · free", img: "https://i.ytimg.com/vi/yYFy0NK4XKE/hqdefault.jpg", url: "studio.html", text: "Recorded lectures on scientific figures and robot kinematics, open to anyone, anywhere." }
+    ],
+    workshops: [
+      { venue: "ICRA", year: 2026, city: "Vienna", art: 0, badge: "Origin of the working group", role: "Lead organiser", title: "Soft ≠ Safe? Rethinking Softness in Medical Robotics", org: ["M. A. Atalla", "S. Sharma", "T. Morimoto", "T. Nanayakkara", "R. J. Webster III", "A. Menciassi"], url: "https://sites.google.com/view/rethinkingsoftness/home", img: "assets/photos/li/softsafe-1.jpg" },
+      { venue: "TURS", year: 2026, city: "Delft", art: 2, role: "Organiser", title: "From Research Idea to Funded Proposal", org: ["M. A. Atalla"], venueLong: "The Unconventional Robotics Symposium" },
+      { venue: "Hamlyn", year: 2026, city: "London", art: 1, role: "Co-organiser", title: "Smart by Structure: Designing Surgical Devices for Equity and Sustainability", org: ["B. Calmé", "L. Mocellin", "M. A. Atalla", "Q. Boehler", "C. Bergeles", "T. Horeman", "A. Menciassi"] },
+      { venue: "Hamlyn", year: 2026, city: "London", art: 3, role: "Co-organiser", title: "Soft Robotic Systems for Diagnostics and Therapy in Minimally Invasive and Endoluminal Interventions", org: ["N. N. Dei", "A. B. Dawood", "D. Osman", "M. A. Atalla", "K. Althoefer"] },
+      { venue: "Hamlyn", year: 2025, city: "London", art: 4, role: "Lead co-organiser", title: "From Research to Clinical Practice: Bridging the Gap in Robotic Colonoscopy", org: ["M. Finocchiaro", "M. A. Atalla", "Y. Ge", "L. Paternò", "J. Kinross", "M. Abayazid", "T. Nanayakkara"], url: "https://sites.google.com/view/roboticcolonoscopywshsmr25/home", img: "assets/photos/li/hamlyn25-1.jpg" },
+      { venue: "RoboSoft", year: 2025, city: "Lausanne", art: 5, role: "Lead co-organiser", title: "Soft Robotics Mimicking the Human Body for Medical Applications", org: ["L. Lorenzon", "M. A. Atalla", "M. Maselli", "M. Singh", "L. Paternò", "K. Suzumori"], url: "https://sites.google.com/view/softrobotics-in-medicine/home", img: "assets/photos/li/robosoft25-1.jpg" },
+      { venue: "Hamlyn", year: 2024, city: "London", art: 0, role: "Lead organiser", title: "Bio-Inspired Medical Robotics: From Evolution to Revolution in Healthcare", org: ["M. A. Atalla", "D. Wu", "L. Fichera", "A. Sakes"], img: "assets/photos/li/bioinsp24-1.jpg" }
+    ],
+    engagement: [
+      { title: "“Make your own soft robot”", when: "RoboCup 2024 · Eindhoven", img: "assets/photos/li/robocup24-1.jpg", text: "With the Reshape Lab at TU Eindhoven, a hands-on workshop where children built their own soft grippers: more than 500 in total. Photo: Bart van Overbeeke." }
+    ]
+  },
   mission: {
     statement: "Every junior researcher deserves to <em>see</em> the opportunities early, and the chance to <em>own</em> real research.",
     story: "A Fulbright grant took me from Cairo University to Worcester Polytechnic Institute, and from there to Philips Research and TU Delft. Each step depended on someone making an opportunity visible before I knew to look for it. I try to do the same for students and early-career researchers.",
@@ -642,8 +691,6 @@ window.SITE = {
     { type: "link", cat: "news", kind: "outreach", date: "2026-12-02", url: "https://youtu.be/F5wwk_rw39A", title: 'Explainer: the Millionaire calculator (1892)', summary: 'A two-minute animation, made with Paul Breedveld, of how Otto Steiger’s Millionaire multiplies with one crank turn per digit, plus an interactive page to explore it.', img: "https://i.ytimg.com/vi/F5wwk_rw39A/hqdefault.jpg" },
     { slug: "4500-years-in-academia", type: "essay", cat: "news", kind: "career", url: "post-4500-years-in-academia.html", date: "2026-12-05", title: "After 4,500 years in academia, time for a change",
       summary: "A former professor of stone robotics at Anubis University of Egypt, now a postdoc at TU Delft, is exploring faculty opportunities.", img: "assets/photos/li/faculty26-pharaoh-card.jpg", shareImg: "assets/photos/li/faculty26-pharaoh.jpg", shareCard: "assets/img/share/post-4500-years-in-academia-v2.jpg", band: "pharaoh" },
-    { slug: "the-art-of-science", type: "essay", date: "2026-11-01", title: "The art of science",
-      summary: "Why I closed my PhD defense by calling scientists the maestros of discovery.", placeholder: true },
     { type: "linkedin", cat: "perspective", date: "2026-11-11", urn: "7526138708769570816", urnType: "share", url: "https://www.linkedin.com/posts/mostafa-atalla193_there-is-something-interesting-about-the-share-7526138708769570816-UMWS/", title: 'The Ph in PhD', summary: 'We focus on the D, but the Ph deserves as much attention: the philosophical dimension of doing science, from medieval faculties to Einstein on simultaneity.', img: "assets/photos/li/phd-ph-1.jpg", imgFit: "contain" },
     { type: "linkedin", cat: "perspective", date: "2026-10-08", urn: "7514060889940094978", url: "https://www.linkedin.com/feed/update/urn:li:activity:7514060889940094978/", title: 'What is the point of “top 2%” lists?', summary: 'Why reducing scientific impact to a ranking misses what makes science valuable.', img: "assets/photos/li/top2-1.jpg" },
     { type: "linkedin", cat: "perspective", date: "2026-05-03", urn: "7456493650366119936", url: "https://www.linkedin.com/feed/update/urn:li:activity:7456493650366119936/", title: 'Silence is not always disengagement', summary: 'Notes on intercultural PhD supervision: reading a quiet student as a cultural norm rather than a lack of interest.', img: "assets/photos/li/silence-1.jpg" },
@@ -654,8 +701,8 @@ window.SITE = {
     { type: "linkedin", cat: "perspective", date: "2025-11-06", urn: "7392337632854253568", url: "https://www.linkedin.com/feed/update/urn:li:activity:7392337632854253568/", title: 'Ideas should rise by their depth, not their postcode', summary: 'On academic elitism and why it makes science narrower.', img: "assets/photos/li/elitism-1.jpg" },
     { type: "linkedin", cat: "perspective", date: "2025-10-21", urn: "7386534434289922048", url: "https://www.linkedin.com/feed/update/urn:li:activity:7386534434289922048/", title: 'Figures first', summary: 'If you cannot explain it in a figure, you may not understand it well enough.', img: "assets/photos/li/figures-1.jpg" },
     { type: "linkedin", cat: "perspective", date: "2025-07-02", urn: "7346295605230551041", url: "https://www.linkedin.com/feed/update/urn:li:activity:7346295605230551041/", title: 'Stories behind every picture', summary: "Why I photograph conferences and colleagues: the stories in people's faces.", img: "assets/photos/li/stories-2.jpg" },
-    { type: "linkedin", cat: "perspective", date: "2024-06-08", urn: "7205150855438712832", url: "https://www.linkedin.com/feed/update/urn:li:activity:7205150855438712832/", title: 'Why is everyone on LinkedIn “thrilled”?', summary: 'A light question about the vocabulary of professional announcements.' },
-    { type: "linkedin", cat: "perspective", date: "2023-10-03", urn: "7115013270477926400", url: "https://www.linkedin.com/feed/update/urn:li:activity:7115013270477926400/", title: 'What two Nobel laureates said about funding and curiosity', summary: 'Reflections on long-term, curiosity-driven research and how it is funded.' },
+    { type: "linkedin", cat: "perspective", date: "2024-06-08", urn: "7205150855438712832", url: "https://www.linkedin.com/feed/update/urn:li:activity:7205150855438712832/", title: 'Why is everyone on LinkedIn “thrilled”?', summary: 'A light question about the vocabulary of professional announcements.', img: "assets/img/persp/thrilled.svg" },
+    { type: "linkedin", cat: "perspective", date: "2023-10-03", urn: "7115013270477926400", url: "https://www.linkedin.com/feed/update/urn:li:activity:7115013270477926400/", title: 'What two Nobel laureates said about funding and curiosity', summary: 'Reflections on long-term, curiosity-driven research and how it is funded.', img: "assets/img/persp/nobel-curiosity.svg" },
     { type: "linkedin", cat: "news", date: "2026-12-01", urn: "7533468298508963840", url: "https://www.linkedin.com/feed/update/urn:li:activity:7533468298508963840/", title: 'Back home at TU Delft', summary: 'A new chapter at TU Delft Mechanical Engineering, as a postdoctoral researcher in the Bio-Inspired Technology (BITE) group.', img: "assets/photos/li/delft26-hq.jpg", kind: "career" },
     { type: "linkedin", cat: "news", date: "2026-10-27", urn: "7520824637002256384", url: "https://www.linkedin.com/feed/update/urn:li:activity:7520824637002256384/", title: '3D-printed electroadhesive shafts for active anchoring', summary: 'Paper accepted at IEEE SENSORS 2026: non-planar structures with embedded electroadhesion, printed in one step.', img: "assets/photos/li/sensors26-2.jpg", kind: "paper" },
     { type: "linkedin", cat: "news", date: "2026-10-06", urn: "7513136497014009856", url: "https://www.linkedin.com/feed/update/urn:li:activity:7513136497014009856/", title: 'Colloquium talk at TU Eindhoven', summary: 'Invited talk at the TU/e Robotics colloquium on safe- and functional-by-design robots and devices.', img: "assets/photos/li/tue26-1.jpg", kind: "talk" },

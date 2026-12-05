@@ -232,7 +232,7 @@
     S.albums.forEach((a) => items.push({ t: a.title, k: "album", href: `studio.html#${a.id}`, s: a.place }));
     S.series.forEach((sr) => sr.videos.forEach((v) => items.push({ t: v.title, k: "video", href: sr.group === "courses" ? "studio.html#courses" : "studio.html#talks", s: sr.name })));
     items.push({ t: "Friction lab", k: "interactive", href: "research.html#lab", s: "stick slip ultrasonic lubrication toy" });
-    items.push({ t: "Doors that opened for me", k: "grants", href: "mission.html#doors", s: "fulbright grants scholarships junior researchers" });
+    items.push({ t: "Doors that opened for me", k: "grants", href: "mission.html#aim-doors", s: "fulbright grants scholarships junior researchers" });
     items.push({ t: "Download CV", k: "file", href: S.person.cv, s: "pdf resume" });
     items.push({ t: "Contact", k: "Page", href: "contact.html", s: "email linkedin youtube get in touch" });
     return items;

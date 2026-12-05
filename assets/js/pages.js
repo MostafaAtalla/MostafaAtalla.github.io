@@ -186,7 +186,19 @@
   };
   function teachingBits() {
     const TP = S.teachingPhilosophy;
-    if (TP && $("#tp-title")) { $("#tp-title").textContent = TP.title; $("#tp-lead").textContent = TP.lead; cols($("#tp-practices"), TP.practices.length); $("#tp-practices").innerHTML = TP.practices.map((p) => `<div class="practice">${PICO[p.title] ? `<span class="pr-ico">${PICO[p.title]}</span>` : ""}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join(""); }
+    if (TP && $("#tp-title")) { $("#tp-title").textContent = TP.title; $("#tp-lead").textContent = TP.lead;
+      const PSYM = {
+        "Understanding before application": '<svg viewBox="0 0 80 64"><path class="ps-l" d="M4 46V16q10-5 20 0v30q-10-5-20 0zM24 16q10-5 20 0v30q-10-5-20 0"/><g transform="translate(66 32)"><g class="ps-gear"><circle r="9"/><path d="M0-15v5M0 10v5M-15 0h5M10 0h5M-10.6-10.6l3.5 3.5M7.1 7.1l3.5 3.5M10.6-10.6l-3.5 3.5M-7.1 7.1l-3.5 3.5"/></g></g><path class="ps-arrow" d="M47 32h5m-3-3 3 3-3 3"/></svg>',
+        "Questions before answers": '<svg viewBox="0 0 80 64"><g class="ps-q"><path d="M16 22a10 10 0 1 1 15 8c-4 3-5 5-5 9"/><circle cx="26" cy="47" r="2.4"/></g><path class="ps-arrow" d="M38 32h8m-3-3 3 3-3 3"/><g class="ps-ex"><path d="M60 14v24"/><circle cx="60" cy="47" r="2.4"/></g></svg>',
+        "Responsibility": '<svg viewBox="0 0 80 64"><path d="M40 8v48M28 58h24"/><circle cx="40" cy="8" r="3"/><g class="ps-beam"><path d="M14 18h52"/><path d="M14 18l-8 18h16zM66 18l-8 18h16z"/></g></svg>',
+        "Experience the physics": '<svg viewBox="0 0 80 64"><path d="M18 56V34l-6-10a4 4 0 0 1 7-4l5 8V12a4 4 0 0 1 8 0v14l2-14a4 4 0 0 1 8 1l-1 15 3-11a4 4 0 0 1 7 2l-3 17v20"/><g class="ps-wave"><path d="M54 18q4-4 8 0t8 0"/><path d="M56 28q4-4 8 0t8 0"/></g></svg>',
+        "Assessing understanding": '<svg viewBox="0 0 80 64"><g class="ps-b1"><path d="M6 10h34a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H20l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M12 19h22M12 24h14"/></g><g class="ps-b2"><path d="M74 28H44a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h4v7l8-7h18a4 4 0 0 0 4-4V32a4 4 0 0 0-4-4z"/><path class="ps-tick" d="M50 40l5 5 10-10"/></g></svg>',
+        "Connected to practice": '<svg viewBox="0 0 80 64"><path d="M4 44h72M10 44V26M70 44V26M10 26q30-22 60 0"/><path d="M22 44V30M34 44V24M46 44V24M58 44V30" opacity=".5"/><circle class="ps-dot" r="3.5"><animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="M10 26q30-22 60 0"/></circle><path d="M4 56h12M64 56h12" opacity=".5"/></svg>'
+      };
+      $("#tp-practices").className = "pp-grid";
+      $("#tp-practices").innerHTML = TP.practices.map((p, i) => `<div class="pp" style="--d:${i * 120}ms"><span class="pp-sym" aria-hidden="true">${PSYM[p.title] || ""}</span><span class="pp-n">${i + 1}</span><h3>${esc(p.title)}</h3><p>${esc(p.short || p.text)}</p></div>`).join("");
+      if ("IntersectionObserver" in window) { const g = $("#tp-practices"); new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { g.classList.add("in"); o.disconnect(); } }), { threshold: .2 }).observe(g); } else $("#tp-practices").classList.add("in");
+    }
     const T = S.teachingStatement;
     if ($("#ts-title")) $("#ts-title").textContent = T.title;
     if ($("#ts-lead")) $("#ts-lead").textContent = T.lead;
@@ -297,8 +309,8 @@
 
     /* --- research snapshot --- */
     $("#snap-research").textContent = "Machines act on the world through physical interaction. I study the physics of that interaction and build intelligence into the mechanics of the machine itself, so it interacts safely and efficiently while relying less on computation.";
-    $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join("");
-    if (!document.querySelector(".pm-anim")) $("#pillars3").insertAdjacentHTML("beforebegin", `<div class="pm-anim" data-compact></div>`);
+    $("#pillars3").innerHTML = [S.themes[0], S.themes[2], S.themes[1]].map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join("");
+    { const cards = [...$("#pillars3").children]; if (cards.length === 3) { const mk = (d) => { const x = document.createElement("span"); x.className = `p3-link pl-link-${d}`; x.setAttribute("aria-hidden", "true"); x.innerHTML = '<svg viewBox="0 0 60 20" preserveAspectRatio="none"><path class="pl-flow" d="M2 10H50"/><path class="pl-head" d="M46 3l9 7-9 7"/></svg>'; return x; }; cards[0].after(mk("r")); cards[1].after(mk("l")); } }
 
     /* --- teaching & mentoring snapshot --- */
     const TP = S.teachingPhilosophy, TS = S.teachingStatement;
@@ -410,7 +422,9 @@
       <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div></article>`; };
     const [T1, T2, T3] = S.themes;
     $("#themes").classList.add("pl-linked");
-    $("#themes").innerHTML = `<div class="pm-anim"></div><div class="pl-row3">${themeCard(T1)}${themeCard(T2)}${themeCard(T3)}</div>`;
+    const LINK = (dir, lab) => `<span class="pl-link pl-link-${dir}" aria-hidden="true"><span class="pl-lab">${lab}</span><svg viewBox="0 0 60 20" preserveAspectRatio="none"><path class="pl-flow" d="M2 10H50"/><path class="pl-head" d="M46 3l9 7-9 7"/></svg></span>`;
+    $("#themes").innerHTML = `<p class="pl-intro">Pillar I engineers the contact. Pillar II engineers the system that carries it. Pillar III, in the middle, is where the two meet: both engineered together.</p><div class="pl-row3">${themeCard(T1)}${LINK("r", "contact")}${themeCard(T3)}${LINK("l", "system")}${themeCard(T2)}</div>`;
+    if ($("#media-list")) $("#media-list").innerHTML = S.posts.filter((p) => p.type === "press").sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<a class="media-card" href="${esc(p.url)}" target="_blank" rel="noopener">${p.img ? `<span class="media-img"><img src="${esc(p.img)}" alt="" loading="lazy"></span>` : ""}<span class="media-txt"><span class="media-src">${esc(p.source || "Press")} · ${esc(p.date.slice(0, 4))}</span><span class="media-t">${esc(p.title)}</span><span class="media-d">${esc(p.summary)}</span><span class="media-go">Read the article ↗</span></span></a>`).join("");
   }
 
   /* ================= TEACHING ================= */
@@ -437,51 +451,62 @@
   }
 
   /* ================= MISSION ================= */
+  /* Cover art shared by workshop albums and image-less cards (palette of the site) */
+  const ART = [
+    "radial-gradient(circle at 80% 20%, #E9C77B 0 16%, transparent 16.5%), repeating-radial-gradient(circle at 80% 20%, transparent 0 22px, rgba(255,255,255,.12) 22px 24px), linear-gradient(135deg, #0F2330, #0B6662)",
+    "repeating-linear-gradient(45deg, rgba(255,255,255,.10) 0 2px, transparent 2px 18px), linear-gradient(160deg, #2F5D3A, #5E9E3F)",
+    "radial-gradient(circle at 18% 82%, #E9C77B 0 26%, transparent 26.5%), linear-gradient(135deg, #3B2A1A, #A9711F)",
+    "radial-gradient(circle at 85% 15%, #7FB2F0 0 20%, transparent 20.5%), linear-gradient(135deg, #1B2A55, #3E6A9E)",
+    "repeating-radial-gradient(ellipse at 50% 120%, rgba(255,255,255,.14) 0 3px, transparent 3px 26px), linear-gradient(180deg, #0B6662, #2A8C84)",
+    "linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px) 0 0/26px 26px, linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px) 0 0/26px 26px, linear-gradient(135deg, #4A2F5E, #B05A7A)"
+  ];
+  const IM_ICO = {
+    grant: '<svg viewBox="0 0 48 48"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8M16 22h16M16 28h16M16 34h10"/><circle cx="36" cy="38" r="7"/><path d="M33 38l2 2 4-4"/></svg>',
+    cafe: '<svg viewBox="0 0 48 48"><path d="M8 18h26v12a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 30z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/><path d="M16 6c-2 3 2 5 0 8M24 6c-2 3 2 5 0 8"/></svg>',
+    earth: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg>'
+  };
+  const imCard = (j) => { const tag = j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div";
+    return `<${tag} class="im-card">${j.img ? `<span class="im-img"><img src="${esc(j.img)}" alt="" loading="lazy"></span>` : `<span class="im-img im-art" style="background:${ART[j.art || 0]}"><span class="im-ico" aria-hidden="true">${IM_ICO[j.icon] || ""}</span></span>`}
+      <span class="im-txt"><span class="im-when">${esc(j.when)}</span><span class="im-t">${esc(j.title)}</span><span class="im-d">${esc(j.text)}</span>${j.url ? `<span class="im-go">${/linkedin/.test(j.url) ? "Read the post ↗" : /^https?:/.test(j.url) ? "Open ↗" : "Open →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`; };
+
   function mission() {
-    const M = S.mission;
-    const card = (j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn${j.img ? "" : " jn-text"}">
-      ${j.img ? `<span class="jn-img"><img src="${esc(j.img)}" alt="" loading="lazy"></span>` : `<span class="jn-icon" aria-hidden="true">${/workshop|proposal/i.test(j.title) ? '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg>'}</span>`}
-      <span class="jn-txt"><span class="jn-when">${esc(j.when)}</span><span class="jn-t">${esc(j.title)}</span><span class="jn-d">${esc(j.text)}</span>${j.url ? `<span class="jn-go">${/linkedin/.test(j.url) ? "Read the post ↗" : "Open →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`;
-    if ($("#public-list")) $("#public-list").innerHTML = (M.public || []).map(card).join("");
-    const SV = S.service || [], grp = { "Editorial & review": SV.filter((x) => /Editor|Reviewer/i.test(x)), "Examination": SV.filter((x) => /exam/i.test(x)), "Organising & chairing": SV.filter((x) => /Organising|Session chair|discussant/i.test(x)), "Representation": SV.filter((x) => /Board member|representative/i.test(x)) };
-    if ($("#service-grid")) $("#service-grid").innerHTML = Object.entries(grp).filter(([, v]) => v.length).map(([k, v]) => `<div class="sv"><h3>${esc(k)}</h3><ul>${v.flatMap((x) => x.split(/; (?=[a-z])/)).map((x) => `<li>${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join("")}</ul></div>`).join("");
-    const LD = (S.leadership || [])[0];
-    const BR = [
-      { id: "initiatives", k: "Mentoring", t: "Mentoring and early-career support", items: [`${(M.supervision || []).length || 9} MSc students supervised`, "Grant-writing workshop", "“Ask me anything” badges at ICRA"], ico: '<svg viewBox="0 0 48 48"><circle cx="18" cy="14" r="6"/><circle cx="34" cy="20" r="4.5"/><path d="M6 40c0-8 5-13 12-13s12 5 12 13"/><path d="M28 40c0-6 3-10 7-10s7 4 7 10"/></svg>' },
-      { id: "community", k: "Community leadership", t: "Community leadership and workshops", items: [LD ? "Co-chair, IEEE RAS working group" : "", `${M.community.length} workshops and events`, "ICRA, Hamlyn, RoboSoft"].filter(Boolean), ico: '<svg viewBox="0 0 48 48"><circle cx="24" cy="12" r="5"/><circle cx="10" cy="32" r="5"/><circle cx="38" cy="32" r="5"/><path d="M20 16l-7 11M28 16l7 11M15 32h18"/></svg>' },
-      { id: "public", k: "Outreach", t: "Public outreach", items: ["Soft-robot workshop for children", "Interactive games and explainers", "Essays and press"], ico: '<svg viewBox="0 0 48 48"><path d="M24 4a12 12 0 0 1 7 21.7V31H17v-5.3A12 12 0 0 1 24 4z"/><path d="M19 36h10M21 41h6"/></svg>' },
-      { id: "service", k: "Academic service", t: "Academic service", items: ["Associate editor, BioRob 2026", "Reviewer for 7 journals and conferences", "Thesis examiner"], ico: '<svg viewBox="0 0 48 48"><path d="M8 42V18l16-11 16 11v24z"/><path d="M19 42V29h10v13"/></svg>' }
+    const M = S.mission, I = S.impact; if (!I) return;
+    const AIM_ICO = [
+      '<svg viewBox="0 0 48 48"><path d="M12 42V8h20v34"/><path d="M32 8l8 4v26l-8 4"/><circle cx="27" cy="26" r="1.8"/><path d="M4 42h40"/></svg>',
+      '<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12"/><path d="M29 29l12 12"/><path d="M16 16a5 5 0 1 1 6 5c-2 1-2 2-2 4"/><circle cx="20" cy="29" r="1"/></svg>',
+      '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/><path d="M30 36l6 6 8-10" stroke-width="2.6"/></svg>'
     ];
-    const TINT = ["#0B6662", "#A9711F", "#3E6A9E", "#5F7F45"];
-    if ($("#bi-over")) {
-      $("#bi-over").outerHTML = `<div class="bi-hub" id="bi-hub">
-        <svg class="bi-links" aria-hidden="true"></svg>
-        ${BR.map((x, i) => `<a class="bi-node n${i}" href="#${x.id}"><span class="bi-ico">${x.ico}</span><span class="bi-nt"><h4>${esc(x.t)}</h4><ul>${x.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></span></a>`).join("")}
-        <div class="bi-core"><span class="bi-k">My goal</span><p>A research community that welcomes newcomers, questions its own assumptions and stays connected to society</p></div>
-        <a class="bi-roots" href="#doors"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M60 0v16M60 16c-10 6-22 8-34 18M60 16c10 6 22 8 34 18M60 16v22M60 22c-6 6-12 9-18 14M60 22c6 6 12 9 18 14"/></svg><span><b>Rooted in</b> the grants, scholarships and mentors that supported my own path</span></a>
-      </div>`;
-      const hub = $("#bi-hub"), svg = hub.querySelector(".bi-links");
-      const draw = () => {
-        const H = hub.getBoundingClientRect(), core = hub.querySelector(".bi-core").getBoundingClientRect();
-        svg.setAttribute("viewBox", `0 0 ${H.width} ${H.height}`); svg.setAttribute("width", H.width); svg.setAttribute("height", H.height);
-        const cx = core.left - H.left + core.width / 2, cy = core.top - H.top + core.height / 2;
-        if (getComputedStyle(hub).display !== "grid" || H.width < 700) { svg.innerHTML = ""; return; }
-        svg.innerHTML = [...hub.querySelectorAll(".bi-node")].map((n, i) => { const r = n.getBoundingClientRect(), left = r.left - H.left < cx;
-          const x = left ? r.right - H.left : r.left - H.left, y = r.top - H.top + r.height / 2, mx = (x + cx) / 2;
-          return `<path class="n${i}" d="M${cx} ${cy} C ${mx} ${cy}, ${mx} ${y}, ${x} ${y}"/><circle class="n${i}" cx="${x}" cy="${y}" r="5"/>`; }).join("");
-      };
-      draw(); addEventListener("resize", draw); setTimeout(draw, 400);
-    }
-    $("#juniors").innerHTML = M.juniors.map((j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn${j.img ? "" : " jn-text"}">
-      ${j.img ? `<span class="jn-img"><img src="${esc(j.img)}" alt="" loading="lazy"></span>` : `<span class="jn-icon" aria-hidden="true">${/workshop|proposal/i.test(j.title) ? '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg>'}</span>`}
-      <span class="jn-txt"><span class="jn-when">${esc(j.when)}</span><span class="jn-t">${esc(j.title)}</span><span class="jn-d">${esc(j.text)}</span>${j.url ? `<span class="jn-go">${/linkedin/.test(j.url) ? "Read the post ↗" : "Read more →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`).join("");
-    $("#community-list").insertAdjacentHTML("beforebegin", (S.leadership || []).map((l) => `<div class="lead-card"><span class="lead-k">Community leadership</span><h3>${esc(l.role)}</h3><p class="lead-b">${esc(l.body)}</p><p>${esc(l.text)}</p></div>`).join(""));
-    $("#community-list").innerHTML = M.community.map((c) => `<${c.url ? `a href="${esc(c.url)}" target="_blank" rel="noopener"` : "div"} class="cm ${c.img ? "" : "no-img"}">
-      ${c.img ? `<span class="cm-img"><img src="${esc(c.img)}" alt="" loading="lazy"></span>` : ""}
-      <span class="cm-txt"><span class="cm-meta"><span class="cm-yr">${esc(c.when)}</span>${esc(c.where)}</span><span class="cm-t">${esc(c.title)}</span><span class="cm-role">${esc(c.role)}</span></span></${c.url ? "a" : "div"}>`).join("");
+    $("#im-map").innerHTML = `<div class="im-mission"><span class="im-k">My mission</span><p>${esc(I.mission)}</p></div>
+      <div class="im-flows" aria-hidden="true">${I.aims.map(() => `<svg viewBox="0 0 20 70" preserveAspectRatio="none"><path class="im-flow" d="M10 68V8"/><path class="im-head" d="M3 14l7-9 7 9"/></svg>`).join("")}</div>
+      <div class="im-aims">${I.aims.map((a, k) => `<a class="im-aim" href="#${a.id}"><span class="im-aim-ico">${AIM_ICO[k]}</span><span class="im-aim-n">Aim ${a.n}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></a>`).join("")}</div>`;
+    I.aims.forEach((a) => { const el = $(`#${a.id}-intro`); if (el) el.textContent = a.text; });
+    $("#doors-cards").innerHTML = I.doors.map(imCard).join("");
     $("#doors-list").innerHTML = M.doors.map((d) => `<article class="dr">
       <div class="dr-head">${d.logo ? `<span class="dr-logo"><img src="assets/img/logos/${d.logo}.png" alt=""></span>` : `<span class="dr-logo dr-key">🔑</span>`}<div><span class="dr-yr">${d.year}</span><h3>${esc(d.name)}</h3></div></div>
       <p>${esc(d.enabled)}</p><a class="text-link" href="${esc(d.url)}" target="_blank" rel="noopener">Official page</a></article>`).join("");
+    const W = I.wg;
+    $("#wg").innerHTML = `<article class="wg">
+      <div class="wg-media" style="background:linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0/28px 28px, linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0/28px 28px, linear-gradient(135deg, #14233F, #2E4F80)"><span class="wg-tag">${esc(W.term)} · IEEE RAS</span><p class="wg-big">Safe,<br><em>for which tissue?</em></p><ul class="wg-dims">${W.dims.map((d) => `<li>${esc(d)}</li>`).join("")}</ul><span class="wg-note">Seven dimensions a safety claim can rest on</span></div>
+      <div class="wg-body"><span class="im-k">${esc(W.role)}</span><h3>${esc(W.name)}</h3><p>${esc(W.text)}</p><p class="wg-origin">${esc(W.origin)}</p>
+        <a class="btn wg-cta" href="${esc(W.url)}" target="_blank" rel="noopener">Visit the working group website ↗</a></div>
+      <div class="wg-goals">${W.goals.map(([t, d], k) => `<div class="wg-goal"><span>0${k + 1}</span><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join("")}</div>
+      <div class="wg-foot"><div class="wg-prog"><span class="im-k">Programme ${esc(W.term)}</span><ul>${W.programme.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("")}</ul></div>
+        <div class="wg-team"><span class="im-k">Co-chairs and advisor</span><ul>${W.team.map(([n, a, f]) => `<li><img src="assets/img/wg/${f}.jpg" alt="" loading="lazy"><b>${esc(n)}</b><small>${esc(a)}</small></li>`).join("")}</ul></div></div>
+    </article>`;
+    $("#q-cards").innerHTML = I.questions.map(imCard).join("");
+    $("#edu-cards").innerHTML = I.education.map(imCard).join("");
+    const VL = { ICRA: "IEEE Intl. Conf. on Robotics and Automation", Hamlyn: "Hamlyn Symposium on Medical Robotics", RoboSoft: "IEEE Intl. Conf. on Soft Robotics" };
+    const host = (u) => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/home\/?$/, "").replace(/\/$/, "")).slice(0, 44); } catch (e) { return "workshop page"; } };
+    $("#ws-album").innerHTML = I.workshops.map((w) => { const tag = w.url ? `a href="${esc(w.url)}" target="_blank" rel="noopener"` : "div";
+      return `<${tag} class="ws-card"><span class="ws-cover" style="background:${ART[w.art || 0]}">
+        <span class="ws-top"><span>${esc(w.city)} · ${w.year}</span>${w.badge ? `<span class="ws-badge">${esc(w.badge)}</span>` : ""}</span>
+        <span class="ws-shot"><span class="ws-bar"><i></i><i></i><i></i><em>${w.url ? esc(host(w.url)) : esc(w.venue.toLowerCase()) + " " + w.year}</em></span>
+          ${w.img ? `<img src="${esc(w.img)}" alt="" loading="lazy">` : `<span class="ws-mock"><b>${esc(w.venue)} ${w.year} workshop</b><strong>${esc(w.title)}</strong><span class="ws-lines"><i></i><i></i><i></i></span></span>`}</span>
+        <span class="ws-venue">${esc(w.venue)}<small>${esc(w.venueLong || VL[w.venue] || "")}</small></span></span>
+        <span class="ws-meta"><span class="ws-role">${esc(w.role)}</span><span class="ws-t">${esc(w.title)}</span><span class="ws-org">${w.org.map((n) => n === "M. A. Atalla" ? `<b>${esc(n)}</b>` : esc(n)).join(", ")}</span>${w.url ? `<span class="im-go">Workshop page ↗</span>` : ""}</span></${w.url ? "a" : "div"}>`; }).join("");
+    const SV = S.service || [], grp = { "Leadership": SV.filter((x) => /Chair, IEEE RAS Working Group/i.test(x)), "Editorial and review": SV.filter((x) => /Editor|Reviewer/i.test(x)), "Examination": SV.filter((x) => /exam/i.test(x)), "Organising and chairing": SV.filter((x) => /Organising|Session chair/i.test(x)), "Representation": SV.filter((x) => /Board member|representative/i.test(x)) };
+    $("#service-grid").innerHTML = Object.entries(grp).filter(([, v]) => v.length).map(([k, v]) => `<div class="sv"><h3>${esc(k)}</h3><ul>${v.flatMap((x) => x.split(/; (?=[a-z])/)).map((x) => `<li>${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join("")}</ul></div>`).join("");
+    $("#engage").innerHTML = I.engagement.map(imCard).join("");
   }
 
   /* ================= JOURNEY ================= */

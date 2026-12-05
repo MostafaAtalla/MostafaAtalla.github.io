@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,300..700;1,8..144,300..700&family=Roboto:ital,wght@0,300..700;1,300..700&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261206f">
+<link rel="stylesheet" href="assets/css/style.css?v=20261206l">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body data-page="mission">
@@ -34,46 +34,49 @@
   <div class="wrap hero-inner">
     <span class="eyebrow">Broader Impact</span>
     <h1 class="hero-title">Broader impact</h1>
-    <p class="hero-lede">For me, broader impact means giving back what I was given. Scholarships, mentors and people who shared opportunities with me made my path possible, so I mentor early-career researchers, bring people together around open questions in our field, share research with the public, and contribute to the academic community.</p>
+    <p class="hero-lede">One mission runs through this page: a more sustainable future, with more bridges, connections and mutual understanding between people and nations. I work toward it through three aims, alongside service to the academic community.</p>
     <div class="hero-cta"><button class="btn ghost try-me" id="sound-btn" type="button" aria-pressed="false">♪ Try me: play the strings</button></div>
   </div>
   <span class="baton-hint">Sweep your cursor across the strings below, or tap one</span>
 </section>
-<section class="block" data-nav="Overview" id="overview"><div class="wrap">
-<header class="sec-head"><span class="kicker">Overview</span><h2 class="sec-name">How the activities <em>connect</em></h2></header>
-<div class="bi-over" id="bi-over"></div>
+<section class="block" data-nav="Mission and aims" id="overview"><div class="wrap">
+<header class="sec-head"><span class="kicker">Overview</span><h2 class="sec-name">One mission, three <em>aims</em></h2></header>
+<div class="im-map" id="im-map"></div>
 </div></section>
-<section class="block tint" data-nav="Mentoring" id="initiatives"><div class="wrap">
-<header class="sec-head"><span class="kicker">1 · Mentoring</span><h2 class="sec-name">Mentoring and early-career <em>support</em></h2></header>
-<p class="sec-intro">Activities that help students and early-career researchers find opportunities and gain research experience.</p>
-<div class="jn-grid" id="juniors"></div>
-</div></section>
-<section class="block" data-nav="Community leadership" id="community"><div class="wrap">
-<header class="sec-head"><span class="kicker">2 · Community leadership</span><h2 class="sec-name">Community leadership and <em>workshops</em></h2></header>
-<p class="sec-intro">I co-chair an IEEE RAS working group and organise workshops at international conferences, bringing together researchers, clinicians and industry on topics such as safety in medical robotics.</p>
-<div class="cm-grid" id="community-list"></div>
-</div></section>
-<section class="block tint" data-nav="Outreach" id="public"><div class="wrap">
-<header class="sec-head"><span class="kicker">3 · Outreach</span><h2 class="sec-name">Public <em>outreach</em></h2></header>
-<p class="sec-intro">Activities that explain my research to non-specialists: hands-on workshops, interactive games and writing.</p>
-<div class="jn-grid" id="public-list"></div>
-</div></section>
-<section class="block" data-nav="Academic service" id="service"><div class="wrap">
-<header class="sec-head"><span class="kicker">4 · Academic service</span><h2 class="sec-name">Academic <em>service</em></h2></header>
-<p class="sec-intro">Reviewing, editorial work, thesis examination and conference organisation.</p>
-<div class="sv-grid" id="service-grid"></div>
-</div></section>
-<section class="block tint" data-nav="Support I received" id="doors"><div class="wrap">
-<header class="sec-head"><span class="kicker">Background</span><h2 class="sec-name">Support I <em>received</em></h2></header>
-<p class="sec-intro">Grants and scholarships that supported my education and research. The official pages are linked for anyone considering applying.</p>
+<section class="block tint" data-nav="Aim 1 · Early-career researchers" id="aim-doors"><div class="wrap">
+<header class="sec-head"><span class="kicker">Aim 1</span><h2 class="sec-name">Opening doors for early-career <em>researchers</em></h2></header>
+<p class="sec-intro" id="aim-doors-intro"></p>
+<div class="im-grid" id="doors-cards"></div>
+<h3 class="im-sub">Where it started: support I received</h3>
+<p class="sec-intro">Grants and scholarships that opened doors for me. The official pages are linked for anyone considering applying.</p>
 <div class="dr-grid" id="doors-list"></div>
+</div></section>
+<section class="block" data-nav="Aim 2 · Questioning assumptions" id="aim-questions"><div class="wrap">
+<header class="sec-head"><span class="kicker">Aim 2</span><h2 class="sec-name">Questioning assumptions, setting <em>directions</em></h2></header>
+<p class="sec-intro" id="aim-questions-intro"></p>
+<div id="wg"></div>
+<div class="im-grid" id="q-cards"></div>
+</div></section>
+<section class="block tint" data-nav="Aim 3 · Education with AI" id="aim-education"><div class="wrap">
+<header class="sec-head"><span class="kicker">Aim 3</span><h2 class="sec-name">Education across borders, with <em>AI</em></h2></header>
+<p class="sec-intro" id="aim-education-intro"></p>
+<div class="im-grid" id="edu-cards"></div>
+</div></section>
+<section class="block" data-nav="Service and engagement" id="service"><div class="wrap">
+<header class="sec-head"><span class="kicker">Beyond the aims</span><h2 class="sec-name">Academic service and public <em>engagement</em></h2></header>
+<h3 class="im-sub">Workshops organised</h3>
+<div class="ws-grid" id="ws-album"></div>
+<h3 class="im-sub">Service to the academic community</h3>
+<div class="sv-grid" id="service-grid"></div>
+<h3 class="im-sub">Public engagement</h3>
+<div class="im-grid" id="engage"></div>
 </div></section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/data.js?v=20261206f"></script>
-<script src="assets/js/site.js?v=20261206f"></script>
-<script src="assets/js/a11y.js?v=20261206f"></script>
-<script src="assets/js/pages.js?v=20261206f"></script>
-<script src="assets/js/hero.js?v=20261206f"></script>
+<script src="assets/js/data.js?v=20261206l"></script>
+<script src="assets/js/site.js?v=20261206l"></script>
+<script src="assets/js/a11y.js?v=20261206l"></script>
+<script src="assets/js/pages.js?v=20261206l"></script>
+<script src="assets/js/hero.js?v=20261206l"></script>
 </body>
 </html>

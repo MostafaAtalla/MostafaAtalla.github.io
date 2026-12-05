@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#FAF8F4"/>
+  <g fill="none" stroke="#1A2230" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- balance -->
+    <path d="M600 140v420M520 600h160M560 560h80"/>
+    <circle cx="600" cy="128" r="14" fill="#FAF8F4"/>
+    <path d="M330 190L870 150"/>
+    <!-- left pan (curiosity), lower -->
+    <path d="M330 190l-70 170M330 190l70 170"/><path d="M240 360h180q-10 40-90 40t-90-40z" fill="#fff"/>
+    <!-- light bulb with question mark -->
+    <g transform="translate(330 262)"><path d="M-34 10a40 40 0 1 1 68 0c-10 12-14 20-14 34h-40c0-14-4-22-14-34z" fill="#FFF6DD" stroke="#B98A2E"/><path d="M-18 54h36M-14 66h28" stroke="#B98A2E"/>
+      <path d="M-11 -14a12 12 0 1 1 18 10c-6 4-7 7-7 13" stroke="#B98A2E"/><circle cx="0" cy="22" r="2.5" fill="#B98A2E" stroke="#B98A2E"/></g>
+    <!-- right pan (funding), higher -->
+    <path d="M870 150l-70 170M870 150l70 170"/><path d="M780 320h180q-10 40-90 40t-90-40z" fill="#fff"/>
+    <g stroke="#0B6662" fill="#E6F1EF"><ellipse cx="840" cy="306" rx="34" ry="10"/><path d="M806 306v-12a34 10 0 0 0 68 0v12"/><ellipse cx="840" cy="294" rx="34" ry="10"/>
+      <ellipse cx="900" cy="306" rx="34" ry="10"/><path d="M866 306v-24a34 10 0 0 0 68 0v24"/><ellipse cx="900" cy="282" rx="34" ry="10"/>
+      <ellipse cx="870" cy="262" rx="34" ry="10"/><path d="M836 270v-8M904 270v-8"/></g>
+    <!-- two medals -->
+    <g transform="translate(110 70)"><path d="M-20 0l20 46 20-46" stroke="#0B6662"/><circle cx="0" cy="78" r="34" fill="#FFF6DD" stroke="#B98A2E"/><circle cx="0" cy="78" r="22" stroke="#B98A2E"/></g>
+    <g transform="translate(1090 70)"><path d="M-20 0l20 46 20-46" stroke="#0B6662"/><circle cx="0" cy="78" r="34" fill="#FFF6DD" stroke="#B98A2E"/><circle cx="0" cy="78" r="22" stroke="#B98A2E"/></g>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" fill="#4A5566" text-anchor="middle">
+    <text x="330" y="450">curiosity</text><text x="870" y="410">funding</text>
+  </g>
+</svg>

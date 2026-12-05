@@ -86,7 +86,13 @@
     if ($("#rs-title")) { $("#rs-title").textContent = R.title; $("#rs-lead").textContent = R.lead; const body = [].concat(R.body), q = R.quote ? `<blockquote class="rs-quote"><p>${esc(R.quote)}</p>${R.quoteBy ? `<footer class="rs-cite"><span class="rs-by">— ${esc(R.quoteBy)}</span>${R.quoteSource ? `<span class="rs-src">${esc(R.quoteSource)}</span>` : ""}</footer>` : ""}</blockquote>` : "";
       if ($("#rs-more")) $("#rs-more").innerHTML = `<div class="rs-paras">${body.map((t) => `<p class="sec-body">${esc(t)}</p>`).join("")}</div>${q}`;
       else if ($("#rs-body")) { $("#rs-body").textContent = body[0]; $("#rs-body").insertAdjacentHTML("afterend", body.slice(1).map((t) => `<p class="sec-body">${esc(t)}</p>`).join("") + q); } }
-    if ($("#rs-principles")) $("#rs-principles").innerHTML = R.principles.map((p) => `<li><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join("");
+    if ($("#rs-principles")) { const PI = [
+      '<svg viewBox="0 0 48 48"><path d="M8 34c5-6 9 6 14 0s9-6 14 0 6 3 6 3"/><path d="M8 24h32" stroke-dasharray="2 4"/><circle cx="24" cy="13" r="5"/></svg>',
+      '<svg viewBox="0 0 48 48"><path d="M10 38l4-12 18-18 8 8-18 18z"/><path d="M28 12l8 8M14 26l8 8"/></svg>',
+      '<svg viewBox="0 0 48 48"><rect x="8" y="16" width="32" height="16" rx="3"/><path d="M14 16v16M20 16v16M26 16v16M32 16v16"/><path d="M8 40h32"/></svg>',
+      '<svg viewBox="0 0 48 48"><path d="M10 26l9 9 19-21"/><circle cx="24" cy="24" r="19"/></svg>'];
+    $("#rs-principles").classList.add("flow");
+    $("#rs-principles").innerHTML = R.principles.map((p, i) => `<li><span class="fl-ico">${PI[i] || ""}</span><span class="fl-n">Step ${i + 1}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join(""); }
   }
   // even rows for card grids: 4 or 3 across on wide screens, 2 on tablets, 1 on phones
   function cols(el, n) { if (el) el.style.setProperty("--cols", n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 2); el && el.classList.add("even-grid"); }
@@ -139,13 +145,25 @@
         </div>`;
     }
   }
+  const PICO = {
+    "Understanding before application": '<svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-4a2 2 0 0 0-2 2"/><path d="M20 5v13h-6"/></svg>',
+    "Questions before answers": '<svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8"/><circle cx="12" cy="12" r="10"/></svg>',
+    "Responsibility": '<svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "Experience the physics": '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+    "Assessing understanding": '<svg viewBox="0 0 24 24"><path d="M8 4h8v3H8z"/><path d="M6 6H5v15h14V6h-1"/><path d="M9 14l2 2 4-5"/></svg>',
+    "Connected to practice": '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg>',
+    "Scientific independence": '<svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>',
+    "No one size fits all": '<svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="17" r="4"/></svg>',
+    "Scientific responsibility": '<svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg>',
+    "Trust and an inclusive culture": '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
+  };
   function teachingBits() {
     const TP = S.teachingPhilosophy;
-    if (TP && $("#tp-title")) { $("#tp-title").textContent = TP.title; $("#tp-lead").textContent = TP.lead; cols($("#tp-practices"), TP.practices.length); $("#tp-practices").innerHTML = TP.practices.map((p) => `<div class="practice"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join(""); }
+    if (TP && $("#tp-title")) { $("#tp-title").textContent = TP.title; $("#tp-lead").textContent = TP.lead; cols($("#tp-practices"), TP.practices.length); $("#tp-practices").innerHTML = TP.practices.map((p) => `<div class="practice">${PICO[p.title] ? `<span class="pr-ico">${PICO[p.title]}</span>` : ""}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join(""); }
     const T = S.teachingStatement;
     if ($("#ts-title")) $("#ts-title").textContent = T.title;
     if ($("#ts-lead")) $("#ts-lead").textContent = T.lead;
-    if ($("#ts-practices")) cols($("#ts-practices"), T.practices.length), $("#ts-practices").innerHTML = T.practices.map((p) => `<div class="practice"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join("");
+    if ($("#ts-practices")) cols($("#ts-practices"), T.practices.length), $("#ts-practices").innerHTML = T.practices.map((p) => `<div class="practice">${PICO[p.title] ? `<span class="pr-ico">${PICO[p.title]}</span>` : ""}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join("");
   }
   function vm() {
     const V = S.vision, el = $("#vm"); if (!el) return;
@@ -326,7 +344,11 @@
     const pillar = (p) => `<div class="pillar pillar-${p.key.toLowerCase()}"><span class="pillar-k">${esc(p.key)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
       ${el.classList.contains("compact") ? "" : p.groups.map((g) => `<div class="pg"><span class="pg-l">${esc(g.label)}</span><ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}${el.classList.contains("compact") ? `<span class="pg-more">${esc(p.groups.map((g) => g.label).join(" · "))}</span>` : ""}</div>`;
     const arrow = (dir, txt) => `<div class="rl-arrow ${dir}"><svg viewBox="0 0 120 16" aria-hidden="true"><path d="${dir === "to-f" ? "M2 8H112M104 2l10 6-10 6" : "M118 8H8M16 2L6 8l10 6"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(txt)}</span></div>`;
-    el.innerHTML = pillar(L.pillars[0]) + `<div class="rl-cycle">${arrow("to-f", L.toFundamental)}${arrow("to-a", L.toApplied)}</div>` + pillar(L.pillars[1]);
+    const loop = `<div class="rl-loop" aria-hidden="true"><svg viewBox="0 0 160 200"><defs><marker id="rlh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <path class="rl-a1" d="M20 70 C 40 18, 120 18, 140 70" marker-end="url(#rlh)"/><path class="rl-a2" d="M140 130 C 120 182, 40 182, 20 130" marker-end="url(#rlh)"/>
+        <circle cx="80" cy="100" r="22" class="rl-core"/><path d="M68 104c4-5 7 5 11 0s7-5 11 0" class="rl-wave"/></svg>
+        <span class="rl-t1">${esc(L.toFundamental)}</span><span class="rl-t2">${esc(L.toApplied)}</span></div>`;
+    el.innerHTML = pillar(L.pillars[0]) + (el.classList.contains("compact") ? `<div class="rl-cycle">${arrow("to-f", L.toFundamental)}${arrow("to-a", L.toApplied)}</div>` : loop) + pillar(L.pillars[1]);
   }
 
   // ---------- the Lab promo band (home + research): live mini versions of every game ----------
@@ -345,9 +367,10 @@
     statement(); labPromo();
     researchLines();
     $("#rs-lead")?.insertAdjacentHTML("beforebegin", `<div class="interests">${(S.researchInterests || []).map((x) => `<span class="int">${esc(x)}</span>`).join("")}</div>`);
-    $("#themes").innerHTML = S.themes.map((t) => `<div class="theme">
-      <span class="verb">${esc(t.verb)}</span>${glyph[t.icon || t.verb] || ""}<h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${t.next ? `<p class="theme-next"><b>Next</b> ${esc(t.next)}</p>` : ""}
-      <ul>${t.pubs.map((id) => pubById[id]).filter(Boolean).map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></div>`).join("");
+    $("#themes").innerHTML = S.themes.map((t) => { const ps = t.pubs.map((id) => pubById[id]).filter(Boolean); return `<div class="theme">
+      ${t.img ? `<span class="th-img"><img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}"><span class="verb">${esc(t.verb)}</span></span>` : `<span class="verb">${esc(t.verb)}</span>${glyph[t.icon || t.verb] || ""}`}
+      <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${t.next ? `<p class="theme-next"><b>Next</b> ${esc(t.next)}</p>` : ""}
+      <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div>`; }).join("");
   }
 
   /* ================= TEACHING ================= */
@@ -387,12 +410,26 @@
       { id: "public", k: "Outreach", t: "Public outreach", items: ["Soft-robot workshop for children", "Interactive research games", "Essays and press"], ico: '<svg viewBox="0 0 48 48"><path d="M24 4a12 12 0 0 1 7 21.7V31H17v-5.3A12 12 0 0 1 24 4z"/><path d="M19 36h10M21 41h6"/></svg>' },
       { id: "service", k: "Academic service", t: "Academic service", items: ["Associate editor, BioRob 2026", "Reviewer for 7 journals and conferences", "Thesis examiner"], ico: '<svg viewBox="0 0 48 48"><path d="M8 42V18l16-11 16 11v24z"/><path d="M19 42V29h10v13"/></svg>' }
     ];
-    if ($("#bi-over")) $("#bi-over").outerHTML = `<div class="bi-map">
-      <a class="bi-root" href="#doors"><span class="bi-k">Background</span><span>Grants, scholarships and mentors supported my own path</span></a>
-      <div class="bi-stem" aria-hidden="true"></div>
-      <div class="bi-goal"><span class="bi-k">Goal</span><h3>A research community that is open to newcomers, connected to society, and critical of its own assumptions</h3></div>
-      <div class="bi-fork" aria-hidden="true"></div>
-      <div class="bi-branches">${BR.map((x) => `<a class="bi-br" href="#${x.id}"><span class="bi-ico">${x.ico}</span><h4>${esc(x.t)}</h4><ul>${x.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></a>`).join("")}</div></div>`;
+    const TINT = ["#0B6662", "#A9711F", "#3E6A9E", "#5F7F45"];
+    if ($("#bi-over")) {
+      $("#bi-over").outerHTML = `<div class="bi-hub" id="bi-hub">
+        <svg class="bi-links" aria-hidden="true"></svg>
+        ${BR.map((x, i) => `<a class="bi-node n${i}" href="#${x.id}"><span class="bi-ico">${x.ico}</span><span class="bi-nt"><h4>${esc(x.t)}</h4><ul>${x.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></span></a>`).join("")}
+        <div class="bi-core"><span class="bi-k">My goal</span><p>A research community that welcomes newcomers, questions its own assumptions and stays connected to society</p></div>
+        <a class="bi-roots" href="#doors"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M60 0v16M60 16c-10 6-22 8-34 18M60 16c10 6 22 8 34 18M60 16v22M60 22c-6 6-12 9-18 14M60 22c6 6 12 9 18 14"/></svg><span><b>Rooted in</b> the grants, scholarships and mentors that supported my own path</span></a>
+      </div>`;
+      const hub = $("#bi-hub"), svg = hub.querySelector(".bi-links");
+      const draw = () => {
+        const H = hub.getBoundingClientRect(), core = hub.querySelector(".bi-core").getBoundingClientRect();
+        svg.setAttribute("viewBox", `0 0 ${H.width} ${H.height}`); svg.setAttribute("width", H.width); svg.setAttribute("height", H.height);
+        const cx = core.left - H.left + core.width / 2, cy = core.top - H.top + core.height / 2;
+        if (getComputedStyle(hub).display !== "grid" || H.width < 700) { svg.innerHTML = ""; return; }
+        svg.innerHTML = [...hub.querySelectorAll(".bi-node")].map((n, i) => { const r = n.getBoundingClientRect(), left = r.left - H.left < cx;
+          const x = left ? r.right - H.left : r.left - H.left, y = r.top - H.top + r.height / 2, mx = (x + cx) / 2;
+          return `<path class="n${i}" d="M${cx} ${cy} C ${mx} ${cy}, ${mx} ${y}, ${x} ${y}"/><circle class="n${i}" cx="${x}" cy="${y}" r="5"/>`; }).join("");
+      };
+      draw(); addEventListener("resize", draw); setTimeout(draw, 400);
+    }
     $("#juniors").innerHTML = M.juniors.map((j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn">
       <span class="jn-img ${j.img ? "" : "jn-noimg"}">${j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">` : `<span>${esc(j.when)}</span>`}</span>
       <span class="jn-txt"><span class="jn-when">${esc(j.when)}</span><span class="jn-t">${esc(j.title)}</span><span class="jn-d">${esc(j.text)}</span>${j.url ? `<span class="jn-go">${/linkedin/.test(j.url) ? "Read the post ↗" : "Read more →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`).join("");
@@ -592,7 +629,8 @@
     $("#talk-chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; if (b.id === "city-chip") { city = null; renderTalks(); return; } tk = b.dataset.k; $("#talk-chips").querySelectorAll(".chip:not(.city-chip)").forEach((c) => c.setAttribute("aria-pressed", c === b)); renderTalks(); });
     renderTalks();
     $("#service").insertAdjacentHTML("beforebegin", (S.leadership || []).map((l) => `<div class="lead-card"><span class="lead-k">Community leadership</span><h3>${esc(l.role)}</h3><p class="lead-b">${esc(l.body)}</p><p>${esc(l.text)}</p></div>`).join(""));
-    $("#service").innerHTML = S.service.slice(1).map((t) => `<li><span class="y">—</span><div>${esc(t)}</div></li>`).join("");
+    { const SV = S.service.slice(1), grp = { "Editorial & review": SV.filter((x) => /Editor|Reviewer/i.test(x)), "Examination": SV.filter((x) => /exam/i.test(x)), "Organising & chairing": SV.filter((x) => /Organising|Session chair|discussant|Volunteer/i.test(x)), "Representation": SV.filter((x) => /Board member|representative/i.test(x)) };
+      const ul = $("#service"); ul.outerHTML = `<div class="sv-grid" id="service">${Object.entries(grp).filter(([, v]) => v.length).map(([k, v]) => `<div class="sv"><h3>${esc(k)}</h3><ul>${v.flatMap((x) => x.split(/; (?=[a-z])/)).map((x) => `<li>${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join("")}</ul></div>`).join("")}</div>`; }
   }
 
   /* ================= PUBLICATIONS ================= */

@@ -10,7 +10,7 @@
 
   function ytThumb(v, label) {
     return v.id
-      ? `<img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy">`
+      ? `<img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.src=this.src.replace('maxresdefault','hqdefault')" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">`
       : coverSVG(v.title, { cls: "bg", label: "", alt: "" });
   }
   function bindYT(root) {
@@ -26,7 +26,7 @@
   function videoCard(v) {
     return `<div class="card">
       <button class="yt" data-id="${esc(v.id)}" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)}">${ytThumb(v)}<span class="play-disc">${ICON.play}</span></button>
-      <div class="body"><div class="meta">${v.length ? `<span>${esc(v.length)}</span>` : ""}${sample(v)}</div><h3>${esc(v.title)}</h3></div></div>`;
+      <div class="body"><div class="meta">${v.length ? `<span>${esc(v.length)}</span>` : ""}${sample(v)}</div><h3>${esc(v.title)}</h3>${v.link ? `<a class="vc-link" href="${esc(v.link)}">${esc(v.linkLabel || "More")} →</a>` : ""}</div></div>`;
   }
   function postHref(p) { return p.type === "essay" ? (p.placeholder ? `post.html?p=${encodeURIComponent(p.slug)}` : `post-${p.slug}.html`) : (p.url || ""); }
   function postRow(p) {
@@ -58,7 +58,7 @@
 
 
   const photoArt = (p, a, i) => p.src ? `<img src="${esc(p.src)}" alt="${esc(p.caption || a.title)}" loading="lazy">` : coverSVG(a.id + i, { w: 600, h: 420, alt: p.caption || "Photo placeholder" });
-  const NEWS_KIND = { paper: "Paper", award: "Award", talk: "Talk", workshop: "Workshop", community: "Community", press: "Press", career: "Career" };
+  const NEWS_KIND = { paper: "Paper", award: "Award", talk: "Talk", workshop: "Workshop", community: "Community", outreach: "Outreach", press: "Press", career: "Career" };
   const ICONS = {
     paper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',
     award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>',
@@ -407,7 +407,7 @@
     const BR = [
       { id: "initiatives", k: "Mentoring", t: "Mentoring and early-career support", items: [`${(M.supervision || []).length || 9} MSc students supervised`, "Grant-writing workshop", "“Ask me anything” badges at ICRA"], ico: '<svg viewBox="0 0 48 48"><circle cx="18" cy="14" r="6"/><circle cx="34" cy="20" r="4.5"/><path d="M6 40c0-8 5-13 12-13s12 5 12 13"/><path d="M28 40c0-6 3-10 7-10s7 4 7 10"/></svg>' },
       { id: "community", k: "Community leadership", t: "Community leadership and workshops", items: [LD ? "Co-chair, IEEE RAS working group" : "", `${M.community.length} workshops and events`, "ICRA, Hamlyn, RoboSoft"].filter(Boolean), ico: '<svg viewBox="0 0 48 48"><circle cx="24" cy="12" r="5"/><circle cx="10" cy="32" r="5"/><circle cx="38" cy="32" r="5"/><path d="M20 16l-7 11M28 16l7 11M15 32h18"/></svg>' },
-      { id: "public", k: "Outreach", t: "Public outreach", items: ["Soft-robot workshop for children", "Interactive research games", "Essays and press"], ico: '<svg viewBox="0 0 48 48"><path d="M24 4a12 12 0 0 1 7 21.7V31H17v-5.3A12 12 0 0 1 24 4z"/><path d="M19 36h10M21 41h6"/></svg>' },
+      { id: "public", k: "Outreach", t: "Public outreach", items: ["Soft-robot workshop for children", "Interactive games and explainers", "Essays and press"], ico: '<svg viewBox="0 0 48 48"><path d="M24 4a12 12 0 0 1 7 21.7V31H17v-5.3A12 12 0 0 1 24 4z"/><path d="M19 36h10M21 41h6"/></svg>' },
       { id: "service", k: "Academic service", t: "Academic service", items: ["Associate editor, BioRob 2026", "Reviewer for 7 journals and conferences", "Thesis examiner"], ico: '<svg viewBox="0 0 48 48"><path d="M8 42V18l16-11 16 11v24z"/><path d="M19 42V29h10v13"/></svg>' }
     ];
     const TINT = ["#0B6662", "#A9711F", "#3E6A9E", "#5F7F45"];
@@ -752,7 +752,7 @@
   /* ================= STUDIO ================= */
   function studio() {
     const groups = [
-      { id: "talks", label: "Science talks", sub: "Defense, conferences and papers", icon: "video", n: S.series.filter((s) => s.group === "talks").reduce((a, s) => a + s.videos.length, 0), unit: "videos" },
+      { id: "talks", label: "Science talks", sub: "Defense, papers and explainers", icon: "video", n: S.series.filter((s) => s.group === "talks").reduce((a, s) => a + s.videos.length, 0), unit: "videos" },
       { id: "courses", label: "Courses", sub: "Lectures and sessions", icon: "paper", n: S.series.filter((s) => s.group === "courses").reduce((a, s) => a + s.videos.length, 0), unit: "videos" },
       { id: "gallery", label: "Gallery", sub: "Academic trips and science heroes", icon: "award", n: S.albums.reduce((a, x) => a + x.photos.length, 0), unit: "photos" }
     ];

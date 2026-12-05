@@ -2504,3 +2504,7 @@ html.a11y-calm .bi-links path { animation: none; }
 .jn-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--acc-teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .jn.jn-text .jn-txt { padding-top: 0 !important; }
 @media (max-width: 520px) { .jn.jn-text { grid-template-columns: 44px minmax(0, 1fr) !important; padding-left: 14px; } .jn.jn-text .jn-icon { width: 36px; height: 36px; } }
+
+.vc-link { display: inline-block; margin-top: 6px; font: 500 .88rem var(--body); color: var(--acc-teal); text-decoration: none; }
+.vc-link:hover { text-decoration: underline; }
+.k-outreach .kpill { background: var(--tide-soft); color: var(--acc-teal); }

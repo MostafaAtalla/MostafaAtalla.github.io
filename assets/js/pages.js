@@ -432,10 +432,10 @@
       parts.forEach((q) => { const els = cards.map((c) => c.querySelector(q)).filter(Boolean), h = Math.max(...els.map((e) => e.getBoundingClientRect().height)); els.forEach((e) => { e.style.minHeight = h + "px"; }); });
       const R = row.getBoundingClientRect(), [c1, c3, c2] = cards, b1 = c1.getBoundingClientRect(), b3 = c3.getBoundingClientRect(), b2 = c2.getBoundingClientRect();
       svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svg.setAttribute("width", R.width); svg.setAttribute("height", R.height);
-      const ys = (c) => [".pl-win", ".pl-body > h3", ".pl-body > p:not(.theme-next)"].map((q) => { const r = c.querySelector(q).getBoundingClientRect(); return r.top - R.top + r.height / 2; });
-      const y1 = ys(c1), y3 = ys(c3), y2 = ys(c2), arcs = [];
-      y1.forEach((y, k) => { const xa = b1.right - R.left, xb = b3.left - R.left, g = xb - xa; arcs.push(`M${xa + 4} ${y}C${xa + g * .75} ${y} ${xb - g * .75} ${y3[k]} ${xb - 4} ${y3[k]}`); });
-      y2.forEach((y, k) => { const xa = b2.left - R.left, xb = b3.right - R.left, g = xa - xb; arcs.push(`M${xa - 4} ${y}C${xa - g * .75} ${y} ${xb + g * .75} ${y3[k]} ${xb + 4} ${y3[k]}`); });
+      const midY = (c) => { const r = c.querySelector(".pl-win").getBoundingClientRect(); return r.top - R.top + r.height / 2; };
+      const ya = midY(c1), y3 = midY(c3), arcs = [];
+      { const xa = b1.right - R.left + 4, xb = b3.left - R.left - 6; arcs.push(`M${xa} ${ya}Q${xb - 6} ${ya} ${xb} ${y3}`); }
+      { const xa = b2.left - R.left - 4, xb = b3.right - R.left + 6; arcs.push(`M${xa} ${midY(c2)}Q${xb + 6} ${midY(c2)} ${xb} ${y3}`); }
       svg.insertAdjacentHTML("beforeend", arcs.map((d, k) => `<path class="pl-arc" style="animation-delay:${-k * 0.4}s" d="${d}" marker-end="url(#plHead)"/>`).join(""));
     };
     plLayout(); addEventListener("resize", plLayout); setTimeout(plLayout, 300); window.addEventListener("load", plLayout); document.fonts?.ready.then(plLayout);
@@ -504,15 +504,16 @@
       const yb = ban.bottom - R.top + 4, out = [];
       (stacked ? aims.slice(0, 1) : aims).forEach((a, k, arr) => {
         const ya = a.top - R.top - 4, cx = a.left - R.left + a.width / 2, n = arr.length, bx = ban.left - R.left + ban.width * (n === 1 ? .5 : .3 + .2 * k), m = (yb + ya) / 2;
-        out.push(`<path class="im-arc im-down" d="M${bx - 14} ${yb}C${bx - 14} ${m} ${cx - 18} ${m} ${cx - 18} ${ya}" marker-end="url(#imHead)"/>`);
-        out.push(`<path class="im-arc im-up" d="M${cx + 18} ${ya}C${cx + 18} ${m} ${bx + 14} ${m} ${bx + 14} ${yb}" marker-end="url(#imHead)"/>`);
+        out.push(`<path class="im-arc im-down" d="M${cx - 8} ${yb}Q${cx - 46} ${m} ${cx - 8} ${ya}" marker-end="url(#imHead)"/>`);
+        out.push(`<path class="im-arc im-up" d="M${cx + 8} ${ya}Q${cx + 46} ${m} ${cx + 8} ${yb}" marker-end="url(#imHead)"/>`);
       });
       svg.insertAdjacentHTML("beforeend", out.join(""));
     };
     imLayout(); addEventListener("resize", imLayout); document.fonts?.ready.then(imLayout); setTimeout(imLayout, 300);
     const F = I.featured;
-    if (F && $("#doors-feature")) $("#doors-feature").innerHTML = `<a class="bf" href="${esc(F.url)}" target="_blank" rel="noopener"><span class="bf-imgs">${F.imgs.map((x) => `<img src="${esc(x)}" alt="" loading="lazy">`).join("")}</span>
-      <span class="bf-txt"><span class="im-k">${esc(F.lead)}</span><span class="bf-t">${esc(F.title)}</span><span class="im-when">${esc(F.when)}</span><span class="bf-d">${esc(F.text)}</span><span class="btn bf-cta">Read the post on LinkedIn ↗</span></span></a>`;
+    if (F && $("#doors-feature")) $("#doors-feature").innerHTML = `<a class="bf" href="${esc(F.url)}" target="_blank" rel="noopener"><span class="bf-imgs bf-one"><img src="${esc(F.img)}" alt="Illustration: a young researcher standing alone at a conference, then being welcomed by a senior colleague" loading="lazy"></span>
+      <span class="bf-txt"><span class="im-k">${esc(F.lead)}</span><span class="bf-q">“${esc(F.quote)}”</span><span class="im-when">${esc(F.when)}</span><span class="bf-d">${esc(F.text)}</span>
+      <span class="bf-stats">${F.stats.map(([n, l]) => `<span><b>${esc(n)}</b>${esc(l)}</span>`).join("")}</span><span class="btn bf-cta">Read the post on LinkedIn ↗</span></span></a>`;
     I.aims.forEach((a) => { const el = $(`#${a.id}-intro`); if (el) el.textContent = a.text; });
     $("#doors-cards").innerHTML = I.doors.map(imCard).join("");
     $("#doors-list").innerHTML = M.doors.map((d) => `<article class="dr">

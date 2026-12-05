@@ -548,7 +548,14 @@ window.SITE = {
       { when: "", title: "Your next initiative for junior researchers", text: "Describe another mentoring programme, opportunity newsletter, application clinic or similar initiative, and what it changed for participants.", tags: ["Add yours"], placeholder: true }
     ],
     // Acting on the mission: things done specifically for junior researchers
+    public: [
+      { title: "“Make your own soft robot”", when: "RoboCup 2024, Eindhoven", img: "assets/photos/li/robocup24-1.jpg", url: "", text: "With the Reshape Lab at TU Eindhoven, a hands-on workshop where children built their own soft grippers: more than 500 in total. Photo: Bart van Overbeeke." },
+      { title: "The Lab: play the research", when: "On this site", img: "assets/img/lab/violin-catheter.jpg", url: "lab.html", text: "Interactive games that run on the models from my papers, so anyone can feel how friction lets catheters glide, capsules crawl and skis grip." },
+      { title: "Perspectives", when: "Essays and posts", img: "assets/photos/li/phd-ph-1.jpg", url: "perspectives.html", text: "Short pieces on research culture, supervision, AI and science communication, written for a broad academic audience." },
+      { title: "In the press", when: "TU Delft news", img: "assets/photos/li/press24-tudelft.jpg", url: "news.html", text: "Coverage of the variable-friction catheter work for a general audience: safer and more efficient treatment of blood vessels." }
+    ],
     juniors: [
+      { title: "“Community Growing” Virtual Café", when: "2025 · online", img: "", url: "", text: "Invited by the Working Group for Diversity and Inclusion in Soft Robotics to share, with early-career researchers, how a research community can be grown from the RoboSoft forum outward." },
       { title: "From Research Idea to Funded Proposal", when: "14 Sep 2026", img: "", url: "",
         text: "A workshop on grant acquisition for (unconventional) early-career researchers, which I organise at The Unconventional Robotics Symposium, TU Delft." },
       { title: "“Approachable! Ask me anything!” badges", when: "ICRA 2026", img: "assets/photos/li/badges-1.jpg", url: "https://www.linkedin.com/feed/update/urn:li:activity:7467154829153517568/",
@@ -557,8 +564,6 @@ window.SITE = {
         text: "Nine MSc students worked on open questions inside active projects; seven of their theses became co-authored papers, manuscripts, abstracts or a patent." },
       { title: "Notes on intercultural PhD supervision", when: "2026", img: "assets/photos/li/silence-1.jpg", url: "perspectives.html",
         text: "A series of posts from my reading on how silence, independence and feedback are read differently across academic cultures, written for students and supervisors." },
-      { title: "“Make your own soft robot”", when: "2024", img: "assets/photos/li/robocup24-1.jpg",
-        text: "With the Reshape Lab at TU Eindhoven, a hands-on workshop at RoboCup 2024 in Eindhoven where children built their own soft grippers: more than 500 in total. Photo: Bart van Overbeeke." },
       { title: "Fulbright Association, Massachusetts Chapter", when: "2020", img: "assets/journey/fulbright-dc.jpg",
         text: "As a board member I supported incoming international scholars settling into academic life in the United States." }
     ],

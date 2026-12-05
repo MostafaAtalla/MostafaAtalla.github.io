@@ -8,7 +8,7 @@
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-calm");
   const GLYPHS = ["♪", "♫", "♩", "♬", "♪", "♫"];
   const COLORS = ["#FFC94D", "#F48FA8", "#B79CE0", "#7FB2F0", "#5ED1C8", "#E9C77B"];
-  const EMIT = { x: 0.57, y: 0.42 };      // where the bow meets the strings, as a fraction of the image
+  const EMIT = { x: 0.45, y: 0.40 };      // where the bow meets the strings, as a fraction of the image
   let notes = [], visible = false, raf = 0, next = 0, phrase = 0;
   const rel = (el) => { const a = el.getBoundingClientRect(), s = sec.getBoundingClientRect(); return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height }; };
   const rnd = (a, b) => a + Math.random() * (b - a);

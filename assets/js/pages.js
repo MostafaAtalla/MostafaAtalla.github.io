@@ -150,12 +150,21 @@
   function vm() {
     const V = S.vision, el = $("#vm"); if (!el) return;
     const G = {
-      Research: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="20" width="28" height="10" rx="5"/><path d="M6 36c4-3 8 3 12 0s8-3 12 0 8 3 12 0"/><path d="M24 6v9m-4-4 4 4 4-4"/></svg>',
-      Education: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v10c4 4 20 4 24 0V22"/><circle cx="24" cy="18" r="2.4"/></svg>',
-      Community: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V8h18v34"/><path d="M28 8l12 4v30l-12-4"/><circle cx="35" cy="26" r="1.8"/></svg>'
+      Research: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32"/><path d="M14 40V28l8-8 6 6 8-10"/><circle cx="22" cy="20" r="2.5"/><circle cx="28" cy="26" r="2.5"/><circle cx="36" cy="16" r="2.5"/><path d="M6 44c4-2.5 8 2.5 12 0s8-2.5 12 0 8 2.5 12 0"/></svg>',
+      Education: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a12 12 0 0 1 7 21.7V31H17v-5.3A12 12 0 0 1 24 4z"/><path d="M19 36h10M21 41h6"/><path d="M24 12v8m-4-4h8"/></svg>',
+      Community: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="12" r="5"/><circle cx="10" cy="32" r="5"/><circle cx="38" cy="32" r="5"/><path d="M20 16l-7 11M28 16l7 11M15 32h18"/></svg>'
     };
     el.innerHTML = `
-      <article class="vm vm-vision"><span class="vm-k">Vision</span><h3 class="vm-short">${esc(V.short)}</h3><p>${esc(V.text)}</p></article>
+      <article class="vm vm-vision"><div><span class="vm-k">Vision</span><h3 class="vm-short">${esc(V.short)}</h3><p>${esc(V.text)}</p></div>
+        <svg class="vm-venn" viewBox="0 0 420 260" aria-hidden="true">
+          <circle cx="150" cy="130" r="105"/><circle class="b" cx="270" cy="130" r="105"/>
+          <g class="ic" transform="translate(96 72)"><rect x="4" y="18" width="40" height="14" rx="7"/><path d="M0 40c5-4 10 4 15 0s10-4 15 0 10 4 15 0"/><path d="M24 0v10m-5-5 5 5 5-5"/></g>
+          <text x="122" y="146">Intelligent</text><text x="122" y="166">machines</text><text class="s" x="122" y="188">in the body</text>
+          <g class="ic" transform="translate(286 70)"><path d="M18 2a14 14 0 0 0-8 25v7h16v-7A14 14 0 0 0 18 2z"/><path d="M12 40h12"/><path d="M18 10v8m-4-4h8"/></g>
+          <text x="298" y="146">Independent</text><text x="298" y="166">minds</text><text class="s" x="298" y="188">with AI</text>
+          <g transform="translate(198 112)"><ellipse class="note" cx="6" cy="24" rx="7" ry="5" transform="rotate(-20 6 24)"/><path d="M12 22V0c6 3 10 4 12 9" stroke="#E9C77B" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <text class="s" x="210" y="168">the art of</text><text class="s" x="210" y="182">science</text>
+        </svg></article>
       <div class="vm-mission"><span class="vm-k">Mission</span><p class="vm-mline">${esc(V.mission)}</p>
         <div class="vm-strands">${V.strands.map((x) => `<a class="vm-s" href="${esc(x.href)}"><span class="vm-ico">${G[x.k] || ""}</span><span class="vm-sk">${esc(x.k)}</span><h4>${esc(x.title)}</h4><p>${esc(x.text)}</p></a>`).join("")}</div></div>`;
   }
@@ -241,7 +250,7 @@
     const awardsN = S.awards.filter((a) => a.kind === "award").length, grantsN = S.awards.filter((a) => a.kind === "grant").length;
     const dials = [
       { n: cnt("journal") + cnt("conference"), l: "Papers", sub: `${cnt("journal")} journal · ${cnt("conference")} conference`, href: "publications.html", c: "#7FB2F0", max: 20 },
-      { n: cnt("patent"), l: "Patents", sub: "NL and US, granted", href: "publications.html#patent", c: "#5ED1C8", max: 4 },
+      { n: cnt("patent"), l: "Patents", sub: "NL and US, granted", href: "publications.html#patent", c: "#45B7AD", max: 4 },
       { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#F48FA8", max: 10 },
       { n: sup.length, l: "MSc theses", sub: `${withPaper} led to publications`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 }
     ];
@@ -332,7 +341,19 @@
   /* ================= MISSION ================= */
   function mission() {
     const M = S.mission;
-    vm();
+    const card = (j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn">
+      <span class="jn-img ${j.img ? "" : "jn-noimg"}">${j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">` : `<span>${esc(j.when)}</span>`}</span>
+      <span class="jn-txt"><span class="jn-when">${esc(j.when)}</span><span class="jn-t">${esc(j.title)}</span><span class="jn-d">${esc(j.text)}</span>${j.url ? `<span class="jn-go">${/linkedin/.test(j.url) ? "Read the post ↗" : "Open →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`;
+    if ($("#public-list")) $("#public-list").innerHTML = (M.public || []).map(card).join("");
+    const SV = S.service || [], grp = { "Editorial & review": SV.filter((x) => /Editor|Reviewer/i.test(x)), "Examination": SV.filter((x) => /exam/i.test(x)), "Organising & chairing": SV.filter((x) => /Organising|Session chair|discussant/i.test(x)), "Representation": SV.filter((x) => /Board member|representative/i.test(x)) };
+    if ($("#service-grid")) $("#service-grid").innerHTML = Object.entries(grp).filter(([, v]) => v.length).map(([k, v]) => `<div class="sv"><h3>${esc(k)}</h3><ul>${v.flatMap((x) => x.split(/; (?=[a-z])/)).map((x) => `<li>${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join("")}</ul></div>`).join("");
+    const OV = [
+      { n: "1", k: "Opening doors", t: "Junior researchers", d: `${M.juniors.length} initiatives, from a grant-writing workshop to conference badges`, href: "#initiatives", ico: '<svg viewBox="0 0 48 48"><path d="M12 42V8h18v34"/><path d="M30 8l10 4v30l-10-4"/><circle cx="36" cy="26" r="1.8"/></svg>' },
+      { n: "2", k: "Questioning together", t: "Research community", d: `A founding co-chair role and ${M.community.length} workshops and events`, href: "#community", ico: '<svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="32" r="5"/><circle cx="37" cy="32" r="5"/><path d="M20 18l-6 10M28 18l6 10M16 32h16"/></svg>' },
+      { n: "3", k: "Science for everyone", t: "The public", d: "Hands-on outreach, playable research, writing and press", href: "#public", ico: '<svg viewBox="0 0 48 48"><path d="M24 6a12 12 0 0 1 7 21.7V33H17v-5.3A12 12 0 0 1 24 6z"/><path d="M18 38h12M20 42h8"/></svg>' },
+      { n: "4", k: "Serving the field", t: "Service", d: "Associate editor, reviewer for 7 venues, examiner and organiser", href: "#service", ico: '<svg viewBox="0 0 48 48"><path d="M10 40V18l14-10 14 10v22z"/><path d="M19 40V28h10v12"/></svg>' }
+    ];
+    if ($("#bi-over")) $("#bi-over").innerHTML = OV.map((o) => `<a class="bi-card" href="${o.href}"><span class="bi-ico">${o.ico}</span><span class="bi-k">${o.n} · ${esc(o.k)}</span><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p><span class="bi-go">Jump to section ↓</span></a>`).join("");
     $("#juniors").innerHTML = M.juniors.map((j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn">
       <span class="jn-img ${j.img ? "" : "jn-noimg"}">${j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">` : `<span>${esc(j.when)}</span>`}</span>
       <span class="jn-txt"><span class="jn-when">${esc(j.when)}</span><span class="jn-t">${esc(j.title)}</span><span class="jn-d">${esc(j.text)}</span>${j.url ? `<span class="jn-go">${/linkedin/.test(j.url) ? "Read the post ↗" : "Read more →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`).join("");

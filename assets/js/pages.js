@@ -149,11 +149,15 @@
   }
   function vm() {
     const V = S.vision, el = $("#vm"); if (!el) return;
+    const G = {
+      Research: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="20" width="28" height="10" rx="5"/><path d="M6 36c4-3 8 3 12 0s8-3 12 0 8 3 12 0"/><path d="M24 6v9m-4-4 4 4 4-4"/></svg>',
+      Education: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v10c4 4 20 4 24 0V22"/><circle cx="24" cy="18" r="2.4"/></svg>',
+      Community: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V8h18v34"/><path d="M28 8l12 4v30l-12-4"/><circle cx="35" cy="26" r="1.8"/></svg>'
+    };
     el.innerHTML = `
-      <article class="vm"><span class="vm-k">Vision</span><h3 class="vm-short">${esc(V.researchShort)}</h3><p>${esc(V.research)}</p>
-        <svg class="vm-glyph" viewBox="0 0 120 60" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 45h110" stroke-width="1.5"/><rect x="30" y="22" width="60" height="18" rx="9" stroke-width="1.8"/><path d="M34 44c4-3 8 3 12 0s8-3 12 0 8 3 12 0 8-3 12 0" stroke-width="1.4"/><path d="M60 6v12m-5-5 5 5 5-5" stroke-width="1.8"/></svg></article>
-      <article class="vm"><span class="vm-k">Mission</span><h3 class="vm-short">${esc(V.communityShort)}</h3><p>${esc(V.community)}</p>
-        <svg class="vm-glyph" viewBox="0 0 120 60" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20 55V10h40v45" stroke-width="1.8"/><path d="M60 10l28 8v45l-28-8" stroke-width="1.8"/><circle cx="78" cy="36" r="2.5" fill="currentColor"/><path d="M98 32h16m-6-6 6 6-6 6" stroke-width="1.8"/></svg></article>`;
+      <article class="vm vm-vision"><span class="vm-k">Vision</span><h3 class="vm-short">${esc(V.short)}</h3><p>${esc(V.text)}</p></article>
+      <div class="vm-mission"><span class="vm-k">Mission</span><p class="vm-mline">${esc(V.mission)}</p>
+        <div class="vm-strands">${V.strands.map((x) => `<a class="vm-s" href="${esc(x.href)}"><span class="vm-ico">${G[x.k] || ""}</span><span class="vm-sk">${esc(x.k)}</span><h4>${esc(x.title)}</h4><p>${esc(x.text)}</p></a>`).join("")}</div></div>`;
   }
   function orchestraBlock() {
     const M = S.mission;
@@ -238,7 +242,7 @@
     const dials = [
       { n: cnt("journal") + cnt("conference"), l: "Papers", sub: `${cnt("journal")} journal · ${cnt("conference")} conference`, href: "publications.html", c: "#7FB2F0", max: 20 },
       { n: cnt("patent"), l: "Patents", sub: "NL and US, granted", href: "publications.html#patent", c: "#5ED1C8", max: 4 },
-      { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#C9A8E8", max: 10 },
+      { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#8CCBE0", max: 10 },
       { n: sup.length, l: "MSc theses", sub: `${withPaper} led to publications`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 }
     ];
     const R = 52, C = 2 * Math.PI * R;

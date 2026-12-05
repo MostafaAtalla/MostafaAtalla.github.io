@@ -186,10 +186,14 @@ window.SITE = {
     ]
   },
   vision: {
-    research: "Intelligent machines whose bodies carry part of the intelligence, so physical interaction needs less computation and stays safe.",
-    researchShort: "Intelligence in the body",
-    community: "Open doors for junior researchers: make opportunities visible early and give them ownership of real research.",
-    communityShort: "Open doors"
+    short: "Intelligent machines, independent minds",
+    text: "Machines that grow more intelligent without a proportional growth in their computational and energy demands, and engineers and scientists who grow more capable with AI without giving up their ability to reason, question and discover.",
+    mission: "Reduce the computational dependence of intelligent machines, and strengthen the intellectual independence of future engineers and scientists.",
+    strands: [
+      { k: "Research", title: "Autonomy in the mechanics", text: "Embed mechanical autonomy into physical interaction, so machines rely less on computation and stay safe.", href: "research.html" },
+      { k: "Education", title: "AI with independent thinking", text: "Embrace AI in education while preserving the intellectual challenge and physical experimentation that build engineering judgment.", href: "teaching.html" },
+      { k: "Community", title: "Question together, open doors", text: "Challenge prevailing assumptions collectively, as with safety in medical robotics, and make opportunities visible to junior researchers.", href: "mission.html#initiatives" }
+    ]
   },
 
   /* ---------------- RESEARCH ---------------- */

@@ -3134,3 +3134,4 @@ html[data-theme="dark"] .bf-cta { color: #0F1720 !important; }
   .vm-venn { max-width: 100% !important; }
 }
 @media (max-width: 760px) { .vm-vision .vm-short { margin-bottom: 10px; } .vm-vision p { font-size: .95rem !important; line-height: 1.6; } }
+.contact-portrait { aspect-ratio: 1 / 1 !important; object-position: center 30% !important; background: #14233F; }

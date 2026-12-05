@@ -380,13 +380,19 @@
     if ($("#public-list")) $("#public-list").innerHTML = (M.public || []).map(card).join("");
     const SV = S.service || [], grp = { "Editorial & review": SV.filter((x) => /Editor|Reviewer/i.test(x)), "Examination": SV.filter((x) => /exam/i.test(x)), "Organising & chairing": SV.filter((x) => /Organising|Session chair|discussant/i.test(x)), "Representation": SV.filter((x) => /Board member|representative/i.test(x)) };
     if ($("#service-grid")) $("#service-grid").innerHTML = Object.entries(grp).filter(([, v]) => v.length).map(([k, v]) => `<div class="sv"><h3>${esc(k)}</h3><ul>${v.flatMap((x) => x.split(/; (?=[a-z])/)).map((x) => `<li>${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join("")}</ul></div>`).join("");
-    const OV = [
-      { n: "1", k: "Opening doors", t: "Junior researchers", d: `${M.juniors.length} initiatives, from a grant-writing workshop to conference badges`, href: "#initiatives", ico: '<svg viewBox="0 0 48 48"><path d="M12 42V8h18v34"/><path d="M30 8l10 4v30l-10-4"/><circle cx="36" cy="26" r="1.8"/></svg>' },
-      { n: "2", k: "Questioning together", t: "Research community", d: `A founding co-chair role and ${M.community.length} workshops and events`, href: "#community", ico: '<svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="32" r="5"/><circle cx="37" cy="32" r="5"/><path d="M20 18l-6 10M28 18l6 10M16 32h16"/></svg>' },
-      { n: "3", k: "Science for everyone", t: "The public", d: "Hands-on outreach, playable research, writing and press", href: "#public", ico: '<svg viewBox="0 0 48 48"><path d="M24 6a12 12 0 0 1 7 21.7V33H17v-5.3A12 12 0 0 1 24 6z"/><path d="M18 38h12M20 42h8"/></svg>' },
-      { n: "4", k: "Serving the field", t: "Service", d: "Associate editor, reviewer for 7 venues, examiner and organiser", href: "#service", ico: '<svg viewBox="0 0 48 48"><path d="M10 40V18l14-10 14 10v22z"/><path d="M19 40V28h10v12"/></svg>' }
+    const LD = (S.leadership || [])[0];
+    const BR = [
+      { id: "initiatives", k: "Mentoring", t: "Mentoring and early-career support", items: [`${(M.supervision || []).length || 9} MSc students supervised`, "Grant-writing workshop", "“Ask me anything” badges at ICRA"], ico: '<svg viewBox="0 0 48 48"><circle cx="18" cy="14" r="6"/><circle cx="34" cy="20" r="4.5"/><path d="M6 40c0-8 5-13 12-13s12 5 12 13"/><path d="M28 40c0-6 3-10 7-10s7 4 7 10"/></svg>' },
+      { id: "community", k: "Community leadership", t: "Community leadership and workshops", items: [LD ? "Co-chair, IEEE RAS working group" : "", `${M.community.length} workshops and events`, "ICRA, Hamlyn, RoboSoft"].filter(Boolean), ico: '<svg viewBox="0 0 48 48"><circle cx="24" cy="12" r="5"/><circle cx="10" cy="32" r="5"/><circle cx="38" cy="32" r="5"/><path d="M20 16l-7 11M28 16l7 11M15 32h18"/></svg>' },
+      { id: "public", k: "Outreach", t: "Public outreach", items: ["Soft-robot workshop for children", "Interactive research games", "Essays and press"], ico: '<svg viewBox="0 0 48 48"><path d="M24 4a12 12 0 0 1 7 21.7V31H17v-5.3A12 12 0 0 1 24 4z"/><path d="M19 36h10M21 41h6"/></svg>' },
+      { id: "service", k: "Academic service", t: "Academic service", items: ["Associate editor, BioRob 2026", "Reviewer for 7 journals and conferences", "Thesis examiner"], ico: '<svg viewBox="0 0 48 48"><path d="M8 42V18l16-11 16 11v24z"/><path d="M19 42V29h10v13"/></svg>' }
     ];
-    if ($("#bi-over")) $("#bi-over").innerHTML = OV.map((o) => `<a class="bi-card" href="${o.href}"><span class="bi-ico">${o.ico}</span><span class="bi-k">${o.n} · ${esc(o.k)}</span><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p><span class="bi-go">Jump to section ↓</span></a>`).join("");
+    if ($("#bi-over")) $("#bi-over").outerHTML = `<div class="bi-map">
+      <a class="bi-root" href="#doors"><span class="bi-k">Background</span><span>Grants, scholarships and mentors supported my own path</span></a>
+      <div class="bi-stem" aria-hidden="true"></div>
+      <div class="bi-goal"><span class="bi-k">Goal</span><h3>A research community that is open to newcomers, connected to society, and critical of its own assumptions</h3></div>
+      <div class="bi-fork" aria-hidden="true"></div>
+      <div class="bi-branches">${BR.map((x) => `<a class="bi-br" href="#${x.id}"><span class="bi-ico">${x.ico}</span><h4>${esc(x.t)}</h4><ul>${x.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></a>`).join("")}</div></div>`;
     $("#juniors").innerHTML = M.juniors.map((j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn">
       <span class="jn-img ${j.img ? "" : "jn-noimg"}">${j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">` : `<span>${esc(j.when)}</span>`}</span>
       <span class="jn-txt"><span class="jn-when">${esc(j.when)}</span><span class="jn-t">${esc(j.title)}</span><span class="jn-d">${esc(j.text)}</span>${j.url ? `<span class="jn-go">${/linkedin/.test(j.url) ? "Read the post ↗" : "Read more →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`).join("");

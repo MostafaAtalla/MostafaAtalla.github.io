@@ -2702,3 +2702,29 @@ html[data-theme="dark"] .ws-ice, .dark .ws-ice { fill: #2A4757; }
   #pillars3:has(.p3-fig) .p3-img { aspect-ratio: 1 / 1; height: auto; }
   #pillars3:has(.p3-fig) .p3-img img { position: absolute; top: 48px; left: 12px; width: calc(100% - 24px); height: calc(100% - 58px); max-height: none; }
 }
+
+/* ===== Pillars as overlap (I, II, and III where they meet) ===== */
+.pv { margin: 0 auto 22px; max-width: 520px; text-align: center; }
+.pv svg { width: 100%; height: auto; display: block; }
+.pv-a { fill: color-mix(in srgb, var(--acc-teal) 16%, transparent); stroke: var(--acc-teal); stroke-width: 2; }
+.pv-b { fill: color-mix(in srgb, #3D6FA5 14%, transparent); stroke: #3D6FA5; stroke-width: 2; }
+html[data-theme="dark"] .pv-b { stroke: #7FA6D6; fill: rgba(127,166,214,.14); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .pv-b { stroke: #7FA6D6; fill: rgba(127,166,214,.14); } }
+.pv-n { font: italic 600 22px var(--display); fill: var(--ink); text-anchor: middle; }
+.pv-n3 { fill: var(--acc-teal); }
+.pv-t { font: 500 12.5px var(--body); fill: var(--ink-2); text-anchor: middle; }
+.pv-t3 { fill: var(--ink); font-weight: 600; font-size: 11.5px; }
+.pv figcaption { margin-top: 10px; color: var(--ink-2); font-size: .95rem; line-height: 1.5; }
+.pv-compact { max-width: 380px; margin-bottom: 16px; }
+/* three equal cards; concise 4:3 figure windows */
+.pl-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.pl-row3 .pl-win { aspect-ratio: 4 / 3; padding: 8px; }
+.pl-row3 .pl-win img { top: 8px; left: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+.pl-row3 .pl-card:nth-child(3) { border: 1.5px solid color-mix(in srgb, var(--acc-teal) 55%, var(--rule)) !important; }
+.pl-row3 .pl-card .pl-top .verb { font-size: 1.4rem !important; }
+@media (max-width: 1000px) { .pl-row3 { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; } }
+/* home: back to three cards, 4:3 windows */
+#pillars3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+#pillars3:has(.p3-fig) .p3-img { aspect-ratio: 4 / 3 !important; padding: 44px 10px 8px; }
+#pillars3:has(.p3-fig) .p3-img img { top: 44px; left: 10px; width: calc(100% - 20px); height: calc(100% - 52px); }
+@media (max-width: 860px) { #pillars3 { grid-template-columns: 1fr !important; } #pillars3:has(.p3-fig) .p3-img img { top: 44px; left: 10px; width: calc(100% - 20px); height: calc(100% - 52px); } }

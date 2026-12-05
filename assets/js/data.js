@@ -15,7 +15,7 @@ window.SITE = {
     name: "Mostafa A. Atalla, PhD",
     shortName: "Mostafa Atalla",
     role: "Postdoctoral Researcher",
-    affiliation: "Bio-Inspired Technology (BITE) group, TU Delft",
+    affiliation: "TU Delft",
     location: "Delft, The Netherlands",
     email: "mostafa.a.atalla@gmail.com",
     cv: "assets/docs/Atalla_CV.pdf",
@@ -66,9 +66,9 @@ window.SITE = {
 
   bio: [
     "I build physical intelligence into machines that interact with the world through contact, so that their mechanics keep that interaction safe and functional. Friction is my main instrument: modulated, switched and coordinated across contacts, it decides whether a machine advances, holds or harms what it touches. Medical instruments in biological lumens are the most demanding application, and the same principles extend to robotic locomotion and manipulation.",
-    "My PhD at TU Delft showed that ultrasonic vibration can lower the friction of a catheter on demand through a squeeze film, and that coordinating friction across several contacts is enough to make a capsule robot for colonoscopy propel itself. After a postdoc at the University of Twente on mechanically intelligent soft robots for colonoscopy, I am now a postdoctoral researcher in the Bio-Inspired Technology (BITE) group at TU Delft, where I continue this work toward physically intelligent machines that are safe by design."
+    "My PhD at TU Delft showed that ultrasonic vibration can lower the friction of a catheter on demand through a squeeze film, and that coordinating friction across several contacts is enough to make a capsule robot for colonoscopy propel itself. After a postdoc at the University of Twente on mechanically intelligent soft robots for colonoscopy, I am now a postdoctoral researcher at TU Delft, where I continue this work toward physically intelligent machines that are safe by design."
   ],
-  now: "Currently: postdoctoral researcher in the Bio-Inspired Technology (BITE) group at TU Delft.",
+  now: "Currently: postdoctoral researcher at TU Delft.",
 
   /* ---------------- HOME PAGE STATEMENTS ----------------
      Drafts written from your CV. Rewrite them in your own words.  */
@@ -470,7 +470,7 @@ window.SITE = {
     { from: "worcester", to: "delft", arc: "worcester_delft", year: 2020, label: "PhD at TU Delft", text: "From Massachusetts across the Atlantic to Delft, to start a PhD on friction in medical instruments.", photo: "assets/journey/phd-committee.jpg" }
   ],
   timeline: [
-    { when: "2026–", kind: "academic", city: "delft", title: "Postdoctoral Researcher", org: "Bio-Inspired Technology (BITE) group, TU Delft", text: "NWO Veni project Vibrating through the Vasculature (PI: Dr. ir. Aimée Sakes): ultrasonic friction modulation for cardiovascular instruments, developing variable-friction technologies and integrating them into catheters." },
+    { when: "2026–", kind: "academic", city: "delft", title: "Postdoctoral Researcher", org: "TU Delft", text: "NWO Veni project Vibrating through the Vasculature (PI: Dr. ir. Aimée Sakes): ultrasonic friction modulation for cardiovascular instruments, developing variable-friction technologies and integrating them into catheters." },
     { when: "2024–2026", kind: "academic", city: "delft", title: "Postdoctoral Researcher", org: "Robotics and Mechatronics (RaM) group, EEMCS, University of Twente", text: "Self-everting, passively adaptable soft robotic locomotion for robotic colonoscopy, designed, modelled and tested together with its mechanical interaction with the luminal wall. Advisor: Prof. dr. ir. Gijs Krijnen." },
     { when: "2020–2026", kind: "academic", city: "delft", title: "PhD Researcher", org: "Faculty of Mechanical Engineering, TU Delft", text: "Thesis: When Friction Meets Function. Promotors: Dr. ir. M. Wiertlewski, Dr. ir. A. Sakes and Prof. dr. ir. P. Breedveld. Degree awarded September 2026." },
     { when: "2020", kind: "industry", city: "massachusetts", title: "Intern, Mechanical Design for Robotics and Navigation", org: "Philips Research North America, Cambridge MA", text: "Image Guided Therapy department, March–September 2020. Built functional robotic hardware for a surgical application within three months." },
@@ -708,7 +708,7 @@ window.SITE = {
     { type: "linkedin", cat: "perspective", date: "2025-07-02", urn: "7346295605230551041", url: "https://www.linkedin.com/feed/update/urn:li:activity:7346295605230551041/", title: 'Stories behind every picture', summary: "Why I photograph conferences and colleagues: the stories in people's faces.", img: "assets/photos/li/stories-2.jpg" },
     { type: "linkedin", cat: "perspective", date: "2024-06-08", urn: "7205150855438712832", url: "https://www.linkedin.com/feed/update/urn:li:activity:7205150855438712832/", title: 'Why is everyone on LinkedIn “thrilled”?', summary: 'A light question about the vocabulary of professional announcements.', img: "assets/img/persp/thrilled.svg" },
     { type: "linkedin", cat: "perspective", date: "2023-10-03", urn: "7115013270477926400", url: "https://www.linkedin.com/feed/update/urn:li:activity:7115013270477926400/", title: 'What two Nobel laureates said about funding and curiosity', summary: 'Reflections on long-term, curiosity-driven research and how it is funded.', img: "assets/img/persp/nobel-curiosity.svg" },
-    { type: "linkedin", cat: "news", date: "2026-12-01", urn: "7533468298508963840", url: "https://www.linkedin.com/feed/update/urn:li:activity:7533468298508963840/", title: 'Back home at TU Delft', summary: 'A new chapter at TU Delft Mechanical Engineering, as a postdoctoral researcher in the Bio-Inspired Technology (BITE) group.', img: "assets/photos/li/delft26-hq.jpg", kind: "career" },
+    { type: "linkedin", cat: "news", date: "2026-12-01", urn: "7533468298508963840", url: "https://www.linkedin.com/feed/update/urn:li:activity:7533468298508963840/", title: 'Back home at TU Delft', summary: 'A new chapter at TU Delft Mechanical Engineering, as a postdoctoral researcher.', img: "assets/photos/li/delft26-hq.jpg", kind: "career" },
     { type: "linkedin", cat: "news", date: "2026-10-27", urn: "7520824637002256384", url: "https://www.linkedin.com/feed/update/urn:li:activity:7520824637002256384/", title: '3D-printed electroadhesive shafts for active anchoring', summary: 'Paper accepted at IEEE SENSORS 2026: non-planar structures with embedded electroadhesion, printed in one step.', img: "assets/photos/li/sensors26-2.jpg", kind: "paper" },
     { type: "linkedin", cat: "news", date: "2026-10-06", urn: "7513136497014009856", url: "https://www.linkedin.com/feed/update/urn:li:activity:7513136497014009856/", title: 'Colloquium talk at TU Eindhoven', summary: 'Invited talk at the TU/e Robotics colloquium on safe- and functional-by-design robots and devices.', img: "assets/photos/li/tue26-1.jpg", kind: "talk" },
     { type: "linkedin", cat: "perspective", date: "2025-04-27", urn: "7322386780614193152", url: "https://www.linkedin.com/feed/update/urn:li:activity:7322386780614193152/", title: 'Find the young researcher standing alone', summary: 'At every conference, a quiet mission: welcome the young researcher standing alone. Over a million impressions.', img: "assets/photos/li/alone-1.jpg" },

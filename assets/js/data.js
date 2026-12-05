@@ -205,7 +205,7 @@ window.SITE = {
     "img": "assets/img/pubs/squeezefilm.jpg", "imgPos": "center",
     "fig": "assets/img/research/pillar1-squeeze-film-levitation.webp", "figAlt": "Schematic of squeeze-film levitation in a liquid environment: a vibrating piston at the bottom levitates a free-floating reflector above it on a thin fluid film.", "figCap": "Squeeze-film levitation in liquid: a vibrating source levitates a free-floating reflector on a pressurized fluid film (Applied Physics Letters, 2023).",
     "short": "Contacts whose friction and adhesion are regulated on demand.",
-      "text": "At a contact, friction lets a system grip, hold position and generate traction, but it also resists motion, dissipates energy and causes wear. This pillar studies the mechanisms that govern contact and engineers them for the behaviour a task needs: squeeze-film lubrication that lowers friction on demand, with its physics established in incompressible liquids, catheters whose friction drops by up to 82% on rigid surfaces and 42% in ex vivo tissue while vibrating, and electroadhesion that raises friction on demand.",
+      "text": "At a contact, friction lets a system grip and generate traction, but it also resists motion and dissipates energy. This pillar engineers contact for the behaviour a task needs: squeeze-film lubrication in liquids lowers friction on demand, catheters with ultrasonic modules reduce friction by up to 82% on rigid surfaces and 42% in ex vivo tissue, and electroadhesion raises it.",
       "next": "Friction control that extends along the entire length of long, flexible structures, and squeeze films that do more than lubricate.",
       "pubs": [
         "J6",
@@ -538,12 +538,14 @@ window.SITE = {
   impact: {
     mission: "A more sustainable future, with more bridges, connections and mutual understanding between people and nations.",
     aims: [
-      { id: "aim-doors", n: 1, title: "Opening doors for early-career researchers", text: "Helping junior researchers reach better opportunities, find room to speak their minds, and grow." },
+      { id: "aim-doors", n: 1, title: "Opening doors for early‑career researchers", text: "Helping junior researchers reach better opportunities, find room to speak their minds, and grow." },
       { id: "aim-questions", n: 2, title: "Questioning assumptions, setting directions", text: "Starting critical discussions about what our field takes for granted, and building roadmaps for where research and resources should go." },
       { id: "aim-education", n: 3, title: "Education across borders, with AI", text: "Using AI to build learning that travels: free, interactive and open to people without access to labs and classrooms." }
     ],
+    featured: { title: "“Approachable! Ask me anything!”", when: "ICRA 2026 · Vienna", imgs: ["assets/photos/li/badges-1.jpg", "assets/photos/li/icra26-2.jpg"], url: "https://www.linkedin.com/feed/update/urn:li:activity:7467154829153517568/",
+      lead: "Supporting junior researchers at conferences",
+      text: "A large conference can be intimidating for a first-time attendee: thousands of people, and no way to tell who is open to a question. At ICRA 2026 I 3D-printed badges for senior researchers who are happy to be approached, so students and early-career researchers can see whom they can talk to, and start the conversations that open doors." },
     doors: [
-      { title: "“Approachable! Ask me anything!” badges", when: "ICRA 2026 · Vienna", img: "assets/photos/li/badges-1.jpg", url: "https://www.linkedin.com/feed/update/urn:li:activity:7467154829153517568/", text: "Large conferences can intimidate first-time attendees. I 3D-printed badges for senior researchers who are happy to be approached, so newcomers can see whom they can talk to." },
       { title: "From Research Idea to Funded Proposal", when: "14 Sep 2026 · TU Delft", art: 2, icon: "grant", text: "A workshop on grant writing for early-career researchers with unconventional paths, which I organise at The Unconventional Robotics Symposium." },
       { title: "“Community Growing” Virtual Café", when: "2025 · online", art: 4, icon: "cafe", text: "Invited by the Working Group for Diversity and Inclusion in Soft Robotics to share with early-career researchers how a research community grows." },
       { title: "Notes on intercultural PhD supervision", when: "2026 · posts", img: "assets/photos/li/silence-1.jpg", url: "perspectives.html", text: "How silence, independence and feedback are read differently across academic cultures, written for students and supervisors alike." },

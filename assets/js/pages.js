@@ -422,8 +422,24 @@
       <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div></article>`; };
     const [T1, T2, T3] = S.themes;
     $("#themes").classList.add("pl-linked");
-    const LINK = (dir, lab) => `<span class="pl-link pl-link-${dir}" aria-hidden="true"><span class="pl-lab">${lab}</span><svg viewBox="0 0 60 20" preserveAspectRatio="none"><path class="pl-flow" d="M2 10H50"/><path class="pl-head" d="M46 3l9 7-9 7"/></svg></span>`;
-    $("#themes").innerHTML = `<p class="pl-intro">Pillar I engineers the contact. Pillar II engineers the system that carries it. Pillar III, in the middle, is where the two meet: both engineered together.</p><div class="pl-row3">${themeCard(T1)}${LINK("r", "contact")}${themeCard(T3)}${LINK("l", "system")}${themeCard(T2)}</div>`;
+    $("#themes").innerHTML = `<p class="pl-intro">Pillar I engineers the contact. Pillar II engineers the system that carries it. Pillar III is where the two meet: both engineered together.</p><div class="pl-row3"><svg class="pl-arrows" aria-hidden="true"><defs><marker id="plHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>${themeCard(T1)}${themeCard(T3)}${themeCard(T2)}<div class="pl-fork" aria-hidden="true"><svg viewBox="0 0 200 70"><path class="pl-flow" d="M40 4C40 40 100 30 100 64"/><path class="pl-flow" d="M160 4C160 40 100 30 100 64"/><path class="pl-head" d="M93 56l7 9 7-9"/></svg><span>I and II meet in III</span></div></div>`;
+    const plLayout = () => {
+      const row = $("#themes .pl-row3"); if (!row) return;
+      const cards = [...row.querySelectorAll(".pl-card")], parts = [".pl-top", "figcaption", ".pl-body > h3", ".pl-body > p:not(.theme-next)", ".theme-next"];
+      parts.forEach((q) => cards.forEach((c) => { const e = c.querySelector(q); if (e) e.style.minHeight = ""; }));
+      const svg = row.querySelector(".pl-arrows"); svg.querySelectorAll("path.pl-arc").forEach((x) => x.remove());
+      if (innerWidth <= 1000) return;
+      parts.forEach((q) => { const els = cards.map((c) => c.querySelector(q)).filter(Boolean), h = Math.max(...els.map((e) => e.getBoundingClientRect().height)); els.forEach((e) => { e.style.minHeight = h + "px"; }); });
+      const R = row.getBoundingClientRect(), [c1, c3, c2] = cards, b1 = c1.getBoundingClientRect(), b3 = c3.getBoundingClientRect(), b2 = c2.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svg.setAttribute("width", R.width); svg.setAttribute("height", R.height);
+      const ys = (c) => [".pl-win", ".pl-body > h3", ".pl-body > p:not(.theme-next)"].map((q) => { const r = c.querySelector(q).getBoundingClientRect(); return r.top - R.top + r.height / 2; });
+      const y1 = ys(c1), y3 = ys(c3), y2 = ys(c2), arcs = [];
+      y1.forEach((y, k) => { const xa = b1.right - R.left, xb = b3.left - R.left, g = xb - xa; arcs.push(`M${xa + 4} ${y}C${xa + g * .75} ${y} ${xb - g * .75} ${y3[k]} ${xb - 4} ${y3[k]}`); });
+      y2.forEach((y, k) => { const xa = b2.left - R.left, xb = b3.right - R.left, g = xa - xb; arcs.push(`M${xa - 4} ${y}C${xa - g * .75} ${y} ${xb + g * .75} ${y3[k]} ${xb + 4} ${y3[k]}`); });
+      svg.insertAdjacentHTML("beforeend", arcs.map((d, k) => `<path class="pl-arc" style="animation-delay:${-k * 0.4}s" d="${d}" marker-end="url(#plHead)"/>`).join(""));
+    };
+    plLayout(); addEventListener("resize", plLayout); setTimeout(plLayout, 300); window.addEventListener("load", plLayout); document.fonts?.ready.then(plLayout);
+    $("#themes").querySelectorAll("img").forEach((im) => im.addEventListener("load", plLayout));
     if ($("#media-list")) $("#media-list").innerHTML = S.posts.filter((p) => p.type === "press").sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<a class="media-card" href="${esc(p.url)}" target="_blank" rel="noopener">${p.img ? `<span class="media-img"><img src="${esc(p.img)}" alt="" loading="lazy"></span>` : ""}<span class="media-txt"><span class="media-src">${esc(p.source || "Press")} · ${esc(p.date.slice(0, 4))}</span><span class="media-t">${esc(p.title)}</span><span class="media-d">${esc(p.summary)}</span><span class="media-go">Read the article ↗</span></span></a>`).join("");
   }
 
@@ -476,9 +492,27 @@
       '<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12"/><path d="M29 29l12 12"/><path d="M16 16a5 5 0 1 1 6 5c-2 1-2 2-2 4"/><circle cx="20" cy="29" r="1"/></svg>',
       '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/><path d="M30 36l6 6 8-10" stroke-width="2.6"/></svg>'
     ];
-    $("#im-map").innerHTML = `<div class="im-mission"><span class="im-k">My mission</span><p>${esc(I.mission)}</p></div>
-      <div class="im-flows" aria-hidden="true">${I.aims.map(() => `<svg viewBox="0 0 20 70" preserveAspectRatio="none"><path class="im-flow" d="M10 68V8"/><path class="im-head" d="M3 14l7-9 7 9"/></svg>`).join("")}</div>
-      <div class="im-aims">${I.aims.map((a, k) => `<a class="im-aim" href="#${a.id}"><span class="im-aim-ico">${AIM_ICO[k]}</span><span class="im-aim-n">Aim ${a.n}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></a>`).join("")}</div>`;
+    $("#im-map").innerHTML = `<div class="im-mission"><span class="im-k">What it all serves</span><p>${esc(I.mission)}</p></div>
+      <svg class="im-arrows" aria-hidden="true"><defs><marker id="imHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+      <div class="im-aims">${I.aims.map((a, k) => `<a class="im-aim" href="#${a.id}"><span class="im-aim-ico">${AIM_ICO[k]}</span><span class="im-aim-n">Aim ${a.n}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></a>`).join("")}</div>
+      <p class="im-note">The aims serve the purpose, and the purpose shapes the aims.</p>`;
+    const imLayout = () => {
+      const map = $("#im-map"), svg = map.querySelector(".im-arrows"), ban = map.querySelector(".im-mission").getBoundingClientRect(), R = map.getBoundingClientRect();
+      svg.querySelectorAll("path.im-arc").forEach((x) => x.remove());
+      svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svg.setAttribute("width", R.width); svg.setAttribute("height", R.height);
+      const aims = [...map.querySelectorAll(".im-aim")].map((a) => a.getBoundingClientRect()), stacked = aims.length > 1 && Math.abs(aims[0].top - aims[1].top) > 20;
+      const yb = ban.bottom - R.top + 4, out = [];
+      (stacked ? aims.slice(0, 1) : aims).forEach((a, k, arr) => {
+        const ya = a.top - R.top - 4, cx = a.left - R.left + a.width / 2, n = arr.length, bx = ban.left - R.left + ban.width * (n === 1 ? .5 : .3 + .2 * k), m = (yb + ya) / 2;
+        out.push(`<path class="im-arc im-down" d="M${bx - 14} ${yb}C${bx - 14} ${m} ${cx - 18} ${m} ${cx - 18} ${ya}" marker-end="url(#imHead)"/>`);
+        out.push(`<path class="im-arc im-up" d="M${cx + 18} ${ya}C${cx + 18} ${m} ${bx + 14} ${m} ${bx + 14} ${yb}" marker-end="url(#imHead)"/>`);
+      });
+      svg.insertAdjacentHTML("beforeend", out.join(""));
+    };
+    imLayout(); addEventListener("resize", imLayout); document.fonts?.ready.then(imLayout); setTimeout(imLayout, 300);
+    const F = I.featured;
+    if (F && $("#doors-feature")) $("#doors-feature").innerHTML = `<a class="bf" href="${esc(F.url)}" target="_blank" rel="noopener"><span class="bf-imgs">${F.imgs.map((x) => `<img src="${esc(x)}" alt="" loading="lazy">`).join("")}</span>
+      <span class="bf-txt"><span class="im-k">${esc(F.lead)}</span><span class="bf-t">${esc(F.title)}</span><span class="im-when">${esc(F.when)}</span><span class="bf-d">${esc(F.text)}</span><span class="btn bf-cta">Read the post on LinkedIn ↗</span></span></a>`;
     I.aims.forEach((a) => { const el = $(`#${a.id}-intro`); if (el) el.textContent = a.text; });
     $("#doors-cards").innerHTML = I.doors.map(imCard).join("");
     $("#doors-list").innerHTML = M.doors.map((d) => `<article class="dr">

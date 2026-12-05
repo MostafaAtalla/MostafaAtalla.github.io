@@ -2642,3 +2642,12 @@ html[data-theme="dark"] .ws-ice, .dark .ws-ice { fill: #2A4757; }
   .theme .th-figbox, .themes:has(.th-fig) .theme .th-img { aspect-ratio: auto; }
   .theme .th-figbox img, .themes:has(.th-fig) .theme .th-img img { height: auto; }
 }
+
+/* Home pillars: statement figures shown whole */
+#pillars3:has(.p3-fig) .p3-img { aspect-ratio: 1 / 1.05; padding: 46px 12px 10px; display: grid; place-items: center; }
+#pillars3:has(.p3-fig) .p3-img img { position: absolute; top: 48px; left: 12px; width: calc(100% - 24px); height: calc(100% - 58px); object-fit: contain; }
+#pillars3:has(.p3-fig) .p3:hover .p3-img img { transform: scale(1.02); }
+@media (max-width: 860px) {
+  #pillars3:has(.p3-fig) .p3-img { aspect-ratio: auto; height: auto; }
+  #pillars3:has(.p3-fig) .p3-img img { position: static; width: 100%; height: auto; max-height: 460px; }
+}

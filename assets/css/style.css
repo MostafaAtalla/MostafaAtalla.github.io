@@ -2043,3 +2043,8 @@ html.a11y-calm .pharaoh-band, html.a11y-calm .pharaoh-band .pb-armR, html.a11y-c
 }
 @media (hover: none) { .footer-base .fb-search { display: none; } }
 @media (max-width: 1024px) { .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
+.theme .theme-next { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--rule); color: var(--ink-2); font-size: .92rem; }
+.theme .theme-next b { display: block; font: 500 .7rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--m); margin-bottom: 4px; }
+.practices.even-grid { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .practices.even-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .practices.even-grid { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); } }

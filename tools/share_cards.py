@@ -33,7 +33,7 @@ PAGES = {
                      ["assets/journey/advansys-team.jpg", "assets/journey/comet-lab-team.jpg", "assets/photos/li/delft26-1.jpg"]),
     "teaching.html": ("Mentoring & Teaching", "Supervision, courses and outreach, and how I teach.",
                       ["assets/photos/li/robocup24-1.jpg", "assets/photos/li/badges-1.jpg", "assets/photos/li/bioinsp24-1.jpg"]),
-    "mission.html": ("Vision & Mission", "What I am building toward, in research, teaching and community.",
+    "mission.html": ("Broader Impact", "Initiatives for junior researchers, community leadership and workshops.",
                      ["assets/photos/li/softsafe-1.jpg", "assets/journey/catheter-module.jpg", "assets/photos/li/hamlyn25-1.jpg"]),
     "contact.html": ("Contact", "Collaborations, talks, students and questions are welcome.",
                      ["assets/photos/portrait.jpg"]),

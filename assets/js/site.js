@@ -7,7 +7,7 @@
     { id: "research", href: "research.html", label: "Research", desc: "Statement, philosophy, themes" },
     { id: "lab", href: "lab.html", label: "Lab", desc: "Play the research: four interactive games" },
     { id: "teaching", href: "teaching.html", label: "Mentoring & Teaching", desc: "Philosophy, supervision, courses" },
-    { id: "mission", href: "mission.html", label: "Vision & Mission", desc: "Vision, mission, initiatives for junior researchers" },
+    { id: "mission", href: "mission.html", label: "Broader Impact", desc: "Initiatives for junior researchers, community leadership, workshops, doors that opened" },
     { id: "journey", href: "journey.html", label: "Journey", desc: "Timeline, talks, service, CV" },
     { id: "publications", href: "publications.html", label: "Publications", desc: "Papers, patents, dissertation" },
     { id: "perspectives", href: "perspectives.html", label: "Perspectives", desc: "Opinion pieces and essays" },

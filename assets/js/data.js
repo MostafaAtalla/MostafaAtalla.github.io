@@ -549,8 +549,8 @@ window.SITE = {
      type "linkedin": external piece, set url to the LinkedIn article/post.
      type "press": media coverage of your work.                          */
   posts: [
-    { slug: "4500-years-in-academia", type: "essay", cat: "news", kind: "career", url: "post.html?p=4500-years-in-academia", date: "2026-12-05", title: "After 4,500 years in academia, time for a change",
-      summary: "A former professor of stone robotics at Anubis University of Egypt, now a postdoc at TU Delft, is exploring faculty opportunities.", img: "assets/photos/li/faculty26-pharaoh-card.jpg", band: "pharaoh" },
+    { slug: "4500-years-in-academia", type: "essay", cat: "news", kind: "career", url: "post-4500-years-in-academia.html", date: "2026-12-05", title: "After 4,500 years in academia, time for a change",
+      summary: "A former professor of stone robotics at Anubis University of Egypt, now a postdoc at TU Delft, is exploring faculty opportunities.", img: "assets/photos/li/faculty26-pharaoh-card.jpg", shareImg: "assets/photos/li/faculty26-pharaoh.jpg", band: "pharaoh" },
     { slug: "the-art-of-science", type: "essay", date: "2026-11-01", title: "The art of science",
       summary: "Why I closed my PhD defense by calling scientists the maestros of discovery.", placeholder: true },
     { type: "linkedin", cat: "perspective", date: "2026-11-11", urn: "7526138708769570816", urnType: "share", url: "https://www.linkedin.com/posts/mostafa-atalla193_there-is-something-interesting-about-the-share-7526138708769570816-UMWS/", title: 'The Ph in PhD', summary: 'We focus on the D, but the Ph deserves as much attention: the philosophical dimension of doing science, from medieval faculties to Einstein on simultaneity.', img: "assets/photos/li/phd-ph-1.jpg", imgFit: "contain" },

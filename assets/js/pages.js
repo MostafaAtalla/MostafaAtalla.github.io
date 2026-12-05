@@ -28,7 +28,7 @@
       <button class="yt" data-id="${esc(v.id)}" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)}">${ytThumb(v)}<span class="play-disc">${ICON.play}</span></button>
       <div class="body"><div class="meta">${v.length ? `<span>${esc(v.length)}</span>` : ""}${sample(v)}</div><h3>${esc(v.title)}</h3></div></div>`;
   }
-  function postHref(p) { return p.type === "essay" ? `post.html?p=${encodeURIComponent(p.slug)}` : (p.url || ""); }
+  function postHref(p) { return p.type === "essay" ? (p.placeholder ? `post.html?p=${encodeURIComponent(p.slug)}` : `post-${p.slug}.html`) : (p.url || ""); }
   function postRow(p) {
     const href = postHref(p), ext = p.type !== "essay";
     const kind = p.type === "essay" ? "Essay" : p.type === "press" ? (p.source || "Press") : p.cat === "perspective" ? "Perspective" : "News";
@@ -519,7 +519,7 @@
     const render = () => {
       const list = items.filter((p) => topic === "all" || topicOf(p) === topic);
       $("#persp").innerHTML = list.map((p, i) => {
-        const href = p.type === "essay" ? `post.html?p=${encodeURIComponent(p.slug)}` : p.url;
+        const href = p.type === "essay" ? (p.placeholder ? `post.html?p=${encodeURIComponent(p.slug)}` : `post-${p.slug}.html`) : p.url;
         return `<a class="persp ${i === 0 && topic === "all" ? "lead" : ""}" href="${esc(href)}" ${p.urn ? `data-li="${p.urn}"` : ""}>
           <span class="persp-img${p.imgFit === "contain" ? " fit-contain" : ""}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : coverSVG(p.title, { alt: "" })}</span>
           <span class="persp-txt"><span class="persp-m">${fmtDate(p.date)} · ${p.type === "essay" ? "Essay" : TOPICS[topicOf(p)]} ${sample(p)}</span><span class="persp-t">${esc(p.title)}</span><span class="persp-d">${esc(p.summary)}</span><span class="persp-go">${p.urn ? "Read the post" : "Read the essay"} →</span></span></a>`;
@@ -671,7 +671,7 @@
     if (gone) return;
     const el = document.createElement("div");
     el.className = "pharaoh";
-    el.innerHTML = `<a class="ph-link" href="post.html?p=${slug}" aria-label="Read: After 4,500 years in academia, time for a change">
+    el.innerHTML = `<a class="ph-link" href="post-${slug}.html" aria-label="Read: After 4,500 years in academia, time for a change">
         <span class="ph-bubble" aria-hidden="true"><span class="ph-l1">Psst! 4,500 years in academia…</span><span class="ph-l2">I think it is time for a change.</span><span class="ph-go">Read my story →</span></span>
         <img class="ph-face" src="assets/photos/li/pharaoh-peek.png" alt="">
       </a><button class="ph-x" type="button" aria-label="Dismiss">×</button>`;
@@ -680,7 +680,7 @@
     el.querySelector(".ph-x").addEventListener("click", () => { el.classList.remove("up"); el.classList.add("bye"); try { sessionStorage.setItem("pharaoh-gone", "1"); } catch (e) {} setTimeout(() => el.remove(), 700); });
   }
   async function post() {
-    const slug = new URLSearchParams(location.search).get("p");
+    const slug = new URLSearchParams(location.search).get("p") || document.body.dataset.slug;
     const meta = S.posts.find((p) => p.slug === slug && p.type === "essay");
     const art = $("#article");
     if (!meta) { art.innerHTML = `<a class="back" href="perspectives.html">← All perspectives</a><h1>Essay not found</h1><p class="muted" style="margin-top:16px">Check the link, or browse all perspectives.</p>`; return; }

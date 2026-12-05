@@ -842,38 +842,19 @@
   /* ================= AWARDS ================= */
   function awards() {
     const list = S.awards.map((a) => ({ ...a, slug: a.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + a.year }));
-    let kind = "all", year = null;
-    const chips = $("#aw-chips"), yrs = $("#aw-years");
-    const KL = { all: "All", award: "Awards", grant: "Grants & scholarships" };
-    chips.innerHTML = Object.entries(KL).filter(([k]) => k === "all" || list.some((a) => a.kind === k)).map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === "all"}">${l}<span class="count">${k === "all" ? list.length : list.filter((a) => a.kind === k).length}</span></button>`).join("");
-    chips.hidden = new Set(list.map((a) => a.kind)).size < 2;
-    const years = [...new Set(list.map((a) => a.year))].sort((a, b) => b - a);
-    yrs.innerHTML = years.map((y) => `<button class="yr" data-y="${y}" aria-pressed="false"><span class="yr-dot"></span>${y}<span class="yr-n">${list.filter((a) => a.year === y).length}</span></button>`).join("");
-    const render = () => {
-      const show = list.filter((a) => (kind === "all" || a.kind === kind) && (!year || a.year === year));
-      $("#aw-grid").innerHTML = show.map((a) => `<button class="aw ${a.photos ? "has-story" : ""} k-${a.kind}" data-slug="${a.slug}" ${a.photos ? "" : 'tabindex="-1"'}>
-        <span class="aw-media">${a.photos ? `<img src="${esc(a.photos[0])}" alt="" loading="lazy">` : `<span class="aw-medal">${ICONS.award}</span>`}</span>
-        <span class="aw-txt"><span class="aw-y">${a.year} · ${a.kind === "grant" ? "Grant" : "Award"}</span><span class="aw-t">${esc(a.title)}</span><span class="aw-o">${esc(a.org)}</span>${a.photos ? '<span class="aw-go">See the story →</span>' : ""}</span></button>`).join("");
-    };
-    const open = (a) => {
-      const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", a.title);
-      let i = 0;
-      const paint = () => { m.innerHTML = `<div class="modal-card aw-modal"><button class="modal-x" aria-label="Close">${ICON.close}</button>
-        <div class="aw-photo"><img src="${esc(a.photos[i])}" alt="">${a.photos.length > 1 ? `<div class="aw-dots">${a.photos.map((_, j) => `<button data-j="${j}" aria-label="Photo ${j + 1}" aria-pressed="${j === i}"></button>`).join("")}</div>` : ""}</div>
-        <div class="aw-body"><span class="aw-y">${a.year} · ${esc(a.org)}</span><h3>${esc(a.title)}</h3>${a.work ? `<p class="aw-work">${esc(a.work)}</p>` : ""}<p>${esc(a.story || "")}</p>
-        <p class="aw-links">${a.pub ? `<a href="publications.html#${a.pub}">The paper →</a>` : ""}${a.award_url ? `<a href="${esc(a.award_url)}" target="_blank" rel="noopener">TU Delft prize page ↗</a>` : ""}${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${/linkedin/.test(a.url) ? "The LinkedIn post ↗" : "Official page ↗"}</a>` : ""}</p></div></div>`; };
-      paint(); document.body.appendChild(m); document.body.style.overflow = "hidden";
-      const close = () => { m.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", key); history.replaceState(null, "", location.pathname); };
-      const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight" && a.photos.length > 1) { i = (i + 1) % a.photos.length; paint(); } };
-      m.addEventListener("click", (e) => { if (e.target === m || e.target.closest(".modal-x")) return close(); const d = e.target.closest("[data-j]"); if (d) { i = +d.dataset.j; paint(); } });
-      document.addEventListener("keydown", key);
-      history.replaceState(null, "", "#" + a.slug);
-    };
-    chips.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; kind = b.dataset.k; chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b)); render(); });
-    yrs.addEventListener("click", (e) => { const b = e.target.closest(".yr"); if (!b) return; year = year === +b.dataset.y ? null : +b.dataset.y; yrs.querySelectorAll(".yr").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.y === year)); render(); });
-    $("#aw-grid").addEventListener("click", (e) => { const b = e.target.closest(".aw.has-story"); if (b) open(list.find((a) => a.slug === b.dataset.slug)); });
-    render();
-    const h = decodeURIComponent(location.hash.slice(1)); const hit = list.find((a) => a.slug === h || a.slug.startsWith(h + "-")); if (hit && hit.photos) open(hit);
+    const main = list.filter((a) => a.photos), early = list.filter((a) => !a.photos);
+    const LAUREL = '<svg viewBox="0 0 64 64" aria-hidden="true"><path class="lr" d="M22 52C12 46 8 36 10 24M42 52c10-6 14-16 12-28"/><path class="lf" d="M12 30c-4-1-6-4-6-7 4 0 6 3 6 7zM11 38c-4 0-6-3-7-6 4 0 7 2 7 6zM14 45c-4 1-7-1-8-4 4-1 7 1 8 4zM19 50c-3 2-7 1-8-2 3-1 6 0 8 2zM52 30c4-1 6-4 6-7-4 0-6 3-6 7zM53 38c4 0 6-3 7-6-4 0-7 2-7 6zM50 45c4 1 7-1 8-4-4-1-7 1-8 4zM45 50c3 2 7 1 8-2-3-1-6 0-8 2z"/><circle class="md" cx="32" cy="30" r="12"/><path class="mr" d="M27 41l-3 13 8-4 8 4-3-13"/><path class="ms" d="M32 23l2 4.2 4.6.6-3.3 3.2.8 4.6L32 33.4l-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z"/></svg>';
+    const short = (a) => a.org.split(",")[0].replace(/^\d+(st|nd|rd|th)\s/, "");
+    $("#aw-strip").innerHTML = main.map((a) => `<a class="aw-badge" href="#${a.slug}"><span class="aw-lau">${LAUREL}</span><b>${esc(a.title.replace(" and Oral Presentation", " & Oral"))}</b><small>${esc(short(a))} · ${a.year}</small></a>`).join("");
+    $("#aw-list").innerHTML = main.map((a, k) => `<article class="awr${k % 2 ? " flip" : ""}" id="${a.slug}">
+      <div class="awr-media"><div class="awr-main"><span class="awr-bg" style="background-image:url('${esc(a.photos[0])}')"></span><img src="${esc(a.photos[0])}" alt="${esc(a.title)}, ${esc(a.org)}" loading="lazy"></div>
+        ${a.photos.length > 1 ? `<div class="awr-thumbs">${a.photos.map((p, j) => `<button type="button" data-src="${esc(p)}" aria-pressed="${j === 0}" aria-label="Photo ${j + 1}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}</div>
+      <div class="awr-txt"><span class="awr-lau">${LAUREL}</span><span class="awr-y">${a.year}</span><h2>${esc(a.title)}</h2><p class="awr-org">${esc(a.org)}</p>
+        ${a.work ? `<p class="awr-work"><span>For</span>${esc(a.work)}</p>` : ""}<p class="awr-story">${esc(a.story || "")}</p>
+        <p class="awr-links">${a.pub ? `<a href="publications.html#${a.pub}">The paper →</a>` : ""}${a.award_url ? `<a href="${esc(a.award_url)}" target="_blank" rel="noopener">TU Delft prize page ↗</a>` : ""}${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${/linkedin/.test(a.url) ? "The post ↗" : "Announcement ↗"}</a>` : ""}</p></div></article>`).join("");
+    $("#aw-early").innerHTML = early.map((a) => `<div class="awe" id="${a.slug}"><span class="aw-lau">${LAUREL}</span><div><span class="awr-y">${a.year}</span><h3>${esc(a.title)}</h3><p>${esc(a.org)}</p></div></div>`).join("");
+    $("#aw-list").addEventListener("click", (e) => { const b = e.target.closest(".awr-thumbs button"); if (!b) return; const r = b.closest(".awr"); r.querySelector(".awr-main img").src = b.dataset.src; r.querySelector(".awr-bg").style.backgroundImage = `url('${b.dataset.src}')`; r.querySelectorAll(".awr-thumbs button").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+    const h = decodeURIComponent(location.hash.slice(1)); const hit = list.find((a) => a.slug === h || a.slug.startsWith(h + "-")); if (hit) setTimeout(() => document.getElementById(hit.slug)?.scrollIntoView({ block: "center" }), 300);
   }
 
   /* ================= STUDIO ================= */

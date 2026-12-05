@@ -2260,7 +2260,7 @@ html.a11y-calm .violinist img { animation: none; }
 .vm-venn { width: 100%; max-width: 420px; justify-self: center; }
 .vm-venn circle { fill: rgba(69,183,173,.10); stroke: #45B7AD; stroke-width: 1.6; }
 .vm-venn circle.b { fill: rgba(255,201,77,.08); stroke: #E9C77B; }
-.vm-venn text { fill: #EEF2F7; font-family: var(--display); font-size: 17px; text-anchor: middle; }
+.vm-venn text { fill: #EEF2F7; font-family: var(--display); font-size: 15.5px; text-anchor: middle; }
 .vm-venn text.s { fill: #9FB0C4; font-family: var(--body); font-size: 11px; }
 .vm-venn .ic { fill: none; stroke: #EEF2F7; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .vm-venn .note { fill: #E9C77B; }
@@ -3092,3 +3092,45 @@ html[data-theme="dark"] .bf-cta { color: #0F1720 !important; }
 .awr-main::before { display: none; }
 .awr-bg { position: absolute; inset: -30px; background: center / cover; filter: blur(22px) brightness(.8); z-index: -1; }
 .awr-main img { position: relative; }
+
+/* ===================== PHONE AUDIT ===================== */
+/* justified prose; any element with its own alignment rule keeps it (zero specificity) */
+/* awards: medal beside the year and title */
+.awr-head { display: flex; align-items: center; gap: 16px; }
+.awr-head .awr-lau { flex: none; width: 60px; height: 60px; }
+.awr-head > div { display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 600px) { .awr-head .awr-lau { width: 48px; height: 48px; } .awr h2 { font-size: 1.55rem; } }
+/* research pillars on phones: I, II, then a plain fork into III */
+@media (max-width: 1000px) {
+  .pl-row3 .pl-card:nth-of-type(2) { margin-top: 0 !important; order: 4; }
+  .pl-row3 .pl-card:nth-of-type(3) { order: 2; }
+  .pl-fork { order: 3; margin: -6px 0 -10px; }
+  .pl-fork span { display: none; }
+  .pl-fork svg { width: 180px; height: 56px; }
+}
+/* home pillars on phones: I, II, then III with the same fork */
+.p3-fork { display: none; }
+@media (max-width: 860px) {
+  #pillars3 .p3:nth-of-type(2) { order: 4; margin-top: 0 !important; }
+  #pillars3 .p3:nth-of-type(3) { order: 2; }
+  .p3-fork { display: flex; order: 3; justify-content: center; margin: -6px 0 -10px; }
+  .p3-fork svg { width: 180px; height: 56px; overflow: visible; }
+}
+/* home vision block on phones */
+@media (max-width: 760px) {
+  .home-vision .vm-vision { grid-template-columns: 1fr; gap: 14px; }
+  .vm-vision .vm-short { font-size: clamp(1.7rem, 8vw, 2.2rem) !important; line-height: 1.12; max-width: none; }
+  .vm-vision p { font-size: .98rem; }
+  .vm-venn { max-width: 340px; }
+}
+
+/* justified prose, applied by site.js only to long paragraphs in wide-enough columns */
+.jx { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; }
+/* phones: the sections button is a small round icon so it never covers text */
+@media (max-width: 700px) {
+  .sidenav:not(.open) .sidenav-toggle { width: 44px; height: 44px; padding: 0; justify-content: center; font-size: 1.05rem; }
+  .sidenav:not(.open) .sn-l { display: none; }
+  .sidenav:not(.open) { right: 10px !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important; opacity: .92; }
+  .vm-venn { max-width: 100% !important; }
+}
+@media (max-width: 760px) { .vm-vision .vm-short { margin-bottom: 10px; } .vm-vision p { font-size: .95rem !important; line-height: 1.6; } }

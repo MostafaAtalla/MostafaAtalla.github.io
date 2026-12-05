@@ -293,7 +293,7 @@
 
     /* --- research snapshot --- */
     $("#snap-research").textContent = "Machines act on the world through physical interaction. I study the physics of that interaction and build intelligence into the mechanics of the machine itself, so it interacts safely and efficiently while relying less on computation.";
-    $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join("");
+    $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join('<span class="p3-op" aria-hidden="true"></span>');
 
     /* --- teaching & mentoring snapshot --- */
     const TP = S.teachingPhilosophy, TS = S.teachingStatement;
@@ -388,10 +388,17 @@
     statement(); labPromo();
     researchLines();
     $("#rs-lead")?.insertAdjacentHTML("beforebegin", `<div class="interests">${(S.researchInterests || []).map((x) => `<span class="int">${esc(x)}</span>`).join("")}</div>`);
-    $("#themes").innerHTML = S.themes.map((t) => { const ps = t.pubs.map((id) => pubById[id]).filter(Boolean); return `<div class="theme">
-      ${t.fig ? `<figure class="th-fig"><span class="th-figbox"><img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy"></span><span class="verb">${esc(t.verb)}</span>${t.figCap ? `<figcaption>${esc(t.figCap)}</figcaption>` : ""}</figure>` : t.img ? `<span class="th-img"><img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}"><span class="verb">${esc(t.verb)}</span></span>` : `<span class="verb">${esc(t.verb)}</span>${glyph[t.icon || t.verb] || ""}`}
-      <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${t.next ? `<p class="theme-next"><b>Next</b> ${esc(t.next)}</p>` : ""}
-      <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div>`; }).join("");
+    const themeCard = (t, wide) => { const ps = t.pubs.map((id) => pubById[id]).filter(Boolean); const src = t.fig || t.img; return `<article class="theme pl-card${wide ? " pl-wide" : ""}">
+      <div class="pl-media"><div class="pl-top"><span class="verb">${esc(t.verb)}</span>${t.role ? `<span class="pl-role">${esc(t.role)}</span>` : ""}</div>
+        ${src ? `<figure class="pl-fig"><span class="pl-win"><img src="${esc(src)}" alt="${esc(t.figAlt || "")}" loading="lazy"></span>${t.figCap ? `<figcaption>${esc(t.figCap)}</figcaption>` : ""}</figure>` : ""}</div>
+      <div class="pl-body"><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${t.next ? `<p class="theme-next"><b>Next</b> ${esc(t.next)}</p>` : ""}
+      <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div></article>`; };
+    const [T1, T2, T3] = S.themes;
+    $("#themes").classList.add("pl-linked");
+    $("#themes").innerHTML = `<p class="pl-intro">Pillars I and II each engineer one side of a physical interaction: the contact, and the system that carries it. Pillar III engineers the two together.</p>
+      <div class="pl-row">${themeCard(T1)}<span class="pl-plus" aria-hidden="true">+</span>${themeCard(T2)}</div>
+      <div class="pl-merge" aria-hidden="true"><svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path d="M250 0C250 40 500 26 500 62M750 0C750 40 500 26 500 62" vector-effect="non-scaling-stroke"/></svg><span class="pl-merge-l">combined in</span></div>
+      ${themeCard(T3, true)}`;
   }
 
   /* ================= TEACHING ================= */

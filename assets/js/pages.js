@@ -276,9 +276,23 @@
     const TP = S.teachingPhilosophy, TS = S.teachingStatement;
     const sup = S.mission.supervision, withPaper = sup.filter((x) => x.paper.length).length;
     $("#snap-tp-title").textContent = TP.title;
-    $("#snap-tp-vis").innerHTML = `<svg viewBox="0 0 520 132" aria-hidden="true" class="mini-fil">
-        <g><path d="M14 100H246" class="mf-ground"/><path d="${Array.from({ length: 19 }, (_, i) => `${i ? "L" : "M"}${18 + i * 12} ${92 + (i % 2 ? -4 : 4)}`).join(" ")}" class="mf-wave"/><rect x="70" y="50" width="96" height="30" rx="6" class="mf-block"/><path d="M178 65h46m-9-6 9 6-9 6" class="mf-arrow"/><text x="130" y="124" class="mf-t">AI removes this friction</text></g>
-        <g transform="translate(270 0)"><path d="${Array.from({ length: 19 }, (_, i) => `${i ? "L" : "M"}${18 + i * 12} ${i % 2 ? 92 : 102}`).join(" ")}" class="mf-teeth"/><rect x="70" y="58" width="96" height="30" rx="6" class="mf-block"/><path d="M178 73h22m-8-6 8 6-8 6" class="mf-arrow"/><path d="M86 52l-5-8M104 52l-3-9M122 52v-9" class="mf-eff"/><text x="130" y="124" class="mf-t">learning keeps this one</text></g></svg>`;
+    {
+      const saw = Array.from({ length: 15 }, (_, k) => `${k ? "L" : "M"}${8 + k * 10} ${k % 2 ? 40 : 48}`).join(" ");
+      $("#snap-tp-vis").innerHTML = `<div class="fx">
+        <p class="fx-lead">AI removes the friction of repetitive work. Students keep the intellectual friction they need to grow.</p>
+        <div class="fx-cols">
+          <div class="fx-col fx-ai">
+            <svg viewBox="0 0 160 56" aria-hidden="true"><path d="M6 46H154" class="fx-smooth"/><rect x="44" y="24" width="46" height="22" rx="5" class="fx-block"/><path d="M14 30h20M20 37h14" class="fx-speed"/><path d="M98 35h44m-8-6 8 6-8 6" class="fx-arrow"/><path d="M67 6l2.2 5.3L74 13.5l-4.8 2.2L67 21l-2.2-5.3L60 13.5l4.8-2.2z" class="fx-spark"/></svg>
+            <span class="fx-h">AI removes</span>
+            <ul>${TP.friction.remove.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="fx-col fx-mind">
+            <svg viewBox="0 0 160 56" aria-hidden="true"><path d="${saw}" class="fx-rough"/><rect x="44" y="18" width="46" height="22" rx="5" class="fx-block"/><path d="M98 29h18m-7-5 7 5-7 5" class="fx-arrow"/><path d="M52 13l-4-7M64 12l-2-8M76 12V4" class="fx-eff"/></svg>
+            <span class="fx-h">Students keep</span>
+            <ul>${TP.friction.keep.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+        </div></div>`;
+    }
     $("#snap-tp-icons").innerHTML = (TP.rethink || []).map((r) => `<li><span class="rt-ico">${ICO_T[r.title] || ""}</span>Rethink ${esc(r.title.toLowerCase())}</li>`).join("");
     $("#snap-ts-title").textContent = TS.title;
     $("#snap-ts-vis").innerHTML = `<div class="mini-grow">${(TS.growth || []).map((g) => `<span class="mg"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 68H72" class="pl-soil"/>${PLANT[g.stage] || ""}</svg><b>${esc(g.title)}</b></span>`).join("")}</div>`;

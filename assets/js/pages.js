@@ -499,10 +499,10 @@
       '<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12"/><path d="M29 29l12 12"/><path d="M16 16a5 5 0 1 1 6 5c-2 1-2 2-2 4"/><circle cx="20" cy="29" r="1"/></svg>',
       '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/><path d="M30 36l6 6 8-10" stroke-width="2.6"/></svg>'
     ];
-    $("#im-map").innerHTML = `<div class="im-mission"><span class="im-k">What it all serves</span><p>${esc(I.mission)}</p></div>
+    $("#im-map").innerHTML = `<div class="im-mission"><span class="im-k">Broader impact vision</span><p>${esc(I.mission)}</p></div>
       <svg class="im-arrows" aria-hidden="true"><defs><marker id="imHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
       <div class="im-aims">${I.aims.map((a, k) => `<a class="im-aim" href="#${a.id}"><span class="im-aim-ico">${AIM_ICO[k]}</span><span class="im-aim-n">Aim ${a.n}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></a>`).join("")}</div>
-      <p class="im-note">The aims serve the purpose, and the purpose shapes the aims.</p>`;
+      <p class="im-note">The aims serve the vision, and the vision shapes the aims.</p>`;
     const imLayout = () => {
       const map = $("#im-map"), svg = map.querySelector(".im-arrows"), ban = map.querySelector(".im-mission").getBoundingClientRect(), R = map.getBoundingClientRect();
       svg.querySelectorAll("path.im-arc").forEach((x) => x.remove());
@@ -511,8 +511,9 @@
       const yb = ban.bottom - R.top + 4, out = [];
       (stacked ? aims.slice(0, 1) : aims).forEach((a, k, arr) => {
         const ya = a.top - R.top - 4, cx = a.left - R.left + a.width / 2, n = arr.length, bx = ban.left - R.left + ban.width * (n === 1 ? .5 : .3 + .2 * k), m = (yb + ya) / 2;
-        out.push(`<path class="im-arc im-down" d="M${cx - 8} ${yb}Q${cx - 46} ${m} ${cx - 8} ${ya}" marker-end="url(#imHead)"/>`);
-        out.push(`<path class="im-arc im-up" d="M${cx + 8} ${ya}Q${cx + 46} ${m} ${cx + 8} ${yb}" marker-end="url(#imHead)"/>`);
+        const xl = a.left - R.left + a.width * .24, xr = a.right - R.left - a.width * .24, bow = 16;
+        out.push(`<path class="im-arc im-down" d="M${xl + 6} ${yb}Q${xl - bow} ${m} ${xl} ${ya}" marker-end="url(#imHead)"/>`);
+        out.push(`<path class="im-arc im-up" d="M${xr} ${ya}Q${xr + bow} ${m} ${xr - 6} ${yb}" marker-end="url(#imHead)"/>`);
       });
       svg.insertAdjacentHTML("beforeend", out.join(""));
     };

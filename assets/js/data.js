@@ -546,7 +546,7 @@ window.SITE = {
       lead: "Supporting junior researchers at conferences",
       quote: "Whenever I attend a conference, I make it a quiet mission: find the young researcher standing alone.",
       text: "Conferences are built to bring minds together, yet young researchers, especially those without a group around them, can end up isolated, unsure how to connect or where they belong. A few minutes spent welcoming them is not only kindness; it is an investment in the future of the field.",
-      stats: [["1M+", "impressions"], ["18.6k", "reactions"], ["564", "reposts"], ["247", "comments"]] },
+      reactions: "18,637", comments: "247", reposts: "564", impressions: "1,088,227" },
     doors: [
       { title: "“Approachable! Ask me anything!” badges", when: "ICRA 2026 · Vienna", img: "assets/photos/li/badges-1.jpg", url: "https://www.linkedin.com/feed/update/urn:li:activity:7467154829153517568/", text: "Putting the idea into practice: 3D-printed badges for senior researchers who are happy to be approached, so first-time attendees can see whom they can talk to." },
       { title: "From Research Idea to Funded Proposal", when: "14 Sep 2026 · TU Delft", art: 2, icon: "grant", text: "A workshop on grant writing for early-career researchers with unconventional paths, which I organise at The Unconventional Robotics Symposium." },

@@ -549,7 +549,7 @@ window.SITE = {
      type "linkedin": external piece, set url to the LinkedIn article/post.
      type "press": media coverage of your work.                          */
   posts: [
-    { slug: "4500-years-in-academia", type: "essay", date: "2026-12-05", title: "After 4,500 years in academia, time for a change",
+    { slug: "4500-years-in-academia", type: "essay", cat: "news", kind: "career", url: "post.html?p=4500-years-in-academia", date: "2026-12-05", title: "After 4,500 years in academia, time for a change",
       summary: "A former professor of stone robotics at Anubis University of Egypt, now a postdoc at TU Delft, is exploring faculty opportunities.", img: "assets/photos/li/faculty26-pharaoh-card.jpg", band: "pharaoh" },
     { slug: "the-art-of-science", type: "essay", date: "2026-11-01", title: "The art of science",
       summary: "Why I closed my PhD defense by calling scientists the maestros of discovery.", placeholder: true },

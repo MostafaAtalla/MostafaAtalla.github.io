@@ -510,7 +510,7 @@
 
   /* ================= PERSPECTIVES ================= */
   function perspectives() {
-    const items = S.posts.filter((p) => p.cat === "perspective" || p.type === "essay").sort((a, b) => (!!a.placeholder - !!b.placeholder) || b.date.localeCompare(a.date));
+    const items = S.posts.filter((p) => p.cat === "perspective" || (p.type === "essay" && !p.cat)).sort((a, b) => (!!a.placeholder - !!b.placeholder) || b.date.localeCompare(a.date));
     const TOPICS = { all: "All", academia: "Academia & research culture", supervision: "Supervision", robotics: "Robotics & AI", communication: "Science communication" };
     const topicOf = (p) => /supervis|student|good student/i.test(p.title + p.summary) ? "supervision" : /soft robot|LLM|robot/i.test(p.title + p.summary) ? "robotics" : /figure|picture|art of science|thrilled/i.test(p.title + p.summary) ? "communication" : "academia";
     let topic = "all";
@@ -540,7 +540,7 @@
       const list = items.filter((p) => k === "all" || p.kind === k);
       const years = [...new Set(list.map((p) => p.date.slice(0, 4)))];
       $("#news").innerHTML = years.map((y) => `<div class="news-year" data-nav="${y}"><h3>${y}</h3><div class="news-list">${list.filter((p) => p.date.startsWith(y)).map((p) => `
-        <a class="news-item k-${p.kind}" href="${esc(p.url || "#")}" ${p.urn ? `data-li="${p.urn}"` : 'target="_blank" rel="noopener"'}>
+        <a class="news-item k-${p.kind}" href="${esc(p.url || "#")}" ${p.urn ? `data-li="${p.urn}"` : p.type === "essay" ? "" : 'target="_blank" rel="noopener"'}>
           <span class="news-img">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="news-ico">${ICONS[p.kind === "award" ? "award" : p.kind === "paper" ? "paper" : "news"]}</span>`}</span>
           <span class="news-txt"><span class="news-m"><span class="kpill">${NEWS_KIND[p.kind]}</span>${fmtDate(p.date)}</span><span class="news-t">${esc(p.title)}</span><span class="news-d">${esc(p.summary)}</span></span></a>`).join("")}</div></div>`).join("");
     };
@@ -685,7 +685,12 @@
     const art = $("#article");
     if (!meta) { art.innerHTML = `<a class="back" href="perspectives.html">← All perspectives</a><h1>Essay not found</h1><p class="muted" style="margin-top:16px">Check the link, or browse all perspectives.</p>`; return; }
     document.title = `${meta.title} · ${S.person.name}`;
-    art.innerHTML = `<a class="back" href="perspectives.html">← All perspectives</a><span class="eyebrow" style="display:flex;margin-top:28px">Essay</span><h1>${esc(meta.title)}</h1><div class="byline"><span>${esc(S.person.name)}</span><span>${fmtDate(meta.date)}</span>${sample(meta)}</div><div class="content" id="content"><p class="muted">Loading…</p></div>`;
+    const isNews = meta.cat === "news";
+    const back = isNews ? `<a class="back" href="news.html">← All news</a>` : `<a class="back" href="perspectives.html">← All perspectives</a>`;
+    const ht = document.querySelector(".hero-title"), he = document.querySelector(".hero .eyebrow");
+    if (ht) ht.textContent = meta.title;
+    if (he) he.textContent = isNews ? "News" : "Perspectives";
+    art.innerHTML = `${back}<span class="eyebrow" style="display:flex;margin-top:28px">${isNews ? "News" : "Essay"}</span><div class="byline"><span>${esc(S.person.name)}</span><span>${fmtDate(meta.date)}</span>${sample(meta)}</div><div class="content" id="content"><p class="muted">Loading…</p></div>`;
     try {
       const r = await fetch(`posts/${encodeURIComponent(slug)}.md`, { cache: "no-cache" });
       if (!r.ok) throw new Error(r.status);

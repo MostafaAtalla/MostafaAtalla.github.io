@@ -397,8 +397,8 @@
   /* ================= MISSION ================= */
   function mission() {
     const M = S.mission;
-    const card = (j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn">
-      <span class="jn-img ${j.img ? "" : "jn-noimg"}">${j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">` : `<span>${esc(j.when)}</span>`}</span>
+    const card = (j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn${j.img ? "" : " jn-text"}">
+      ${j.img ? `<span class="jn-img"><img src="${esc(j.img)}" alt="" loading="lazy"></span>` : `<span class="jn-icon" aria-hidden="true">${/workshop|proposal/i.test(j.title) ? '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg>'}</span>`}
       <span class="jn-txt"><span class="jn-when">${esc(j.when)}</span><span class="jn-t">${esc(j.title)}</span><span class="jn-d">${esc(j.text)}</span>${j.url ? `<span class="jn-go">${/linkedin/.test(j.url) ? "Read the post ↗" : "Open →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`;
     if ($("#public-list")) $("#public-list").innerHTML = (M.public || []).map(card).join("");
     const SV = S.service || [], grp = { "Editorial & review": SV.filter((x) => /Editor|Reviewer/i.test(x)), "Examination": SV.filter((x) => /exam/i.test(x)), "Organising & chairing": SV.filter((x) => /Organising|Session chair|discussant/i.test(x)), "Representation": SV.filter((x) => /Board member|representative/i.test(x)) };
@@ -430,8 +430,8 @@
       };
       draw(); addEventListener("resize", draw); setTimeout(draw, 400);
     }
-    $("#juniors").innerHTML = M.juniors.map((j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn">
-      <span class="jn-img ${j.img ? "" : "jn-noimg"}">${j.img ? `<img src="${esc(j.img)}" alt="" loading="lazy">` : `<span>${esc(j.when)}</span>`}</span>
+    $("#juniors").innerHTML = M.juniors.map((j) => `<${j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div"} class="jn${j.img ? "" : " jn-text"}">
+      ${j.img ? `<span class="jn-img"><img src="${esc(j.img)}" alt="" loading="lazy"></span>` : `<span class="jn-icon" aria-hidden="true">${/workshop|proposal/i.test(j.title) ? '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg>'}</span>`}
       <span class="jn-txt"><span class="jn-when">${esc(j.when)}</span><span class="jn-t">${esc(j.title)}</span><span class="jn-d">${esc(j.text)}</span>${j.url ? `<span class="jn-go">${/linkedin/.test(j.url) ? "Read the post ↗" : "Read more →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`).join("");
     $("#community-list").insertAdjacentHTML("beforebegin", (S.leadership || []).map((l) => `<div class="lead-card"><span class="lead-k">Community leadership</span><h3>${esc(l.role)}</h3><p class="lead-b">${esc(l.body)}</p><p>${esc(l.text)}</p></div>`).join(""));
     $("#community-list").innerHTML = M.community.map((c) => `<${c.url ? `a href="${esc(c.url)}" target="_blank" rel="noopener"` : "div"} class="cm ${c.img ? "" : "no-img"}">

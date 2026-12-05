@@ -2498,3 +2498,9 @@ html.a11y-calm .bi-links path { animation: none; }
 @media (max-width: 560px) { .b-front { padding: 15% !important; } }
 .b-front img { position: absolute; inset: 18%; width: 64%; height: 64%; object-fit: contain; }
 @media (max-width: 560px) { .b-front img { inset: 15%; width: 70%; height: 70%; } }
+/* text-only initiative cards: compact, icon instead of an empty date panel */
+.jn.jn-text { grid-template-columns: 56px minmax(0, 1fr) !important; align-items: start; padding: 18px 0 4px 18px; border-left: 3px solid var(--acc-teal) !important; }
+.jn-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--tide-soft); }
+.jn-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--acc-teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.jn.jn-text .jn-txt { padding-top: 0 !important; }
+@media (max-width: 520px) { .jn.jn-text { grid-template-columns: 44px minmax(0, 1fr) !important; padding-left: 14px; } .jn.jn-text .jn-icon { width: 36px; height: 36px; } }

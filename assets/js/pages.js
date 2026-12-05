@@ -131,6 +131,7 @@
 
   /* ================= HOME ================= */
   function home() {
+    pharaohPeek();
     const d = S.defense;
     const vf = $("#defense");
     if (d.youtubeId && String(d.youtubeId).trim()) {
@@ -657,10 +658,26 @@
       if (/^\s*[-*]\s+/.test(l)) { const buf = []; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) buf.push(`<li>${inline(lines[i++].replace(/^\s*[-*]\s+/, ""))}</li>`); out.push(`<ul>${buf.join("")}</ul>`); continue; }
       if (/^\s*\d+\.\s+/.test(l)) { const buf = []; while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) buf.push(`<li>${inline(lines[i++].replace(/^\s*\d+\.\s+/, ""))}</li>`); out.push(`<ol>${buf.join("")}</ol>`); continue; }
       if (!l.trim()) { i++; continue; }
-      const buf = []; while (i < lines.length && lines[i].trim() && !/^(#|>|```|\s*[-*]\s|\s*\d+\.\s)/.test(lines[i])) buf.push(lines[i++]);
+      const buf = []; while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|>|```|\s*[-*]\s|\s*\d+\.\s)/.test(lines[i])) buf.push(lines[i++]);
+      if (!buf.length) buf.push(lines[i++]);
       out.push(`<p>${inline(buf.join(" "))}</p>`);
     }
     return out.join("\n");
+  }
+  function pharaohPeek() {
+    const slug = "4500-years-in-academia";
+    if (!S.posts.some((p) => p.slug === slug)) return;
+    let gone = false; try { gone = sessionStorage.getItem("pharaoh-gone") === "1"; } catch (e) {}
+    if (gone) return;
+    const el = document.createElement("div");
+    el.className = "pharaoh";
+    el.innerHTML = `<a class="ph-link" href="post.html?p=${slug}" aria-label="Read: After 4,500 years in academia, time for a change">
+        <span class="ph-bubble" aria-hidden="true"><span class="ph-l1">Psst! 4,500 years in academia…</span><span class="ph-l2">I think it is time for a change.</span><span class="ph-go">Read my story →</span></span>
+        <img class="ph-face" src="assets/photos/li/pharaoh-peek.png" alt="">
+      </a><button class="ph-x" type="button" aria-label="Dismiss">×</button>`;
+    document.body.appendChild(el);
+    setTimeout(() => el.classList.add("up"), 3500);
+    el.querySelector(".ph-x").addEventListener("click", () => { el.classList.remove("up"); el.classList.add("bye"); try { sessionStorage.setItem("pharaoh-gone", "1"); } catch (e) {} setTimeout(() => el.remove(), 700); });
   }
   async function post() {
     const slug = new URLSearchParams(location.search).get("p");

@@ -199,7 +199,7 @@ window.SITE = {
   /* ---------------- RESEARCH ---------------- */
   themes: [
     {
-      "verb": "Pillar I",
+      "verb": "Pillar I", "role": "The contact",
       "icon": "Glide",
       "title": "Intelligent interfaces",
     "img": "assets/img/pubs/squeezefilm.jpg", "imgPos": "center",
@@ -219,7 +219,7 @@ window.SITE = {
       ]
     },
     {
-      "verb": "Pillar II",
+      "verb": "Pillar II", "role": "The system that carries it",
       "icon": "Propel",
       "title": "Intelligent system mechanics",
     "img": "assets/img/pubs/oscar.jpg", "imgPos": "center",
@@ -235,10 +235,11 @@ window.SITE = {
       ]
     },
     {
-      "verb": "Pillar III",
+      "verb": "Pillar III", "role": "Both, engineered together",
       "icon": "Grip",
       "title": "Co-engineered interaction",
     "img": "assets/img/pubs/icra26.jpg", "imgPos": "center 78%",
+    "fig": "assets/img/research/pillar3-co-engineered-locomotion.webp", "figAlt": "Two friction-controlled modules advancing through a channel over one inchworm cycle, with modules switched on and off in turn, and a bar chart of friction reduction, forward and backward, on PLA, soil, sandpaper and colon tissue.", "figCap": "Co-engineered locomotion. (a) One inchworm cycle from timed lubrication. (b) Friction reduction across surfaces.",
     "short": "Interface and system mechanics designed together, for simpler machines.",
       "text": "Interaction depends on both the forces at the interface and the mechanics of the system that carries it. This pillar co-engineers the two: ultrasonic friction modules timed with the motion of inchworm- and ovipositor-inspired systems gave bidirectional locomotion with only two modules, under equal normal loads and isotropic contact, a path toward simpler and more efficient machines.",
       "next": "Friction as a control input for multi-contact robots, and the conditions under which it makes machines simpler and more efficient.",

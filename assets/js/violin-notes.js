@@ -54,16 +54,17 @@
       ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.shadowColor = c; ctx.shadowBlur = 8; ctx.stroke();
     }
     ctx.shadowBlur = 0;
-    // notes riding the stream
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    for (let n = 0; n < 6; n++) {
-      const s = ((t / 7 + n / 6) % 1), i = Math.round(s * N), k = n % 5;
+    // notes sit on the strands, like notes on a staff, and travel with the music
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    const NN = 16;
+    for (let n = 0; n < NN; n++) {
+      const s = ((t / 9 + n / NN) % 1), i = Math.min(N, Math.round(s * N)), k = (n * 3) % 5;
       const spread = (2 + 26 * s) * (k - 2) / 2, amp = (2 + 12 * Math.sin(Math.PI * Math.min(1, s * 1.15))) * bow;
       const off = spread + amp * Math.sin(s * 22 - t * 3.2 + k * 0.9);
-      const x = pts[i].x + nor[i].x * off, y = pts[i].y + nor[i].y * off - 10;
-      ctx.globalAlpha = fade(s) * 0.95; ctx.fillStyle = COLORS[k];
-      ctx.font = `${14 + 8 * Math.sin(Math.PI * s)}px "Segoe UI Symbol","Apple Symbols","Noto Music","DejaVu Sans",serif`;
-      ctx.fillText(GLY[n], x, y);
+      const x = pts[i].x + nor[i].x * off, y = pts[i].y + nor[i].y * off, sz = 15 + 9 * Math.sin(Math.PI * s);
+      ctx.globalAlpha = fade(s); ctx.fillStyle = COLORS[k];
+      ctx.font = `${sz}px "Segoe UI Symbol","Apple Symbols","Noto Music","DejaVu Sans",serif`;
+      ctx.fillText(GLY[n % GLY.length], x - sz * 0.22, y + sz * 0.16);
     }
     ctx.globalAlpha = 1;
   }

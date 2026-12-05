@@ -28,7 +28,7 @@
     if (!f.w || !v.w) return null;
     const p0 = { x: f.x + f.w * EMIT.x, y: f.y + f.h * EMIT.y };
     const p3 = { x: v.x + v.w * 0.6, y: v.y + v.h * 0.8 };
-    const p1 = { x: f.x + f.w * 0.95, y: f.y - f.h * 0.05 };       // out to the right, clear of the head
+    const p1 = { x: f.x + f.w * 0.92, y: f.y - f.h * 0.08 };       // out to the right, clear of the head
     const p2 = { x: p3.x + (p0.x - p3.x) * 0.25 + v.w * 0.12, y: Math.max(v.y + v.h + 40, (p3.y + p1.y) / 2) };
     return [p0, p1, p2, p3];
   }
@@ -38,20 +38,21 @@
     const N = 140, pts = [], nor = [];
     for (let i = 0; i <= N; i++) pts.push(bez(P, i / N));
     for (let i = 0; i <= N; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; nor.push({ x: -dy / L, y: dx / L }); }
+    const sc = Math.max(0.45, Math.min(1, rel(fig).w / 560));   // scale the stream with the figure
     const t = now / 1000, bow = 0.75 + 0.25 * Math.sin(t * Math.PI / 1.2);   // swells with the bow stroke
     const fade = (s) => Math.min(1, s / 0.1) * Math.min(1, (1 - s) / 0.25);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     for (let k = 0; k < 5; k++) {
       ctx.beginPath();
       for (let i = 0; i <= N; i++) {
-        const s = i / N, spread = (2 + 26 * s) * (k - 2) / 2, amp = (2 + 12 * Math.sin(Math.PI * Math.min(1, s * 1.15))) * bow;
+        const s = i / N, spread = (2 + 26 * s) * (k - 2) / 2 * sc, amp = (2 + 12 * Math.sin(Math.PI * Math.min(1, s * 1.15))) * bow * sc;
         const off = spread + amp * Math.sin(s * 22 - t * 3.2 + k * 0.9);
         const x = pts[i].x + nor[i].x * off, y = pts[i].y + nor[i].y * off;
         i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
       const g = ctx.createLinearGradient(P[0].x, P[0].y, P[3].x, P[3].y), c = COLORS[k];
       g.addColorStop(0, c + "00"); g.addColorStop(0.1, c + "E6"); g.addColorStop(0.72, c + "CC"); g.addColorStop(1, c + "00");
-      ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.shadowColor = c; ctx.shadowBlur = 8; ctx.stroke();
+      ctx.strokeStyle = g; ctx.lineWidth = 2.2 * Math.max(0.7, sc); ctx.shadowColor = c; ctx.shadowBlur = 8; ctx.stroke();
     }
     ctx.shadowBlur = 0;
     // notes sit on the strands, like notes on a staff, and travel with the music
@@ -59,9 +60,9 @@
     const NN = 16;
     for (let n = 0; n < NN; n++) {
       const s = ((t / 9 + n / NN) % 1), i = Math.min(N, Math.round(s * N)), k = (n * 3) % 5;
-      const spread = (2 + 26 * s) * (k - 2) / 2, amp = (2 + 12 * Math.sin(Math.PI * Math.min(1, s * 1.15))) * bow;
+      const spread = (2 + 26 * s) * (k - 2) / 2 * sc, amp = (2 + 12 * Math.sin(Math.PI * Math.min(1, s * 1.15))) * bow * sc;
       const off = spread + amp * Math.sin(s * 22 - t * 3.2 + k * 0.9);
-      const x = pts[i].x + nor[i].x * off, y = pts[i].y + nor[i].y * off, sz = 15 + 9 * Math.sin(Math.PI * s);
+      const x = pts[i].x + nor[i].x * off, y = pts[i].y + nor[i].y * off, sz = (15 + 9 * Math.sin(Math.PI * s)) * Math.max(0.7, sc);
       ctx.globalAlpha = fade(s); ctx.fillStyle = COLORS[k];
       ctx.font = `${sz}px "Segoe UI Symbol","Apple Symbols","Noto Music","DejaVu Sans",serif`;
       ctx.fillText(GLY[n % GLY.length], x - sz * 0.22, y + sz * 0.16);

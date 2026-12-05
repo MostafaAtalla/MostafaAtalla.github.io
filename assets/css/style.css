@@ -2099,7 +2099,7 @@ html.a11y-calm .pharaoh-band, html.a11y-calm .pharaoh-band .pb-armR, html.a11y-c
 
 /* ---------- home: scannable snapshots with clear dividers ---------- */
 .hs { padding-block: clamp(56px, 7vw, 96px); border-top: 1px solid var(--rule); position: relative; }
-.hs:not(.band-dark):nth-of-type(odd) { background: var(--paper-2); }
+.hs:not(.band-dark):not(.home-highlights):nth-of-type(odd) { background: var(--paper-2); }
 .hs::before { content: ""; position: absolute; left: 50%; top: -1px; width: 64px; height: 3px; transform: translateX(-50%); background: var(--m, var(--acc-coral)); border-radius: 0 0 3px 3px; }
 .hs.band-dark::before { display: none; }
 .hs .sec-head .car-nav { position: absolute; right: 0; bottom: 6px; }

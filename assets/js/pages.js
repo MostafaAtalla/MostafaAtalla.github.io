@@ -388,8 +388,10 @@
     $("#contact-cards").innerHTML = U.socialLinks(true);
     $("#c-name").textContent = P.name; $("#c-role").textContent = `${P.role}, ${P.affiliation}`;
     $("#c-loc").innerHTML = `${ICON.pin || ""} ${esc(P.location)}`;
-    $("#c-email").textContent = P.email;
-    $("#c-copy").addEventListener("click", () => copy(P.email, "Email copied"));
+    if (P.email && $("#c-email")) {
+      $("#c-email").textContent = P.email;
+      $("#c-copy").addEventListener("click", () => copy(P.email, "Email copied"));
+    }
     $("#refs").innerHTML = (P.references || []).map((r) => `<article class="ref"><h3>${esc(r.name)}</h3><p>${esc(r.title)}</p><p class="ref-mail"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a><button type="button" data-copy="${esc(r.email)}">Copy</button></p></article>`).join("");
     $("#refs").addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, "Email copied"); });
   }

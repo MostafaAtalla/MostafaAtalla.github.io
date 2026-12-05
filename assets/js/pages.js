@@ -194,6 +194,37 @@
   }
 
   /* ================= HOME ================= */
+  function homeMap() {
+    const M = window.JOURNEY_MAP, C = S.chapters, MV = S.moves, el = $("#home-map"), side = $("#home-jr-side");
+    if (!M || !el) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-calm");
+    el.innerHTML = `<svg viewBox="70 150 930 370" role="img" aria-label="Map of the journey: Cairo to Worcester, Massachusetts in 2018, then to Delft in 2020">
+      <rect x="0" y="0" width="${M.W}" height="${M.H}" fill="var(--map-sea-1)"/><path d="${M.grat}" class="grat"/><path d="${M.land}" class="land"/>
+      ${MV.map((m, i) => `<path d="${M.arcs[m.arc]}" class="arc-bg"/><path d="${M.arcs[m.arc]}" class="arc on" id="harc-${i}"/>`).join("")}
+      ${C.map((c, i) => { const [x, y] = M.pts[c.pin]; return `<a href="journey.html#${esc(c.id)}" class="city" data-i="${i}" transform="translate(${x} ${y})" aria-label="${esc(c.city)}"><circle r="20" class="pulse"/><circle r="7" class="dot"/>
+        <g class="pin-logo" transform="translate(0 -40)"><circle r="21"/><image href="assets/img/logos/${c.logos[0][0]}.png" x="-15" y="-15" width="30" height="30" preserveAspectRatio="xMidYMid meet"/></g>
+        <text y="27" class="city-name">${esc(c.city.split(",")[0].split(" & ")[0])}</text><text y="42" class="city-yrs">${esc(c.years)}</text></a>`; }).join("")}
+      <g id="hplane" class="plane" opacity="0"><circle r="14" class="plane-halo"/><path d="M-11 0 L9 -2 L13 0 L9 2 Z M-2 -1 L-6 -9 L-3 -9 L4 -1 Z M-2 1 L-6 9 L-3 9 L4 1 Z M-10 -1 L-13 -5 L-11 -5 L-7 -1 Z M-10 1 L-13 5 L-11 5 L-7 1 Z"/></g></svg>`;
+    side.innerHTML = C.map((c, i) => `<a class="hj" href="journey.html#${esc(c.id)}" data-i="${i}"><span class="hj-img">${c.photos && c.photos[0] ? `<img src="${esc(c.photos[0].src)}" alt="" loading="lazy">` : ""}</span><span class="hj-t"><span class="hj-y">${esc(c.years)}</span><b>${esc(c.title)}</b><span>${esc(c.city)}</span></span></a>`).join("");
+    const cities = [...el.querySelectorAll(".city")], cards = [...side.querySelectorAll(".hj")];
+    const mark = (i) => { cities.forEach((g, k) => g.classList.toggle("active", k === i)); cards.forEach((g, k) => g.classList.toggle("on", k === i)); };
+    [...cities, ...cards].forEach((n) => { n.addEventListener("mouseenter", () => { stop = true; mark(+n.dataset.i); }); n.addEventListener("focus", () => { stop = true; mark(+n.dataset.i); }); });
+    let stop = false, started = false;
+    mark(C.length - 1);
+    if (reduce) return;
+    const plane = el.querySelector("#hplane");
+    const fly = (mi, done) => {
+      const path = el.querySelector("#harc-" + mi), L = path.getTotalLength(), t0 = performance.now(), dur = 2600;
+      path.style.strokeDasharray = L; path.style.strokeDashoffset = L; plane.setAttribute("opacity", "1");
+      const step = (now) => { const k = Math.min((now - t0) / dur, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, d = e * L;
+        const p = path.getPointAtLength(d), q = path.getPointAtLength(Math.min(L, d + 1)), a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        plane.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${a})`); path.style.strokeDashoffset = L - d;
+        if (k < 1) requestAnimationFrame(step); else { plane.setAttribute("opacity", "0"); done(); } };
+      requestAnimationFrame(step);
+    };
+    const tour = () => { if (stop) return; mark(0); setTimeout(() => fly(0, () => { mark(1); setTimeout(() => fly(1, () => { mark(2); setTimeout(() => { if (!stop) tour(); }, 5000); }), 1400); }), 900); };
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver((en) => { if (en[0].isIntersecting && !started) { started = true; io.disconnect(); tour(); } }, { threshold: 0.4 }); io.observe(el); } else tour();
+  }
   function home() {
     pharaohPeek();
     const d = S.defense;
@@ -221,20 +252,22 @@
 
     /* --- research snapshot --- */
     $("#snap-research").textContent = "Machines act on the world through physical interaction. I study the physics of that interaction and build intelligence into the mechanics of the machine itself, so it interacts safely and efficiently while relying less on computation.";
-    $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="verb">${esc(t.verb)}</span>${glyph[t.icon || t.verb] || ""}<h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></a>`).join("");
+    $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img">${t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join("");
 
     /* --- teaching & mentoring snapshot --- */
     const TP = S.teachingPhilosophy, TS = S.teachingStatement;
     const sup = S.mission.supervision, withPaper = sup.filter((x) => x.paper.length).length;
     $("#snap-tp-title").textContent = TP.title;
-    $("#snap-tp").textContent = TP.mission ? `My mission: ${TP.mission.charAt(0).toLowerCase()}${TP.mission.slice(1)}` : "";
-    $("#snap-tp-chips").innerHTML = ["Understanding before application", "Friction in learning", "AI in the classroom", "Assessing understanding"].map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#snap-tp-vis").innerHTML = `<svg viewBox="0 0 520 132" aria-hidden="true" class="mini-fil">
+        <g><path d="M14 100H246" class="mf-ground"/><path d="${Array.from({ length: 19 }, (_, i) => `${i ? "L" : "M"}${18 + i * 12} ${92 + (i % 2 ? -4 : 4)}`).join(" ")}" class="mf-wave"/><rect x="70" y="50" width="96" height="30" rx="6" class="mf-block"/><path d="M178 65h46m-9-6 9 6-9 6" class="mf-arrow"/><text x="130" y="124" class="mf-t">AI removes this friction</text></g>
+        <g transform="translate(270 0)"><path d="${Array.from({ length: 19 }, (_, i) => `${i ? "L" : "M"}${18 + i * 12} ${i % 2 ? 92 : 102}`).join(" ")}" class="mf-teeth"/><rect x="70" y="58" width="96" height="30" rx="6" class="mf-block"/><path d="M178 73h22m-8-6 8 6-8 6" class="mf-arrow"/><path d="M86 52l-5-8M104 52l-3-9M122 52v-9" class="mf-eff"/><text x="130" y="124" class="mf-t">learning keeps this one</text></g></svg>`;
+    $("#snap-tp-icons").innerHTML = (TP.rethink || []).map((r) => `<li><span class="rt-ico">${ICO_T[r.title] || ""}</span>Rethink ${esc(r.title.toLowerCase())}</li>`).join("");
     $("#snap-ts-title").textContent = TS.title;
-    $("#snap-ts").textContent = "Like a farmer who cultivates seeds: the right dose of support, then the room and the time to grow.";
+    $("#snap-ts-vis").innerHTML = `<div class="mini-grow">${(TS.growth || []).map((g) => `<span class="mg"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 68H72" class="pl-soil"/>${PLANT[g.stage] || ""}</svg><b>${esc(g.title)}</b></span>`).join("")}</div>`;
     $("#snap-ts-stats").innerHTML = [[sup.length, "MSc theses supervised"], [withPaper, "led to publications"], [TS.designTeams || 0, "design teams coached"]].map(([n, l]) => `<span class="mst"><b>${n}</b>${esc(l)}</span>`).join("");
 
-    /* --- journey snapshot --- */
-    $("#chap3").innerHTML = S.chapters.map((c, i) => `<a class="ch3" href="journey.html#${esc(c.id)}"><span class="ch3-img">${c.photos && c.photos[0] ? `<img src="${esc(c.photos[0].src)}" alt="" loading="lazy">` : ""}</span><span class="ch3-body"><span class="ch3-y">${esc(c.years)}</span><span class="ch3-t">${esc(c.title)}</span><span class="ch3-c">${esc(c.city)}</span></span>${i < S.chapters.length - 1 ? '<span class="ch3-arrow" aria-hidden="true">→</span>' : ""}</a>`).join("");
+    /* --- journey snapshot: a compact, playable version of the journey map --- */
+    homeMap();
 
     /* --- science heroes carousel --- */
     $("#heroes-car").innerHTML = S.heroes.slice(0, 14).map((h) => `<a class="hero-card" href="studio.html#gallery"><span class="hc-img"><img src="${esc(h.src)}" alt="${esc(h.name || "")}" loading="lazy"></span><span class="hc-n">${esc(h.name || "")}</span><span class="hc-p">${esc(h.note || "")}</span></a>`).join("");

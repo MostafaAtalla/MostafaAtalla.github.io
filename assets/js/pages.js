@@ -163,6 +163,7 @@
     if (mv && T.growth) {
       const sup = (S.mission && S.mission.supervision) || [], withPaper = sup.filter((x) => x.paper.length).length;
       mv.innerHTML = `
+        <div class="mg-anim" data-labels="${esc(T.growth.map((g) => g.title).join("|"))}"></div>
         <div class="grow">${T.growth.map((g, i) => `<div class="gr"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 68H72" class="pl-soil"/>${PLANT[g.stage] || ""}</svg><span class="gr-n">${i + 1}</span><h4>${esc(g.title)}</h4><p>${esc(g.text)}</p></div>`).join('<span class="gr-arrow" aria-hidden="true">→</span>')}</div>
         <div class="mstats">
           <a class="ms" href="#orchestra"><span class="ms-n">${sup.length}</span><span class="ms-l">MSc theses supervised</span></a>
@@ -297,7 +298,7 @@
     /* --- research snapshot --- */
     $("#snap-research").textContent = "Machines act on the world through physical interaction. I study the physics of that interaction and build intelligence into the mechanics of the machine itself, so it interacts safely and efficiently while relying less on computation.";
     $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join("");
-    if (!document.querySelector(".pv-compact")) $("#pillars3").insertAdjacentHTML("beforebegin", pillarVenn(true));
+    if (!document.querySelector(".pm-anim")) $("#pillars3").insertAdjacentHTML("beforebegin", `<div class="pm-anim" data-compact></div>`);
 
     /* --- teaching & mentoring snapshot --- */
     const TP = S.teachingPhilosophy, TS = S.teachingStatement;
@@ -306,7 +307,7 @@
     $("#snap-tp-vis").innerHTML = `<p class="fs-lead">Lubricate the hub, keep the grip: AI should remove the friction of repetitive work, not the intellectual friction that moves a learner forward.</p>${frictionStory(true)}`;
     $("#snap-tp-icons").innerHTML = (TP.rethink || []).map((r) => `<li><span class="rt-ico">${ICO_T[r.title] || ""}</span>Rethink ${esc(r.title.toLowerCase())}</li>`).join("");
     $("#snap-ts-title").textContent = TS.title;
-    $("#snap-ts-vis").innerHTML = `<div class="mini-grow">${(TS.growth || []).map((g) => `<span class="mg"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 68H72" class="pl-soil"/>${PLANT[g.stage] || ""}</svg><b>${esc(g.title)}</b></span>`).join("")}</div>`;
+    $("#snap-ts-vis").innerHTML = `<p class="fs-lead">Like a farmer: water and nutrients when they are needed, in the right amount, then room and time to grow. Support tapers as independence grows.</p><div class="mg-anim" data-compact data-labels="${esc((TS.growth || []).map((g) => g.title).join("|"))}"></div>`;
     $("#snap-ts-stats").innerHTML = [[sup.length, "MSc theses supervised"], [withPaper, "led to publications"], [TS.designTeams || 0, "design teams coached"]].map(([n, l]) => `<span class="mst"><b>${n}</b>${esc(l)}</span>`).join("");
 
     /* --- journey snapshot: a compact, playable version of the journey map --- */
@@ -409,7 +410,7 @@
       <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div></article>`; };
     const [T1, T2, T3] = S.themes;
     $("#themes").classList.add("pl-linked");
-    $("#themes").innerHTML = `${pillarVenn(false)}<div class="pl-row3">${themeCard(T1)}${themeCard(T2)}${themeCard(T3)}</div>`;
+    $("#themes").innerHTML = `<div class="pm-anim"></div><div class="pl-row3">${themeCard(T1)}${themeCard(T2)}${themeCard(T3)}</div>`;
   }
 
   /* ================= TEACHING ================= */

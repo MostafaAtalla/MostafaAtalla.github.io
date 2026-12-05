@@ -137,9 +137,12 @@ def main():
     tpl = open(os.path.join(ROOT, "post.html")).read()
     for p in essays:
         slug = p["slug"]; out = f"{OUT}/post-{slug}.jpg"
-        img = p.get("shareImg") or p.get("img")
-        eyebrow = "News" if p.get("cat") == "news" else "Essay"
-        jobs.append((card_html(eyebrow, p["title"], p.get("summary", ""), [img] if img else ["assets/photos/portrait.jpg"], square=True), out))
+        if p.get("shareCard"):          # a hand-made card wins over the generated one
+            out = p["shareCard"]
+        else:
+            img = p.get("shareImg") or p.get("img")
+            eyebrow = "News" if p.get("cat") == "news" else "Essay"
+            jobs.append((card_html(eyebrow, p["title"], p.get("summary", ""), [img] if img else ["assets/photos/portrait.jpg"], square=True), out))
         page = f"post-{slug}.html"
         s = tpl.replace('<body data-page="post">', f'<body data-page="post" data-slug="{html.escape(slug)}">', 1)
         s = set_meta(s, out, p["title"], p.get("summary"), SITE + page)

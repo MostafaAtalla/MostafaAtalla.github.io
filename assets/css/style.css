@@ -3038,3 +3038,11 @@ html[data-theme="dark"] .bf-cta { color: #0F1720 !important; }
 .bf-main { flex: 1; justify-content: space-evenly; gap: 12px; }
 .li-bar { margin-top: 0; }
 @media (max-width: 860px) { #pillars3 { grid-template-columns: 1fr !important; } }
+
+/* browser-frame covers with live screenshots (as on the working group site) */
+.ws-body { position: relative; flex: 1; min-height: 0; display: flex; }
+.ws-body .ws-mock { flex: 1; }
+.ws-body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .5s; background: #fff; }
+.ws-body img.on { opacity: 1; }
+.im-cover { display: flex !important; align-items: center; justify-content: center; padding: 18px 0; }
+.im-cover .ws-shot { width: 78%; }

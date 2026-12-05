@@ -494,8 +494,17 @@
     cafe: '<svg viewBox="0 0 48 48"><path d="M8 18h26v12a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 30z"/><path d="M34 22h4a5 5 0 0 1 0 10h-4"/><path d="M16 6c-2 3 2 5 0 8M24 6c-2 3 2 5 0 8"/></svg>',
     earth: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg>'
   };
+  const hostOf = (u) => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/home\/?$/, "").replace(/\/$/, "")).slice(0, 46); } catch (e) { return "workshop page"; } };
+  const SHOT = (u) => `https://s.wordpress.com/mshots/v1/${encodeURIComponent(u)}?w=1000&h=750`;
+  const shotFrame = (o) => `<span class="ws-shot"><span class="ws-bar"><i></i><i></i><i></i><em>${o.url ? esc(hostOf(o.url)) : esc(o.venue || "")}</em></span><span class="ws-body">
+      <span class="ws-mock"><b>${esc(o.venue || "")}</b><strong>${esc(o.title)}</strong><span class="ws-lines"><i></i><i></i><i></i></span></span>
+      ${o.img ? `<img class="on" src="${esc(o.img)}" alt="" loading="lazy">` : o.url ? `<img alt="" loading="lazy" data-remote="${esc(SHOT(o.url))}">` : ""}</span></span>`;
+  const liveShots = (root) => root.querySelectorAll(".ws-shot img[data-remote]").forEach((img) => {
+    let tries = 0; const go = () => { img.src = img.dataset.remote + (tries ? "&t=" + tries : ""); };
+    img.addEventListener("load", () => { if (img.naturalWidth >= 500) img.classList.add("on"); else if (tries < 3) { tries++; setTimeout(go, 6000); } });
+    img.addEventListener("error", () => { if (tries < 3) { tries++; setTimeout(go, 6000); } }); go(); });
   const imCard = (j) => { const tag = j.url ? `a href="${esc(j.url)}" ${/^https?:/.test(j.url) ? 'target="_blank" rel="noopener"' : ""}` : "div";
-    return `<${tag} class="im-card">${j.img ? `<span class="im-img"><img src="${esc(j.img)}" alt="" loading="lazy"></span>` : `<span class="im-img im-art" style="background:${ART[j.art || 0]}"><span class="im-ico" aria-hidden="true">${IM_ICO[j.icon] || ""}</span></span>`}
+    return `<${tag} class="im-card">${j.img ? `<span class="im-img"><img src="${esc(j.img)}" alt="" loading="lazy"></span>` : `<span class="im-img im-art im-cover" style="background:${ART[j.art || 0]}">${shotFrame({ url: j.url, title: j.title, venue: j.venue || j.when })}</span>`}
       <span class="im-txt"><span class="im-when">${esc(j.when)}</span><span class="im-t">${esc(j.title)}</span><span class="im-d">${esc(j.text)}</span>${j.url ? `<span class="im-go">${/linkedin/.test(j.url) ? "Read the post ↗" : /^https?:/.test(j.url) ? "Open ↗" : "Open →"}</span>` : ""}</span></${j.url ? "a" : "div"}>`; };
 
   function mission() {
@@ -551,13 +560,13 @@
     $("#ws-album").innerHTML = I.workshops.map((w) => { const tag = w.url ? `a href="${esc(w.url)}" target="_blank" rel="noopener"` : "div";
       return `<${tag} class="ws-card"><span class="ws-cover" style="background:${ART[w.art || 0]}">
         <span class="ws-top"><span>${esc(w.city)} · ${w.year}</span>${w.badge ? `<span class="ws-badge">${esc(w.badge)}</span>` : ""}</span>
-        <span class="ws-shot"><span class="ws-bar"><i></i><i></i><i></i><em>${w.url ? esc(host(w.url)) : esc(w.venue.toLowerCase()) + " " + w.year}</em></span>
-          ${w.img ? `<img src="${esc(w.img)}" alt="" loading="lazy">` : `<span class="ws-mock"><b>${esc(w.venue)} ${w.year} workshop</b><strong>${esc(w.title)}</strong><span class="ws-lines"><i></i><i></i><i></i></span></span>`}</span>
+        ${shotFrame({ url: w.url, title: w.title, venue: `${w.venue} ${w.year} workshop`, img: w.img })}
         <span class="ws-venue">${esc(w.venue)}<small>${esc(w.venueLong || VL[w.venue] || "")}</small></span></span>
         <span class="ws-meta"><span class="ws-role">${esc(w.role)}</span><span class="ws-t">${esc(w.title)}</span><span class="ws-org">${w.org.map((n) => n === "M. A. Atalla" ? `<b>${esc(n)}</b>` : esc(n)).join(", ")}</span>${w.url ? `<span class="im-go">Workshop page ↗</span>` : ""}</span></${w.url ? "a" : "div"}>`; }).join("");
     const SV = S.service || [], grp = { "Leadership": SV.filter((x) => /Chair, IEEE RAS Working Group/i.test(x)), "Editorial and review": SV.filter((x) => /Editor|Reviewer/i.test(x)), "Examination": SV.filter((x) => /exam/i.test(x)), "Organising and chairing": SV.filter((x) => /Organising|Session chair/i.test(x)), "Representation": SV.filter((x) => /Board member|representative/i.test(x)) };
     $("#service-grid").innerHTML = Object.entries(grp).filter(([, v]) => v.length).map(([k, v]) => `<div class="sv"><h3>${esc(k)}</h3><ul>${v.flatMap((x) => x.split(/; (?=[a-z])/)).map((x) => `<li>${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join("")}</ul></div>`).join("");
     $("#engage").innerHTML = I.engagement.map(imCard).join("");
+    liveShots(document);
   }
 
   /* ================= JOURNEY ================= */

@@ -139,7 +139,7 @@
           <span class="brand-text"><span class="brand-name">${esc(S.person.name)}</span><span class="brand-tag">The Art of Science</span></span>
         </a>
         <nav class="nav" id="nav" aria-label="Main">
-          ${NAV.map((n) => `<a href="${n.href}" ${n.id === page || (page === "post" && n.id === "perspectives") ? 'aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
+          ${NAV.map((n) => `<a href="${n.href}" ${n.id === page || (page === "post" && n.id === (((S.posts || []).find((q) => q.slug === new URLSearchParams(location.search).get("p")) || {}).cat === "news" ? "news" : "perspectives")) ? 'aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
           <div class="nav-tools"><button type="button" id="m-search">${ICON.search}<span>Search</span></button><button type="button" id="m-theme"><span class="mt-ico"></span><span>Light / dark</span></button></div>
         </nav>
         <div class="tools">

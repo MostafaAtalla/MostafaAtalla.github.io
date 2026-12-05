@@ -139,7 +139,7 @@
           <span class="brand-text"><span class="brand-name">${esc(S.person.name)}</span><span class="brand-tag">The Art of Science</span></span>
         </a>
         <nav class="nav" id="nav" aria-label="Main">
-          ${NAV.map((n) => `<a href="${n.href}" ${n.id === page || (page === "post" && n.id === (((S.posts || []).find((q) => q.slug === new URLSearchParams(location.search).get("p")) || {}).cat === "news" ? "news" : "perspectives")) ? 'aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
+          ${NAV.map((n) => `<a href="${n.href}" ${n.id === page || (page === "post" && n.id === (((S.posts || []).find((q) => q.slug === (new URLSearchParams(location.search).get("p") || document.body.dataset.slug)) || {}).cat === "news" ? "news" : "perspectives")) ? 'aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
           <div class="nav-tools"><button type="button" id="m-search">${ICON.search}<span>Search</span></button><button type="button" id="m-theme"><span class="mt-ico"></span><span>Light / dark</span></button></div>
         </nav>
         <div class="tools">
@@ -227,7 +227,7 @@
   function paletteItems() {
     const items = [{ t: "Home", k: "Page", href: "index.html", s: "overture quote defense" }, ...NAV.map((n) => ({ t: n.label, k: "Page", href: n.href, s: n.desc }))];
     S.publications.forEach((p) => items.push({ t: p.title, k: p.type, href: `publications.html#${p.id}`, s: p.authors + " " + p.venue + " " + (p.hl || "") }));
-    S.posts.forEach((p) => items.push({ t: p.title, k: p.cat === "perspective" || p.type === "essay" ? "perspective" : "news", href: p.type === "essay" ? `post.html?p=${p.slug}` : (p.cat === "perspective" ? "perspectives.html" : "news.html"), s: p.summary }));
+    S.posts.forEach((p) => items.push({ t: p.title, k: p.cat === "perspective" || p.type === "essay" ? "perspective" : "news", href: p.type === "essay" ? (p.placeholder ? `post.html?p=${p.slug}` : `post-${p.slug}.html`) : (p.cat === "perspective" ? "perspectives.html" : "news.html"), s: p.summary }));
     S.awards.forEach((a) => items.push({ t: a.title, k: "award", href: "awards.html", s: a.org + " " + a.year }));
     S.albums.forEach((a) => items.push({ t: a.title, k: "album", href: `studio.html#${a.id}`, s: a.place }));
     S.series.forEach((sr) => sr.videos.forEach((v) => items.push({ t: v.title, k: "video", href: sr.group === "courses" ? "studio.html#courses" : "studio.html#talks", s: sr.name })));

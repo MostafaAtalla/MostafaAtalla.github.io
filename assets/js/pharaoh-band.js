@@ -6,7 +6,7 @@
    Enabled per post with  band: "pharaoh"  in data.js. */
 (function () {
   if (document.body.dataset.page !== "post") return;
-  const slug = new URLSearchParams(location.search).get("p");
+  const slug = new URLSearchParams(location.search).get("p") || document.body.dataset.slug;
   const S = window.SITE || {};
   const meta = (S.posts || []).find((p) => p.slug === slug);
   const HS = window.HeroStrings;

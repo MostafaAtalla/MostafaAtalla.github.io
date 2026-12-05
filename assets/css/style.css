@@ -2013,3 +2013,33 @@ html.a11y-calm .pharaoh.up .ph-face, html.a11y-calm .pharaoh .ph-link:hover .ph-
 @keyframes pb-float { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
 @media (max-width: 700px) { .pharaoh-band { right: -14%; height: min(200px, 45%); } .pharaoh-band .pb-bubble { font-size: 12px; padding: 6px 10px; right: 16%; } }
 html.a11y-calm .pharaoh-band, html.a11y-calm .pharaoh-band .pb-armR, html.a11y-calm .pharaoh-band .pb-notes i { animation: none; }
+
+/* Footer, tidy at every width: contact buttons in an even grid, links in
+   full rows (12 links: 2, 3, 4 or 6 per row), base line in two aligned parts. */
+.footer-contact { container-type: inline-size; }
+.site-footer .social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+@container (min-width: 520px) { .site-footer .social { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.site-footer .soc { justify-content: center; width: 100%; padding: 0 12px; }
+.soc:hover { transform: none; color: inherit; }
+@media (hover: hover) {
+  .soc:hover { transform: translateY(-2px); color: #fff; }
+}
+@media (hover: none) {
+  .soc.c-email:hover, .soc.c-linkedin:hover, .soc.c-youtube:hover, .soc.c-scholar:hover, .soc.c-cv:hover { background: transparent; border-color: var(--rule); }
+}
+.footer-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+@media (min-width: 600px) { .footer-nav ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .footer-nav ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .footer-nav ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.footer-nav li { min-width: 0; }
+.footer-nav a { display: inline-block; padding: 2px 0; }
+.footer-base { display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; flex-wrap: nowrap; }
+.footer-base .fb-copy { margin: 0; max-width: 70ch; line-height: 1.5; }
+.footer-base .fb-tools { display: flex; align-items: center; gap: 20px; flex-shrink: 0; white-space: nowrap; }
+.footer-base .a11y-foot-link { display: inline-block; margin: 0; padding: 0; color: var(--ink-2); font-size: .85rem; }
+@media (max-width: 760px) {
+  .footer-base { flex-direction: column; align-items: flex-start; }
+  .footer-base .fb-search { display: none; }
+}
+@media (hover: none) { .footer-base .fb-search { display: none; } }
+@media (max-width: 1024px) { .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }

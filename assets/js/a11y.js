@@ -115,7 +115,7 @@
     }
     // footer link too, so the options are reachable even if the header is collapsed
     const foot = document.querySelector(".site-footer");
-    if (foot && !foot.querySelector(".a11y-foot-link")) { const a = document.createElement("button"); a.type = "button"; a.className = "a11y-foot-link"; a.textContent = "Accessibility options"; a.addEventListener("click", open); (foot.querySelector(".wrap") || foot).appendChild(a); }
+    if (foot && !foot.querySelector(".a11y-foot-link")) { const a = document.createElement("button"); a.type = "button"; a.className = "a11y-foot-link"; a.textContent = "Accessibility options"; a.addEventListener("click", open); (foot.querySelector(".fb-tools") || foot.querySelector(".wrap") || foot).appendChild(a); }
     rulerOn(!!st.ruler);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();

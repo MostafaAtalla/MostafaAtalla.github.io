@@ -432,10 +432,17 @@
       parts.forEach((q) => { const els = cards.map((c) => c.querySelector(q)).filter(Boolean), h = Math.max(...els.map((e) => e.getBoundingClientRect().height)); els.forEach((e) => { e.style.minHeight = h + "px"; }); });
       const R = row.getBoundingClientRect(), [c1, c3, c2] = cards, b1 = c1.getBoundingClientRect(), b3 = c3.getBoundingClientRect(), b2 = c2.getBoundingClientRect();
       svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svg.setAttribute("width", R.width); svg.setAttribute("height", R.height);
-      const midY = (c) => { const r = c.querySelector(".pl-win").getBoundingClientRect(); return r.top - R.top + r.height / 2; };
-      const ya = midY(c1), y3 = midY(c3), arcs = [];
-      { const xa = b1.right - R.left + 4, xb = b3.left - R.left - 6; arcs.push(`M${xa} ${ya}Q${xb - 6} ${ya} ${xb} ${y3}`); }
-      { const xa = b2.left - R.left - 4, xb = b3.right - R.left + 6; arcs.push(`M${xa} ${midY(c2)}Q${xb + 6} ${midY(c2)} ${xb} ${y3}`); }
+      const L = (b) => ({ l: b.left - R.left, r: b.right - R.left, t: b.top - R.top, b: b.bottom - R.top });
+      const A = L(b1), C = L(b3), B = L(b2), arcs = [], k = 34;
+      const ym = (Math.max(A.t, C.t) + Math.min(A.b, C.b)) / 2;
+      // from Pillar I: over the top, straight across the middle, under the bottom
+      arcs.push(`M${A.r} ${A.t + k}Q${C.l + k} ${A.t + k} ${C.l + k} ${C.t - 3}`);
+      arcs.push(`M${A.r} ${ym}L${C.l - 3} ${ym}`);
+      arcs.push(`M${A.r - k} ${A.b}Q${A.r - k} ${C.b - k} ${C.l - 3} ${C.b - k}`);
+      // from Pillar II, mirrored
+      arcs.push(`M${B.l} ${B.t + k}Q${C.r - k} ${B.t + k} ${C.r - k} ${C.t - 3}`);
+      arcs.push(`M${B.l} ${ym}L${C.r + 3} ${ym}`);
+      arcs.push(`M${B.l + k} ${B.b}Q${B.l + k} ${C.b - k} ${C.r + 3} ${C.b - k}`);
       svg.insertAdjacentHTML("beforeend", arcs.map((d, k) => `<path class="pl-arc" style="animation-delay:${-k * 0.4}s" d="${d}" marker-end="url(#plHead)"/>`).join(""));
     };
     plLayout(); addEventListener("resize", plLayout); setTimeout(plLayout, 300); window.addEventListener("load", plLayout); document.fonts?.ready.then(plLayout);

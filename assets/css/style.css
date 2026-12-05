@@ -2508,3 +2508,19 @@ html.a11y-calm .bi-links path { animation: none; }
 .vc-link { display: inline-block; margin-top: 6px; font: 500 .88rem var(--body); color: var(--acc-teal); text-decoration: none; }
 .vc-link:hover { text-decoration: underline; }
 .k-outreach .kpill { background: var(--tide-soft); color: var(--acc-teal); }
+
+/* Email always on one line: the text shrinks to fit its box instead of wrapping */
+.cc-txt { container-type: inline-size; }
+.cc-s, .site-footer .copy-line > span, #c-email { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.c-email .cc-s { font-size: min(.9rem, 7.2cqi); overflow: hidden; text-overflow: ellipsis; }
+.site-footer .copy-line { flex-wrap: nowrap; container-type: inline-size; }
+.site-footer .copy-line > span { font-size: min(1em, 5.6cqi); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.site-footer .copy-line button { flex: none; }
+.contact-email { flex-wrap: wrap; container-type: inline-size; }
+#c-email { font-size: min(.95rem, 6.4cqi); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.contact-email .btn { flex: none; }
+@media (max-width: 420px) {
+  .contact-card { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; padding: 14px; }
+  .cc-ico { width: 44px; height: 44px; border-radius: 11px; }
+  .cc-ico svg, .contact-card .cc-ico svg { width: 22px; height: 22px; }
+}

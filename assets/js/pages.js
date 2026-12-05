@@ -90,6 +90,55 @@
   }
   // even rows for card grids: 4 or 3 across on wide screens, 2 on tablets, 1 on phones
   function cols(el, n) { if (el) el.style.setProperty("--cols", n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 2); el && el.classList.add("even-grid"); }
+  // ---- teaching & mentoring visuals ----
+  const PLANT = {
+    seed: '<ellipse cx="40" cy="62" rx="7" ry="4.5" class="pl-seed"/>',
+    sprout: '<path d="M40 66V48" class="pl-stem"/><path d="M40 52c-8 0-12-5-12-10 7 0 12 4 12 10zM40 50c7-1 11-6 11-11-7 0-11 5-11 11z" class="pl-leaf"/>',
+    plant: '<path d="M40 66V30" class="pl-stem"/><path d="M40 56c-10 0-15-6-15-12 9 0 15 5 15 12zM40 48c9-1 14-7 14-13-9 0-14 6-14 13zM40 38c-8 0-12-5-12-10 7 0 12 4 12 10zM40 34c7-1 11-5 11-10-7 0-11 4-11 10z" class="pl-leaf"/>',
+    tree: '<path d="M40 66V40M40 50l-8-7M40 46l8-8" class="pl-trunk"/><circle cx="40" cy="28" r="17" class="pl-crown"/><circle cx="27" cy="36" r="10" class="pl-crown"/><circle cx="53" cy="35" r="11" class="pl-crown"/>'
+  };
+  const ICO_T = {
+    Teaching: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg>',
+    Learning: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+    Assessment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8z"/><path d="M6 6H5v15h14V6h-1"/><path d="M9 14l2 2 4-5"/></svg>'
+  };
+  function teachingVisuals() {
+    const TP = S.teachingPhilosophy, T = S.teachingStatement;
+    const tv = $("#tp-visual");
+    if (tv && TP.friction) {
+      const wave = Array.from({ length: 22 }, (_, i) => `${i ? "L" : "M"}${20 + i * 12} ${96 + (i % 2 ? -4 : 4)}`).join(" ");
+      const teeth = Array.from({ length: 22 }, (_, i) => `${i ? "L" : "M"}${20 + i * 12} ${i % 2 ? 98 : 108}`).join(" ");
+      tv.innerHTML = `
+        <div class="tv-vm"><div><span class="tv-k">Vision</span><p>${esc(TP.vision)}</p></div><div><span class="tv-k">Mission</span><p>${esc(TP.mission)}</p></div></div>
+        <h3 class="tv-h">Friction in learning</h3>
+        <p class="tv-sub">My research engineers friction: lowering it where it gets in the way and keeping it where it does the work. Learning needs the same.</p>
+        <div class="fil">
+          <div class="fil-side fil-remove">
+            <svg viewBox="0 0 300 120" aria-hidden="true"><path d="M10 108H290" class="fil-ground"/><path d="${wave}" class="fil-wave"/><rect x="95" y="52" width="110" height="36" rx="6" class="fil-block"/><path d="M215 70h50m-10-7 10 7-10 7" class="fil-arrow"/></svg>
+            <span class="tv-k">Remove · with AI</span><h4>Unnecessary friction</h4>
+            <ul>${TP.friction.remove.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="fil-side fil-keep">
+            <svg viewBox="0 0 300 120" aria-hidden="true"><path d="${teeth}" class="fil-teeth"/><rect x="95" y="62" width="110" height="36" rx="6" class="fil-block"/><path d="M215 80h22m-8-6 8 6-8 6" class="fil-arrow"/><path d="M110 56l-6-8M130 56l-4-9M150 56v-9" class="fil-effort"/></svg>
+            <span class="tv-k">Keep · on purpose</span><h4>Productive friction</h4>
+            <ul>${TP.friction.keep.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+        </div>
+        <h3 class="tv-h">Rethinking three things at once</h3>
+        <div class="rethink">${TP.rethink.map((r) => `<div class="rt"><span class="rt-ico">${ICO_T[r.title] || ""}</span><h4>Rethink ${esc(r.title.toLowerCase())}</h4><ul>${r.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+    }
+    const mv = $("#ts-visual");
+    if (mv && T.growth) {
+      const sup = (S.mission && S.mission.supervision) || [], withPaper = sup.filter((x) => x.paper.length).length;
+      mv.innerHTML = `
+        <div class="grow">${T.growth.map((g, i) => `<div class="gr"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 68H72" class="pl-soil"/>${PLANT[g.stage] || ""}</svg><span class="gr-n">${i + 1}</span><h4>${esc(g.title)}</h4><p>${esc(g.text)}</p></div>`).join('<span class="gr-arrow" aria-hidden="true">→</span>')}</div>
+        <div class="mstats">
+          <a class="ms" href="#orchestra"><span class="ms-n">${sup.length}</span><span class="ms-l">MSc theses supervised</span></a>
+          <a class="ms" href="#orchestra"><span class="ms-n">${withPaper}</span><span class="ms-l">led to papers, abstracts or a patent</span></a>
+          <div class="ms"><span class="ms-n">${T.designTeams || 0}</span><span class="ms-l">student design teams coached</span></div>
+        </div>`;
+    }
+  }
   function teachingBits() {
     const TP = S.teachingPhilosophy;
     if (TP && $("#tp-title")) { $("#tp-title").textContent = TP.title; $("#tp-lead").textContent = TP.lead; cols($("#tp-practices"), TP.practices.length); $("#tp-practices").innerHTML = TP.practices.map((p) => `<div class="practice"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join(""); }
@@ -139,17 +188,49 @@
     if (d.youtubeId && String(d.youtubeId).trim()) {
       vf.innerHTML = `<button class="yt" data-id="${esc(String(d.youtubeId).trim())}" data-title="PhD defense" aria-label="Play the full defense">${ytThumb({ id: String(d.youtubeId).trim() })}<span class="play-disc">${ICON.play}</span></button>`;
       bindYT(vf);
-    }
-    $("#defense-cap").innerHTML = `<span>${esc(d.caption)}</span>`;
+      $("#watch-defense")?.addEventListener("click", (e) => { e.preventDefault(); vf.querySelector(".yt")?.click(); });
+    } else $("#watch-defense")?.remove();
+    $("#about-lead").textContent = S.bio[0];
     const [t1, t2] = String(d.thesis).split(":");
-    $("#thesis-title").innerHTML = t2 ? `<em>${esc(t1)}:</em>${esc(t2)}` : esc(d.thesis);
-    $("#promotors").textContent = "Promotors: Dr. ir. M. Wiertlewski, Dr. ir. A. Sakes and Prof. dr. ir. P. Breedveld";
-    $("#bio").innerHTML = S.bio.map((p) => `<p>${esc(p)}</p>`).join("");
-    statement(); researchLines(); teachingBits(); vm(); labPromo();
+    $("#thesis-title").innerHTML = `<span class="tv-k">PhD dissertation, TU Delft, 2026</span>${t2 ? `<em>${esc(t1)}:</em>${esc(t2)}` : esc(d.thesis)}`;
+    vm(); labPromo();
+
+    /* --- latest: one carousel of news and perspectives --- */
+    const byDate = (a, b) => String(b.date || b.year).localeCompare(String(a.date || a.year));
+    const latest = S.posts.filter((p) => !p.placeholder && (p.cat === "news" || p.cat === "perspective")).sort(byDate).slice(0, 10);
+    $("#latest-car").innerHTML = latest.map((p) => {
+      const href = p.type === "essay" ? `post-${p.slug}.html` : (p.url || "#");
+      const kind = p.cat === "perspective" ? "Perspective" : (NEWS_KIND[p.kind] || "News");
+      return `<a class="car-card" href="${esc(href)}" ${p.urn ? `data-li="${p.urn}"` : ""}>
+        <span class="cc-img">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : coverSVG(p.title, { alt: "" })}</span>
+        <span class="cc-body"><span class="cc-m"><span class="kpill k-${p.cat === "perspective" ? "perspective" : p.kind || "community"}">${esc(kind)}</span>${fmtDate(p.date)}</span><span class="cc-t">${esc(p.title)}</span></span></a>`;
+    }).join("");
+
+    /* --- research snapshot --- */
+    $("#snap-research").textContent = "Machines act on the world through physical interaction. I study the physics of that interaction and build intelligence into the mechanics of the machine itself, so it interacts safely and efficiently while relying less on computation.";
+    $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="verb">${esc(t.verb)}</span>${glyph[t.icon || t.verb] || ""}<h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></a>`).join("");
+
+    /* --- teaching & mentoring snapshot --- */
+    const TP = S.teachingPhilosophy, TS = S.teachingStatement;
     const sup = S.mission.supervision, withPaper = sup.filter((x) => x.paper.length).length;
-    $("#ts-stat-n").textContent = `${withPaper} of ${sup.length}`;
-    $("#ts-stat-l").textContent = "supervised MSc theses led to co-authored papers, abstracts or patents";
-    $("#ts-courses").innerHTML = S.teaching.map((c) => `<li>${esc(c.title)}<span>${esc(c.year)} · ${esc(c.sub)}</span></li>`).join("");
+    $("#snap-tp-title").textContent = TP.title;
+    $("#snap-tp").textContent = TP.mission ? `My mission: ${TP.mission.charAt(0).toLowerCase()}${TP.mission.slice(1)}` : "";
+    $("#snap-tp-chips").innerHTML = ["Understanding before application", "Friction in learning", "AI in the classroom", "Assessing understanding"].map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#snap-ts-title").textContent = TS.title;
+    $("#snap-ts").textContent = "Like a farmer who cultivates seeds: the right dose of support, then the room and the time to grow.";
+    $("#snap-ts-stats").innerHTML = [[sup.length, "MSc theses supervised"], [withPaper, "led to publications"], [TS.designTeams || 0, "design teams coached"]].map(([n, l]) => `<span class="mst"><b>${n}</b>${esc(l)}</span>`).join("");
+
+    /* --- journey snapshot --- */
+    $("#chap3").innerHTML = S.chapters.map((c, i) => `<a class="ch3" href="journey.html#${esc(c.id)}"><span class="ch3-img">${c.photos && c.photos[0] ? `<img src="${esc(c.photos[0].src)}" alt="" loading="lazy">` : ""}</span><span class="ch3-body"><span class="ch3-y">${esc(c.years)}</span><span class="ch3-t">${esc(c.title)}</span><span class="ch3-c">${esc(c.city)}</span></span>${i < S.chapters.length - 1 ? '<span class="ch3-arrow" aria-hidden="true">→</span>' : ""}</a>`).join("");
+
+    /* --- science heroes carousel --- */
+    $("#heroes-car").innerHTML = S.heroes.slice(0, 14).map((h) => `<a class="hero-card" href="studio.html#gallery"><span class="hc-img"><img src="${esc(h.src)}" alt="${esc(h.name || "")}" loading="lazy"></span><span class="hc-n">${esc(h.name || "")}</span><span class="hc-p">${esc(h.note || "")}</span></a>`).join("");
+
+    /* --- carousel arrows --- */
+    document.querySelectorAll(".hs .car-nav").forEach((nav) => {
+      const car = nav.closest(".wrap").querySelector(".carousel");
+      nav.addEventListener("click", (e) => { const b = e.target.closest(".car-btn"); if (!b || !car) return; car.scrollBy({ left: +b.dataset.dir * car.clientWidth * 0.85, behavior: "smooth" }); });
+    });
 
     /* --- dials: animated gauges with a breakdown on hover --- */
     const P = S.publications, cnt = (t) => P.filter((p) => p.type === t).length;
@@ -158,8 +239,7 @@
       { n: cnt("journal") + cnt("conference"), l: "Papers", sub: `${cnt("journal")} journal · ${cnt("conference")} conference`, href: "publications.html", c: "#7FB2F0", max: 20 },
       { n: cnt("patent"), l: "Patents", sub: "NL and US, granted", href: "publications.html#patent", c: "#5ED1C8", max: 4 },
       { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#FF8A65", max: 10 },
-      { n: sup.length, l: "MSc theses", sub: `${withPaper} led to publications`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 },
-      { n: S.series.reduce((a, s) => a + s.videos.length, 0), l: "Videos", sub: "talks and course sessions", href: "studio.html", c: "#F48FA8", max: 15 }
+      { n: sup.length, l: "MSc theses", sub: `${withPaper} led to publications`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 }
     ];
     const R = 52, C = 2 * Math.PI * R;
     $("#dials").innerHTML = dials.map((x) => `<a class="dial" href="${x.href}" style="--c:${x.c}">
@@ -177,28 +257,6 @@
       }), { threshold: 0.5 });
       document.querySelectorAll(".dial").forEach((d) => io.observe(d));
     }
-
-    /* --- latest: one tab per kind, so papers, awards, perspectives and news stay apart --- */
-    const byDate = (a, b) => String(b.date || b.year).localeCompare(String(a.date || a.year));
-    const pubImg = (p) => p.img || (p.video ? `https://i.ytimg.com/vi/${p.video}/maxresdefault.jpg` : "");
-    const groups = {
-      papers: { label: "Papers", icon: "paper", href: "publications.html", items: P.filter((p) => p.type !== "patent").slice(0, 3).map((p) => ({ t: p.title, m: `${p.year} · ${TYPE_LABEL[p.type]}`, d: p.hl, img: pubImg(p), href: `publications.html#${p.id}` })) },
-      awards: { label: "Awards", icon: "award", href: "awards.html", items: S.awards.filter((a) => a.photos).slice(0, 3).map((a) => ({ t: a.title, m: `${a.year} · ${a.org}`, d: a.work || "", img: a.photos[0], href: `awards.html#${encodeURIComponent(a.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}` })) },
-      perspectives: { label: "Perspectives", icon: "perspective", href: "perspectives.html", items: S.posts.filter((p) => p.cat === "perspective").sort(byDate).slice(0, 3).map((p) => ({ t: p.title, m: fmtDate(p.date), d: p.summary, img: p.img, li: p.urn })) },
-      news: { label: "News", icon: "news", href: "news.html", items: S.posts.filter((p) => p.cat === "news").sort(byDate).slice(0, 3).map((p) => ({ t: p.title, m: `${fmtDate(p.date)} · ${NEWS_KIND[p.kind] || "News"}`, d: p.summary, img: p.img, li: p.urn })) }
-    };
-    const tabs = $("#latest-tabs"), body = $("#latest-body");
-    tabs.innerHTML = Object.entries(groups).map(([k, g], i) => `<button role="tab" class="lt" data-k="${k}" aria-selected="${i === 0}">${ICONS[g.icon]}<span>${g.label}</span></button>`).join("");
-    const show = (k) => {
-      const g = groups[k];
-      tabs.querySelectorAll(".lt").forEach((b) => b.setAttribute("aria-selected", b.dataset.k === k));
-      body.innerHTML = `<div class="lt-items">${g.items.map((it) => `<a class="lt-item" href="${it.href || "#"}" ${it.li ? `data-li="${it.li}"` : ""}>
-          <span class="lt-img">${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : ""}</span>
-          <span class="lt-txt"><span class="lt-m">${esc(it.m)}</span><span class="lt-t">${esc(it.t)}</span>${it.d ? `<span class="lt-d">${esc(it.d)}</span>` : ""}</span></a>`).join("")}</div>
-        <a class="text-link" href="${g.href}">All ${g.label.toLowerCase()}</a>`;
-    };
-    tabs.addEventListener("click", (e) => { const b = e.target.closest(".lt"); if (b) show(b.dataset.k); });
-    show("papers");
 
     /* --- affiliation badges: flip to reveal the role --- */
     const AFF = [
@@ -248,7 +306,7 @@
 
   /* ================= TEACHING ================= */
   function teaching() {
-    teachingBits();
+    teachingBits(); teachingVisuals();
     $("#courses").innerHTML = S.teaching.map((t) => `<li><span class="y">${esc(t.year)}</span><div>${esc(t.title)}<div class="sub">${esc(t.sub)}</div></div></li>`).join("");
     $("#course-videos").innerHTML = S.series.filter((s) => s.group === "courses").flatMap((s) => s.videos).map(videoCard).join("");
     bindYT($("#course-videos"));
@@ -383,9 +441,11 @@
       start();
       $("#next-move")?.addEventListener("click", () => { $("#jr-map").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); setTimeout(() => show(i + 1, true), reduce ? 0 : 450); });
     }
-    show(0, false);
+    const want = C.findIndex((c) => c.id === location.hash.slice(1));
+    show(want > 0 ? want : 0, false);
+    if (want >= 0) setTimeout(() => $("#jr-map")?.scrollIntoView({ block: "center" }), 300);
     // first visit: play both moves once when the map comes into view
-    if (!reduce && "IntersectionObserver" in window) {
+    if (want < 0 && !reduce && "IntersectionObserver" in window) {
       const io = new IntersectionObserver((en) => { if (!en[0].isIntersecting) return; io.disconnect();
         setTimeout(() => show(1, true), 700); setTimeout(() => show(2, true), 700 + 2600 + 2200); }, { threshold: 0.6 });
       io.observe($("#jr-map"));

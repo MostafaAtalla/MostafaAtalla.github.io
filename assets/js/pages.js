@@ -229,7 +229,7 @@
     const M = S.mission;
     // Orchestra: supervised students as seats in a semicircle
     const st = M.supervision, withPaper = st.filter((s) => s.paper.length).length;
-    $("#orchestra-stat").textContent = `${withPaper} of ${st.length} supervised MSc theses led to co-authored publications.`;
+    $("#orchestra-stat").textContent = `${withPaper} of ${st.length} supervised MSc theses led to co-authored papers, manuscripts, abstracts or a patent.`;
     const W = 600, H = 300, cx = W / 2, cy = H - 30;
     const seats = st.map((s, i) => { const row = i % 2, a = Math.PI * (0.12 + 0.76 * (i / (st.length - 1))), R = row ? 175 : 230; return { s, x: cx - R * Math.cos(a), y: cy - R * Math.sin(a) }; });
     $("#orchestra-svg").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Supervised students">
@@ -326,7 +326,7 @@
     $("#snap-tp-icons").innerHTML = (TP.rethink || []).map((r) => `<li><span class="rt-ico">${ICO_T[r.title] || ""}</span>Rethink ${esc(r.title.toLowerCase())}</li>`).join("");
     $("#snap-ts-title").textContent = TS.title;
     $("#snap-ts-vis").innerHTML = `<p class="fs-lead">Like a farmer: water and nutrients when they are needed, in the right amount, then room and time to grow. Support tapers as independence grows.</p><div class="mg-anim" data-compact data-labels="${esc((TS.growth || []).map((g) => g.title).join("|"))}"></div>`;
-    $("#snap-ts-stats").innerHTML = [[sup.length, "MSc theses supervised"], [withPaper, "led to publications"], [TS.designTeams || 0, "design teams coached"]].map(([n, l]) => `<span class="mst"><b>${n}</b>${esc(l)}</span>`).join("");
+    $("#snap-ts-stats").innerHTML = [[sup.length, "MSc theses supervised"], [withPaper, "led to co-authored work"], [TS.designTeams || 0, "design teams coached"]].map(([n, l]) => `<span class="mst"><b>${n}</b>${esc(l)}</span>`).join("");
 
     /* --- journey snapshot: a compact, playable version of the journey map --- */
     homeMap();
@@ -347,7 +347,7 @@
       { n: cnt("journal") + cnt("conference"), l: "Papers", sub: `${cnt("journal")} journal · ${cnt("conference")} conference`, href: "publications.html", c: "#7FB2F0", max: 20 },
       { n: cnt("patent"), l: "Patents", sub: "NL and US, granted", href: "publications.html#patent", c: "#45B7AD", max: 4 },
       { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#F48FA8", max: 10 },
-      { n: sup.length, l: "MSc theses", sub: `${withPaper} led to publications`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 }
+      { n: sup.length, l: "MSc theses", sub: `${withPaper} led to co-authored work`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 }
     ];
     const R = 52, C = 2 * Math.PI * R;
     $("#dials").innerHTML = dials.map((x) => `<a class="dial" href="${x.href}" style="--c:${x.c}">

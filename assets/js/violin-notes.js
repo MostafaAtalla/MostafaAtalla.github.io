@@ -1,59 +1,78 @@
-/* Home page: notes rise from the cartoon violinist and drift, with some
-   randomness, up into the PhD defense video above. Paused when off screen,
-   with reduced motion, or with the calm accessibility option. */
+/* Home page: a stream of music flows from the violin's strings up into the
+   PhD defense video. Five coloured strands (the hero strings' colours) wave
+   along one curved path that leaves the violin to the right of the player
+   and rises to the video; the canvas sits behind the figure, so the stream
+   never crosses the character. A few notes ride the strands. The strands
+   swell with each bow stroke. Paused off screen and with reduced motion or
+   the calm option (then one still frame is drawn). */
 (function () {
   const sec = document.getElementById("about"), layer = document.getElementById("notes-layer");
-  const fig = sec && sec.querySelector(".violinist img"), video = document.getElementById("defense");
+  const fig = sec && sec.querySelector(".violinist"), video = document.getElementById("defense");
   if (!sec || !layer || !fig || !video) return;
-  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-calm");
-  const GLYPHS = ["♪", "♫", "♩", "♬", "♪", "♫"];
-  const COLORS = ["#FFC94D", "#F48FA8", "#B79CE0", "#7FB2F0", "#5ED1C8", "#E9C77B"];
-  const EMIT = { x: 0.55, y: 0.35 };      // where the bow meets the strings, as a fraction of the image
-  let notes = [], visible = false, raf = 0, next = 0, phrase = 0;
-  const rel = (el) => { const a = el.getBoundingClientRect(), s = sec.getBoundingClientRect(); return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height }; };
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  function spawn(now) {
+  const cv = document.createElement("canvas"); layer.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-calm");
+  const COLORS = ["#FFC94D", "#FF8A65", "#F48FA8", "#B79CE0", "#7FB2F0", "#5ED1C8"];
+  const EMIT = { x: 0.55, y: 0.36 };            // bow on the strings, as a fraction of the figure
+  const GLY = ["♪", "♫", "♪", "♬", "♩", "♫"];
+  let W = 0, H = 0, dpr = 1, visible = false, raf = 0;
+  function size() {
+    const r = layer.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  const rel = (el) => { const a = el.getBoundingClientRect(), s = layer.getBoundingClientRect(); return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height }; };
+  const bez = (p, t) => { const u = 1 - t; return { x: u*u*u*p[0].x + 3*u*u*t*p[1].x + 3*u*t*t*p[2].x + t*t*t*p[3].x, y: u*u*u*p[0].y + 3*u*u*t*p[1].y + 3*u*t*t*p[2].y + t*t*t*p[3].y }; };
+  function path() {
     const f = rel(fig), v = rel(video);
-    if (!f.w || !v.w) return;
-    const p0 = { x: f.x + f.w * EMIT.x + rnd(-f.w * 0.08, f.w * 0.08), y: f.y + f.h * EMIT.y + rnd(-f.h * 0.06, f.h * 0.06) };
-    const p3 = { x: v.x + v.w * rnd(0.12, 0.88), y: v.y + v.h * rnd(0.45, 0.95) };
-    const p1 = { x: p0.x + rnd(-120, 120), y: p0.y - rnd(60, 180) };
-    const p2 = { x: p3.x + rnd(-160, 160), y: p3.y + rnd(60, 200) };
-    const el = document.createElement("span");
-    el.className = "fly-note"; el.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0];
-    el.style.color = COLORS[(Math.random() * COLORS.length) | 0];
-    el.style.fontSize = `${rnd(16, 30) | 0}px`;
-    layer.appendChild(el);
-    notes.push({ el, p0, p1, p2, p3, t0: now, dur: rnd(3600, 6200), wob: rnd(6, 16), ph: rnd(0, 6.28), spin: rnd(-0.6, 0.6) });
-    if (notes.length > 34) notes.shift().el.remove();
+    if (!f.w || !v.w) return null;
+    const p0 = { x: f.x + f.w * EMIT.x, y: f.y + f.h * EMIT.y };
+    const p3 = { x: v.x + v.w * 0.6, y: v.y + v.h * 0.8 };
+    const p1 = { x: f.x + f.w * 0.95, y: f.y - f.h * 0.05 };       // out to the right, clear of the head
+    const p2 = { x: p3.x + (p0.x - p3.x) * 0.25 + v.w * 0.12, y: Math.max(v.y + v.h + 40, (p3.y + p1.y) / 2) };
+    return [p0, p1, p2, p3];
   }
-  const bez = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
-  function tick(now) {
-    raf = 0;
-    if (!visible || reduce()) return;
-    if (now > next) {
-      spawn(now);
-      // phrases: quick runs of notes, then a breath
-      if (--phrase > 0) next = now + rnd(160, 320);
-      else { phrase = (rnd(3, 7)) | 0; next = now + rnd(700, 1500); }
+  function frame(now) {
+    ctx.clearRect(0, 0, W, H);
+    const P = path(); if (!P) return;
+    const N = 140, pts = [], nor = [];
+    for (let i = 0; i <= N; i++) pts.push(bez(P, i / N));
+    for (let i = 0; i <= N; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; nor.push({ x: -dy / L, y: dx / L }); }
+    const t = now / 1000, bow = 0.75 + 0.25 * Math.sin(t * Math.PI / 1.2);   // swells with the bow stroke
+    const fade = (s) => Math.min(1, s / 0.1) * Math.min(1, (1 - s) / 0.25);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (let k = 0; k < 5; k++) {
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const s = i / N, spread = (2 + 26 * s) * (k - 2) / 2, amp = (2 + 12 * Math.sin(Math.PI * Math.min(1, s * 1.15))) * bow;
+        const off = spread + amp * Math.sin(s * 22 - t * 3.2 + k * 0.9);
+        const x = pts[i].x + nor[i].x * off, y = pts[i].y + nor[i].y * off;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      const g = ctx.createLinearGradient(P[0].x, P[0].y, P[3].x, P[3].y), c = COLORS[k];
+      g.addColorStop(0, c + "00"); g.addColorStop(0.1, c + "E6"); g.addColorStop(0.72, c + "CC"); g.addColorStop(1, c + "00");
+      ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.shadowColor = c; ctx.shadowBlur = 8; ctx.stroke();
     }
-    notes = notes.filter((n) => {
-      const t = (now - n.t0) / n.dur;
-      if (t >= 1) { n.el.remove(); return false; }
-      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const x = bez(n.p0.x, n.p1.x, n.p2.x, n.p3.x, e) + Math.sin(n.ph + t * 9) * n.wob;
-      const y = bez(n.p0.y, n.p1.y, n.p2.y, n.p3.y, e);
-      const o = t < 0.12 ? t / 0.12 : t > 0.72 ? Math.max(0, (1 - t) / 0.28) : 1;
-      n.el.style.transform = `translate(${x}px, ${y}px) rotate(${Math.sin(n.ph + t * 5) * 18 + n.spin * t * 60}deg) scale(${0.7 + 0.5 * Math.sin(Math.PI * t)})`;
-      n.el.style.opacity = o.toFixed(3);
-      return true;
-    });
-    raf = requestAnimationFrame(tick);
+    ctx.shadowBlur = 0;
+    // notes riding the stream
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (let n = 0; n < 6; n++) {
+      const s = ((t / 7 + n / 6) % 1), i = Math.round(s * N), k = n % 5;
+      const spread = (2 + 26 * s) * (k - 2) / 2, amp = (2 + 12 * Math.sin(Math.PI * Math.min(1, s * 1.15))) * bow;
+      const off = spread + amp * Math.sin(s * 22 - t * 3.2 + k * 0.9);
+      const x = pts[i].x + nor[i].x * off, y = pts[i].y + nor[i].y * off - 10;
+      ctx.globalAlpha = fade(s) * 0.95; ctx.fillStyle = COLORS[k];
+      ctx.font = `${14 + 8 * Math.sin(Math.PI * s)}px "Segoe UI Symbol","Apple Symbols","Noto Music","DejaVu Sans",serif`;
+      ctx.fillText(GLY[n], x, y);
+    }
+    ctx.globalAlpha = 1;
   }
-  const start = () => { if (!raf && visible && !reduce()) raf = requestAnimationFrame(tick); };
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) start(); }, { threshold: 0.15 }).observe(sec);
-  } else { visible = true; start(); }
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
-  new MutationObserver(() => { if (reduce()) { notes.forEach((n) => n.el.remove()); notes = []; } else start(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  function loop(now) { raf = 0; if (!visible) return; frame(now); if (!calm()) raf = requestAnimationFrame(loop); }
+  const start = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
+  size();
+  window.addEventListener("resize", () => { size(); start(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) start(); }, { threshold: 0.05 }).observe(sec);
+  else { visible = true; start(); }
+  const img = fig.querySelector("img"); if (img && !img.complete) img.addEventListener("load", () => { size(); start(); });
+  new MutationObserver(start).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 })();

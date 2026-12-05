@@ -2415,3 +2415,10 @@ section.lab-band .btn.lab-enter { background: #0B6662 !important; border-color: 
 .bi-br ul { margin: 4px 0 0; padding-left: 16px; display: grid; gap: 4px; color: var(--ink-2); font-size: .9rem; }
 @media (max-width: 980px) { .bi-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bi-fork { width: 50%; } .bi-fork::after { display: none; } }
 @media (max-width: 560px) { .bi-branches { grid-template-columns: 1fr; } .bi-fork { width: 2px; border: 0; background: var(--acc-teal); height: 26px; margin-top: 0; } .bi-fork::before { display: none; } }
+/* violin stream sits behind the figure, above the video */
+.hs-about .notes-layer { z-index: 2; }
+.hs-about .notes-layer canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.hs-about .about-video { position: relative; z-index: 1; }
+.hs-about .about-grid { position: relative; z-index: 3; }
+.hs-about .about-text { position: relative; z-index: 3; }
+.hs-about .violinist { z-index: 4; }

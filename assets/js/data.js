@@ -169,7 +169,7 @@ window.SITE = {
     "practices": [
       {
         "title": "Scientific independence",
-        "text": "Students learn to formulate research questions, challenge established ideas and own their decisions. Nine MSc students have worked with me on open questions; six became co-authors, and I have coached student design teams, one of them on a vibration-isolating cup for people with Parkinson's disease."
+        "text": "Students learn to formulate research questions, challenge established ideas and own their decisions. Nine MSc students have worked with me on open questions; seven became co-authors, and I have coached student design teams, one of them on a vibration-isolating cup for people with Parkinson's disease."
       },
       {
         "title": "No one size fits all",

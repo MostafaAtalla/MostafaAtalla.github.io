@@ -368,7 +368,7 @@
 
     /* --- affiliation badges: flip to reveal the role --- */
     const AFF = [
-      ["tudelft", "TU Delft", "PhD 2020–2026 · Postdoc, BITE group"],
+      ["tudelft", "TU Delft", "PhD 2020–2026 · Postdoc"],
       ["utwente", "University of Twente", "Postdoc, RaM group, 2024–2026"],
       ["philips", "Philips Research", "Research intern, Cambridge MA, 2019 and 2020"],
       ["wpi", "Worcester Polytechnic Institute", "MSc Robotics Engineering, COMET Lab"],

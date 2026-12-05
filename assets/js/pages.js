@@ -8,7 +8,10 @@
   const meName = (s) => esc(s).replace(/M\. A\. Atalla/g, "<b>M. A. Atalla</b>");
   const TYPE_LABEL = { journal: "Journal", conference: "Conference", abstract: "Abstract", patent: "Patent", thesis: "Dissertation" };
 
+  /* Sharp local posters for videos whose YouTube thumbnail is too soft */
+  const YT_POSTER = { pBPTiyE4l84: "assets/img/video/defense" };
   function ytThumb(v, label) {
+    if (v.id && YT_POSTER[v.id]) { const b = YT_POSTER[v.id]; return `<img src="${b}-1600.webp" srcset="${b}-1600.webp 1600w, ${b}-2560.webp 2560w" sizes="(max-width: 900px) 100vw, 1280px" alt="" loading="lazy">`; }
     return v.id
       ? `<img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.src=this.src.replace('maxresdefault','hqdefault')" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">`
       : coverSVG(v.title, { cls: "bg", label: "", alt: "" });
@@ -682,7 +685,7 @@
     $("#pub-q").addEventListener("input", (e) => { state.q = e.target.value.toLowerCase(); render(); });
     const cite = (p) => `${p.authors}, "${p.title}," ${p.venue}, ${p.year}.${p.doi ? " doi:" + p.doi : ""}`;
     const media = (p) => p.img ? `<img src="${esc(p.img)}" alt="Figure from ${esc(p.title)}" loading="lazy">`
-      : p.video ? `<img src="https://i.ytimg.com/vi/${esc(p.video)}/maxresdefault.jpg" alt="" loading="lazy">`
+      : p.video ? (YT_POSTER[p.video] ? `<img src="${YT_POSTER[p.video]}-1600.webp" alt="" loading="lazy">` : `<img src="https://i.ytimg.com/vi/${esc(p.video)}/maxresdefault.jpg" alt="" loading="lazy">`)
       : `<span class="pub-ph">${esc(TYPE_LABEL[p.type])}<b>${p.year}</b></span>`;
     function render() {
       const list = S.publications.filter((p) => (state.type === "all" || p.type === state.type) && (!state.q || (p.title + p.authors + p.venue + p.year + (p.hl || "")).toLowerCase().includes(state.q)));

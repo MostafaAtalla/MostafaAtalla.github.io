@@ -389,7 +389,7 @@
     researchLines();
     $("#rs-lead")?.insertAdjacentHTML("beforebegin", `<div class="interests">${(S.researchInterests || []).map((x) => `<span class="int">${esc(x)}</span>`).join("")}</div>`);
     $("#themes").innerHTML = S.themes.map((t) => { const ps = t.pubs.map((id) => pubById[id]).filter(Boolean); return `<div class="theme">
-      ${t.img ? `<span class="th-img"><img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}"><span class="verb">${esc(t.verb)}</span></span>` : `<span class="verb">${esc(t.verb)}</span>${glyph[t.icon || t.verb] || ""}`}
+      ${t.fig ? `<figure class="th-fig"><span class="th-figbox"><img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy"></span><span class="verb">${esc(t.verb)}</span>${t.figCap ? `<figcaption>${esc(t.figCap)}</figcaption>` : ""}</figure>` : t.img ? `<span class="th-img"><img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}"><span class="verb">${esc(t.verb)}</span></span>` : `<span class="verb">${esc(t.verb)}</span>${glyph[t.icon || t.verb] || ""}`}
       <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${t.next ? `<p class="theme-next"><b>Next</b> ${esc(t.next)}</p>` : ""}
       <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div>`; }).join("");
   }

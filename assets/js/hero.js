@@ -93,6 +93,8 @@
   const N = 160, GLYPHS = ["♪", "♫", "♩", "♬", "♪", "♫"];
   let W = 0, H = 0, strings = [], notes = [], pointer = null, last = null, sound = false;
   let audio = null, bus = null, voices = 0;
+  const userCbs = [];
+  const userPlayed = () => userCbs.forEach((f) => { try { f(); } catch (e) {} });
 
   function gap() { return W < 700 ? 15 : 20; }
   function baseY(i) { return H - (STR.length - 1) * gap() - (W < 700 ? 34 : 46) + i * gap(); }
@@ -150,6 +152,7 @@
         if ((last.y - by) * (pointer.y - by) < 0 || (last.y !== by && pointer.y === by)) {
           const t = (by - last.y) / (dy || 1e-6);
           pluckAt(li, last.x + dx * t, Math.sign(dy) || 1, 2 + speed * 0.28);
+          userPlayed();
         }
       });
     }
@@ -245,13 +248,13 @@
     if (e.target.closest("a,button")) return;
     const p = pos(e); let best = 0, bd = Infinity;
     STR.forEach((_, i) => { const d = Math.abs(baseY(i) - p.y); if (d < bd) { bd = d; best = i; } });
-    if (bd < 40) pluckAt(best, p.x, p.y < baseY(best) ? -1 : 1, 9);
+    if (bd < 40) { pluckAt(best, p.x, p.y < baseY(best) ? -1 : 1, 9); userPlayed(); }
     pointer = p; last = { ...p };
   });
 
   const sbtn = document.getElementById("sound-btn");
   if (sbtn) sbtn.addEventListener("click", () => {
-    sound = !sound; sbtn.setAttribute("aria-pressed", sound);
+    sound = !sound; sbtn.setAttribute("aria-pressed", sound); if (sound) userPlayed();
     sbtn.classList.remove("try-me");
     sbtn.innerHTML = sound ? "♪ Strings on: sweep across them" : "♪ Try me: play the strings";
     if (sound) STR.forEach((_, i) => setTimeout(() => pluckAt(i, W * (0.3 + i * 0.08), 1, 8), i * 160));
@@ -259,6 +262,13 @@
 
   resize();
   window.addEventListener("resize", resize);
+  // Small API so other scripts (the pharaoh on one essay) can play the strings.
+  window.HeroStrings = {
+    pluck: (li, x, strength) => pluckAt(li, x, 1, strength || 7),
+    baseY, count: STR.length, canvas, hero, reduce,
+    get W() { return W; }, get H() { return H; },
+    onUser: (f) => userCbs.push(f)
+  };
   if (reduce) { draw(); return; }
   // an opening strum so the strings are visibly alive on load
   setTimeout(() => STR.forEach((_, i) => setTimeout(() => pluckAt(i, W * (0.62 + i * 0.04), 1, 7), i * 90)), 700);

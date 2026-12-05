@@ -1992,3 +1992,25 @@ html.a11y-links main a:not(.btn):not(.lab-cta), html.a11y-links .site-footer a {
 html.a11y-calm .pharaoh, html.a11y-calm .pharaoh .ph-bubble { transition: none; }
 html.a11y-calm .pharaoh.up .ph-face, html.a11y-calm .pharaoh .ph-link:hover .ph-face { animation: none; }
 @media print { .pharaoh { display: none; } }
+
+/* Pharaoh band on the "4,500 years" essay: he plays the hero strings */
+.pharaoh-band { position: absolute; z-index: 1; right: 7%; bottom: 0; height: min(390px, 78%); aspect-ratio: 220 / 300; pointer-events: none; }
+.pharaoh-band svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 22px rgba(0,0,0,.45)); }
+.pharaoh-band .pb-arm { transform-box: view-box; transform-origin: 80px 196px; transition: transform .15s ease-out; }
+.pharaoh-band .pb-head { transform-box: view-box; transform-origin: 120px 170px; transition: transform .5s ease; }
+.pharaoh-band.playing svg { animation: pb-sway 1.72s ease-in-out infinite; transform-origin: 50% 100%; }
+.pharaoh-band.playing .pb-head { animation: pb-nod .86s ease-in-out infinite; }
+.pharaoh-band.listening .pb-head { transform: rotate(7deg); }
+.pharaoh-band.playing .pb-ear, .pharaoh-band.playing .pb-eyes-listen, .pharaoh-band.playing .pb-mouth-listen, .pharaoh-band.playing .pb-blush,
+.pharaoh-band.still .pb-ear, .pharaoh-band.still .pb-eyes-listen, .pharaoh-band.still .pb-mouth-listen, .pharaoh-band.still .pb-blush,
+.pharaoh-band.listening .pb-hip, .pharaoh-band.listening .pb-eyes-play, .pharaoh-band.listening .pb-mouth-play { display: none; }
+.pharaoh-band .pb-notes { position: absolute; left: 76%; top: 24%; display: flex; gap: 6px; font: 400 22px/1 var(--display); color: #FFC94D; opacity: 0; }
+.pharaoh-band.listening .pb-notes { opacity: 1; }
+.pharaoh-band.listening .pb-notes i { font-style: normal; display: inline-block; animation: pb-float 1.8s ease-in-out infinite; }
+.pharaoh-band.listening .pb-notes i:nth-child(2) { animation-delay: .4s; color: #5ED1C8; }
+.pharaoh-band.listening .pb-notes i:nth-child(3) { animation-delay: .8s; color: #FF8A65; }
+@keyframes pb-sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes pb-nod { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(1px); } }
+@keyframes pb-float { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+@media (max-width: 700px) { .pharaoh-band { right: 2%; height: min(250px, 60%); } }
+html.a11y-calm .pharaoh-band svg, html.a11y-calm .pharaoh-band .pb-head, html.a11y-calm .pharaoh-band .pb-notes i { animation: none; }

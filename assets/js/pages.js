@@ -88,13 +88,15 @@
       else if ($("#rs-body")) { $("#rs-body").textContent = body[0]; $("#rs-body").insertAdjacentHTML("afterend", body.slice(1).map((t) => `<p class="sec-body">${esc(t)}</p>`).join("") + q); } }
     if ($("#rs-principles")) $("#rs-principles").innerHTML = R.principles.map((p) => `<li><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join("");
   }
+  // even rows for card grids: 4 or 3 across on wide screens, 2 on tablets, 1 on phones
+  function cols(el, n) { if (el) el.style.setProperty("--cols", n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 2); el && el.classList.add("even-grid"); }
   function teachingBits() {
     const TP = S.teachingPhilosophy;
-    if (TP && $("#tp-title")) { $("#tp-title").textContent = TP.title; $("#tp-lead").textContent = TP.lead; $("#tp-practices").innerHTML = TP.practices.map((p) => `<div class="practice"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join(""); }
+    if (TP && $("#tp-title")) { $("#tp-title").textContent = TP.title; $("#tp-lead").textContent = TP.lead; cols($("#tp-practices"), TP.practices.length); $("#tp-practices").innerHTML = TP.practices.map((p) => `<div class="practice"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join(""); }
     const T = S.teachingStatement;
     if ($("#ts-title")) $("#ts-title").textContent = T.title;
     if ($("#ts-lead")) $("#ts-lead").textContent = T.lead;
-    if ($("#ts-practices")) $("#ts-practices").innerHTML = T.practices.map((p) => `<div class="practice"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join("");
+    if ($("#ts-practices")) cols($("#ts-practices"), T.practices.length), $("#ts-practices").innerHTML = T.practices.map((p) => `<div class="practice"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join("");
   }
   function vm() {
     const V = S.vision, el = $("#vm"); if (!el) return;
@@ -240,7 +242,7 @@
     researchLines();
     $("#rs-lead")?.insertAdjacentHTML("beforebegin", `<div class="interests">${(S.researchInterests || []).map((x) => `<span class="int">${esc(x)}</span>`).join("")}</div>`);
     $("#themes").innerHTML = S.themes.map((t) => `<div class="theme">
-      <span class="verb">${esc(t.verb)}</span>${glyph[t.verb] || ""}<h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>
+      <span class="verb">${esc(t.verb)}</span>${glyph[t.icon || t.verb] || ""}<h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${t.next ? `<p class="theme-next"><b>Next</b> ${esc(t.next)}</p>` : ""}
       <ul>${t.pubs.map((id) => pubById[id]).filter(Boolean).map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></div>`).join("");
   }
 

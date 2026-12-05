@@ -74,15 +74,15 @@ window.SITE = {
      Drafts written from your CV. Rewrite them in your own words.  */
   researchInterests: ["Physical intelligence", "Safe physical interaction", "Interfacial mechanics and tribology", "Active friction control", "Nonlinear mechanics and adaptive structures", "Medical and surgical robotics", "Robotic locomotion", "Robotic manipulation", "Soft and continuum robots", "Bio-inspired design"],
   researchStatement: {
-    title: "Physical intelligence for safe and functional mechanical interaction",
-    lead: "A robot or an instrument acts on its environment through contact, and the mechanics of that contact, friction, the distribution of normal load and local stiffness, decide both whether the interaction does its job and whether it remains safe. The two requirements pull in opposite directions: the friction that lets a device grip or propel is the friction that loads the surface it touches, and the stiffness that transmits force along a body is the stiffness that concentrates it at the contact. Softness alone does not resolve this conflict; it trades function for compliance, without defining what safe means.",
-    body: [
-      "My research addresses this conflict in the mechanics itself, by building physical intelligence into the body of the device: the capacity of its surfaces and structure to respond to interaction through their mechanics, locally and at the instant the load appears. Examples from my work include friction modulated on demand by ultrasonic squeeze films, friction anisotropy encoded by motion to generate locomotion, and electroadhesion that lets one device grip where it must and slide where it should. Medical instruments in biological lumens are the most demanding testbed, because tissue is fragile, variable and viscoelastic, and failure has clinical consequences; the same principles govern robotic locomotion and extend to manipulation.",
-      "I believe the next wave of intelligence in robotics will reduce the load on the brain through embodied physical intelligence. Artificial intelligence gives robots powerful perception, planning and reasoning, but contact loads arise along the entire body, often far from where sensors and actuators sit, and it is the embodied mechanics that ultimately determine how safely and effectively a robot interacts with its environment. A body that is safe by design, and that filters disturbances and interaction uncertainties locally, reduces the sensing and control burden on AI, leaving the brain free for high-level decisions rather than micromanaging the physics."
+    "title": "Embedding intelligence into physical interaction",
+    "lead": "As the machine intelligence revolution extends into the physical world, I believe one of our grand challenges as scientists and engineers is to enable machines to operate intelligently without a proportional increase in their reliance on computational resources. Addressing this challenge requires embedding intelligence not only in the brains of machines but also in their bodies, reserving computational resources for the functions that need them most.",
+    "body": [
+      "Physical interaction is at the core of this ambition: it is through these interactions that machines act on, adapt to and exploit their environments to achieve desired functions. My long-term vision is to enable computation-efficient and, where possible, computation-free physical interaction by embedding autonomy into the mechanical design of physical systems, contributing to safer, more adaptive and more resource-efficient machines.",
+      "To pursue this vision, I study the physics of physical interactions and how they can be engineered to serve different functional needs. Drawing on tribology, contact mechanics and nonlinear mechanics, I approach research through a reciprocal relationship between fundamental science and engineering applications: practical engineering challenges inspire questions about physical phenomena that are not yet fully understood, while answering these questions informs new designs and technologies. The work rests on three complementary pillars: intelligent interfaces, intelligent system mechanics, and the co-engineering of the two."
     ],
-    quote: "The smartest robot is not the one that thinks the most. It is the one that needs to think the least.",
-    quoteBy: "Mostafa A. Atalla",
-    quoteSource: "Invited talk “The Body Thinks Too: Physical Intelligence for Medical Robotics in the Age of AI”, ORSI Innotech Surgical AI & Telesurgery Days 2026, Ghent",
+    "quote": "The smartest robot is not the one that thinks the most. It is the one that needs to think the least.",
+    "quoteBy": "Mostafa A. Atalla",
+    "quoteSource": "Invited talk “The Body Thinks Too: Physical Intelligence for Medical Robotics in the Age of AI”, ORSI Innotech Surgical AI & Telesurgery Days 2026, Ghent",
     principles: [
       { title: "Physics first", text: "Every project starts with the mechanism behind the interaction, understood and modelled before any device is designed. Squeeze-film levitation in liquid came before the first lubricated catheter." },
       { title: "Design is the art", text: "Nature and imagination supply the form that puts the mechanism to work: an ovipositor, an inchworm, a vibrating asymmetric body." },
@@ -92,7 +92,8 @@ window.SITE = {
   },
   researchLines: {
     title: "A continuous synergy between fundamental and applied research",
-    lead: "Applications inspire fundamental research questions in physics and mechanics. We tackle those questions with the techniques of physics and mechanics to uncover new physical principles, and once uncovered, those principles inform new designs and technologies that fulfil the needs of the application. The new technologies raise new questions, and the cycle goes back and forth. My research lines therefore rest on two pillars, fundamental and applied, and inside each lie the specific methods and applications I explore.",
+    lead: "Practical engineering challenges inspire questions about physical phenomena that are not yet fully understood. I tackle those questions with the tools of tribology, contact mechanics and nonlinear mechanics, and answering them informs new designs and technologies, which in turn raise new questions. My research therefore rests on two sides of one cycle, fundamental and applied, each holding the specific methods and applications I explore.",
+
     toFundamental: "Applications inspire questions",
     toApplied: "Principles inform designs",
     pillars: [
@@ -101,41 +102,74 @@ window.SITE = {
         groups: [
           { label: "Medical instruments", items: ["Variable-friction catheters", "Actively lubricated instrument sheaths", "Self-propelling capsule robots for colonoscopy", "Safe-by-design endoluminal instruments"] },
           { label: "Locomotion", items: ["Vibrating asymmetric soft robots", "Pipeline and sliding robots"] },
-          { label: "Manipulation", items: ["Switchable friction and electroadhesion for grasping"] }
+          { label: "Manipulation", items: ["Switchable friction and electroadhesion for grasping"] },
+          { label: "Further fields", items: ["Human–robot interaction", "Smart manufacturing and industrial lubrication"] }
         ] },
       { key: "Fundamental", title: "Physics and mechanics of contact",
         text: "The physical questions that applications raise, studied in their own right.",
         groups: [
-          { label: "Questions", items: ["Squeeze-film levitation and ultrasonic friction modulation", "Friction anisotropy and stick-slip in locomotion", "Electroadhesion on non-planar structures", "Rolling contact of soft bodies"] },
-          { label: "Techniques", items: ["Analytical and numerical modelling", "Tribological characterisation", "Controlled bench and ex-vivo experiments"] }
+          { label: "Questions", items: ["Squeeze-film levitation and ultrasonic friction modulation", "Friction anisotropy and stick-slip in locomotion", "Electroadhesion on non-planar structures", "Rolling contact of soft bodies",
+            "Motion-encoded interaction and self-adapting structures"] },
+          { label: "Techniques", items: ["Tribology, contact mechanics and nonlinear mechanics",
+            "Analytical and numerical modelling", "Tribological characterisation", "Controlled bench and ex-vivo experiments"] }
         ] }
     ]
   },
   teachingPhilosophy: {
-    title: "Stimulating minds to think",
-    lead: "I believe teaching is about stimulating minds to think. That means engaging students actively in a dialogue where they can express their perspective freely, with the focus on deep understanding of the subject and, very importantly, its connection to the greater landscape of science and history. With the rise of AI, we need more than ever to cultivate critical thinking: the ability to ask the questions that matter.",
-    practices: [
-      { title: "Questions before answers", text: "A session opens with a question rather than a definition. Students reason toward the concept in open dialogue and defend their own perspective, so understanding is built rather than received." },
-      { title: "Ideas with their history", text: "Every concept is taught in its place in the landscape of science: the problem that demanded it, the people who found it, and what it made possible next." },
-      { title: "Integrated science", text: "No subject is taught as a standalone island. Each course is presented as part of a whole, connected to the other disciplines it draws on and feeds into, so students see how the pieces of science fit together." },
-      { title: "A culture of learning from mistakes", text: "Mistakes are expected and openly discussed in class. A wrong answer examined together teaches more than a right answer memorised, so students learn to take risks in their thinking." },
-      { title: "Build it, then defend it", text: "Hands-on, project-based work tests ideas against reality; debate sessions and regular oral presentations make students argue for their reasoning in front of their peers." },
-      { title: "AI in the service of learning", text: "With the rise of AI, students use AI engines as assistants that raise their productivity, while the course trains what AI cannot replace: asking the question that matters and judging whether an answer holds. AI also assists us, educators, in our mission: it makes it practical to gamify learning, turning a concept into a game in which students feel the physics before they meet the equations, so that learning becomes more intuitive and more effective. The Lab on this site does this for my own research." }
+    "title": "Engineering education in the era of AI",
+    "lead": "How can engineering education capitalize on increasingly powerful computational intelligence while strengthening human intellectual independence? Access to sophisticated solutions does not necessarily translate into understanding or independent reasoning, and as information and computation become ever more accessible, fundamental understanding, scientific curiosity and engineering judgment matter more, not less. My vision is a generation of engineers and scientists capable of understanding, questioning, testing and advancing engineering solutions while taking responsibility for their decisions. My mission is to rethink engineering learning and assessment through experiential education, purposeful integration of AI and individualized mentorship.",
+    "practices": [
+      {
+        "title": "Understanding before application",
+        "text": "Students first understand the physical principles, the mathematical models and the assumptions behind them, and see each idea in its place in the greater landscape of science and history: the problem that demanded it and what it made possible next."
+      },
+      {
+        "title": "Questions before answers",
+        "text": "Sessions open with a question rather than a definition. Students question assumptions, evaluate alternatives and defend their engineering decisions, in open dialogue, in debates (one course I contributed to ran debates among 18 teams) and in regular oral presentations."
+      },
+      {
+        "title": "Friction in learning",
+        "text": "AI can remove the unnecessary friction in learning: development barriers, repetitive tasks and limited access to experimental environments. The productive friction must stay: formulating the problem, reasoning scientifically, discovering and exercising engineering judgment."
+      },
+      {
+        "title": "Experience the physics",
+        "text": "Theory meets experiment, prototyping and observation, so computational predictions are reconciled with how things actually behave. Haptic devices such as the Hapkit, interactive simulations and gamified laboratories, like the games of my Lab, let students feel the physics before they meet the equation, and fail safely while exploring."
+      },
+      {
+        "title": "Assessing understanding",
+        "text": "Correct answers and working implementations do not necessarily demonstrate learning. Oral assessments, open-AI examinations, critical evaluation of AI-generated solutions and the defense of engineering decisions separate access to solutions from genuine understanding, and every new format is judged by what students actually learn."
+      },
+      {
+        "title": "Connected to practice",
+        "text": "Four and a half years in industry taught me how engineering is practised. Courses connect academic learning to professional practice and real challenges, together with what should be developed, why, and with what consequences."
+      }
     ]
   },
   teachingStatement: {
-    title: "Patience, trust and room to grow",
-    lead: "Mentoring is about helping people grow and reach their full potential. It takes patience, patience and patience. As a mentor I am like a farmer who cultivates seeds: I give water and nutrients when they are needed, in the right amount, not too much and not too little, and then I leave the seeds the room and the time to grow.",
-    practices: [
-      { title: "Patience", text: "Growth cannot be rushed. Real progress takes time, and a mentor's first job is to wait for it." },
-      { title: "Trust and a safe space", text: "I trust my mentees and give them a safe space to make mistakes, because that is how they find their own way." },
-      { title: "The right dose", text: "Support when it is needed, room when it is not. Too much guidance stifles growth; too little leaves it starved." },
-      { title: "No one size fits all", text: "Every mentee, like every seed, has specific needs, so I tailor the style and frequency of mentorship to each person." }
+    "title": "Cultivating independent scientists and engineers",
+    "lead": "Mentoring is about helping people grow into independent scientists who formulate their own questions, challenge established ideas and take ownership of their decisions. It takes patience, patience and patience. As a mentor I am like a farmer who cultivates seeds: I give water and nutrients when they are needed, in the right amount, not too much and not too little, and then I leave the seeds the room and the time to grow.",
+    "practices": [
+      {
+        "title": "Scientific independence",
+        "text": "Students learn to formulate research questions, challenge established ideas and own their decisions. Nine MSc students have worked with me on open questions; six became co-authors, and I have coached student design teams, one of them on a vibration-isolating cup for people with Parkinson's disease."
+      },
+      {
+        "title": "No one size fits all",
+        "text": "Every mentee, like every seed, has specific needs. I adapt the style, dose and frequency of guidance to each person's development goals and career aspirations: support when it is needed, room when it is not."
+      },
+      {
+        "title": "Scientific responsibility",
+        "text": "Independence comes with responsibility: the history and philosophy of science, ethics and responsible research conduct are part of how we work, not an afterthought."
+      },
+      {
+        "title": "Trust and an inclusive culture",
+        "text": "I trust my mentees and give them a safe space to make mistakes. Diverse ways of thinking, questioning and experimenting are welcome, and unsuccessful attempts are treated as part of research."
+      }
     ]
   },
   vision: {
-    research: "Machines that are safe by design, whose mechanics decide how they touch the world.",
-    researchShort: "Safe by design",
+    research: "Intelligent machines whose bodies carry part of the intelligence, so physical interaction needs less computation and stays safe.",
+    researchShort: "Intelligence in the body",
     community: "Open doors for junior researchers: make opportunities visible early and give them ownership of real research.",
     communityShort: "Open doors"
   },
@@ -143,28 +177,47 @@ window.SITE = {
   /* ---------------- RESEARCH ---------------- */
   themes: [
     {
-      verb: "Glide",
-      title: "Friction lowered on demand",
-      text: "Vibrating a surface at ultrasonic frequency squeezes a thin film into the contact. The film carries part of the load, so friction drops while the vibration is on and returns when it is off: catheters that glide through biological lumens, and surfaces whose friction is set in real time.",
-      pubs: ["J6", "J3", "J2", "C3", "C5", "P1"]
+      "verb": "Pillar I",
+      "icon": "Glide",
+      "title": "Intelligent interfaces",
+      "text": "At a contact, friction lets a system grip, hold position and generate traction, but it also resists motion, dissipates energy and causes wear. This pillar studies the mechanisms that govern contact and engineers them for the behaviour a task needs: squeeze-film lubrication that lowers friction on demand, with its physics established in incompressible liquids, catheters whose friction drops by up to 82% on rigid surfaces and 42% in ex vivo tissue while vibrating, and electroadhesion that raises friction on demand.",
+      "next": "Friction control that extends along the entire length of long, flexible structures, and squeeze films that do more than lubricate.",
+      "pubs": [
+        "J6",
+        "J3",
+        "J2",
+        "C3",
+        "C5",
+        "C1",
+        "A1",
+        "P1"
+      ]
     },
     {
-      verb: "Grip",
-      title: "Holding where it must",
-      text: "Some tasks need the opposite: a structure that holds against what it touches. Electroadhesion and switchable lubrication let one device anchor where it must and slide where it should, from instruments stabilised against the lumen wall toward grasping in manipulation.",
-      pubs: ["C1", "A1", "C2"]
+      "verb": "Pillar II",
+      "icon": "Propel",
+      "title": "Intelligent system mechanics",
+      "text": "How a system moves and deforms shapes the forces it exchanges with its surroundings. This pillar engineers motion and structure to generate and regulate those forces: sequencing the motion of many contacts encodes a frictional anisotropy that propels a soft pipeline robot and OSCAR, an ovipositor-inspired capsule for colonoscopy, and compliant, self-everting structures adapt to confined environments.",
+      "next": "Systems whose own mechanics adapt their motion, and limit their contact forces, as conditions change.",
+      "pubs": [
+        "J1",
+        "A3",
+        "C4",
+        "J5"
+      ]
     },
     {
-      verb: "Propel",
-      title: "Friction-driven locomotion",
-      text: "Alternating high- and low-friction contacts converts reciprocating motion into net displacement. The same principle drives OSCAR, an ovipositor-inspired capsule robot for colonoscopy, vibrating asymmetric soft robots, and pipeline and sliding robots.",
-      pubs: ["J1", "C2", "C4", "J5"]
+      "verb": "Pillar III",
+      "icon": "Grip",
+      "title": "Co-engineered interaction",
+      "text": "Interaction depends on both the forces at the interface and the mechanics of the system that carries it. This pillar co-engineers the two: ultrasonic friction modules timed with the motion of inchworm- and ovipositor-inspired systems gave bidirectional locomotion with only two modules, under equal normal loads and isotropic contact, a path toward simpler and more efficient machines.",
+      "next": "Friction as a control input for multi-contact robots, and the conditions under which it makes machines simpler and more efficient.",
+      "pubs": [
+        "C2",
+        "J1"
+      ]
     }
   ],
-
-  /* ---------------- PUBLICATIONS ----------------
-     type: journal | conference | abstract | patent
-     status: "" | "under review" | "accepted"            */
   publications: [
     // hl: one-line highlight · img: figure · video: YouTube ID · also: related presentations and awards
     { id: "T1", type: "thesis", year: 2026,

@@ -117,7 +117,18 @@ window.SITE = {
   },
   teachingPhilosophy: {
     "title": "Engineering education in the era of AI",
-    "lead": "How can engineering education capitalize on increasingly powerful computational intelligence while strengthening human intellectual independence? Access to sophisticated solutions does not necessarily translate into understanding or independent reasoning, and as information and computation become ever more accessible, fundamental understanding, scientific curiosity and engineering judgment matter more, not less. My vision is a generation of engineers and scientists capable of understanding, questioning, testing and advancing engineering solutions while taking responsibility for their decisions. My mission is to rethink engineering learning and assessment through experiential education, purposeful integration of AI and individualized mentorship.",
+    "lead": "How can engineering education capitalize on increasingly powerful computational intelligence while strengthening human intellectual independence? Access to sophisticated solutions does not necessarily translate into understanding or independent reasoning, and as information and computation become ever more accessible, fundamental understanding, scientific curiosity and engineering judgment matter more, not less.",
+    "vision": "A generation of engineers and scientists capable of understanding, questioning, testing and advancing engineering solutions while taking responsibility for their decisions.",
+    "mission": "Rethink engineering learning and assessment through experiential education, purposeful integration of AI and individualized mentorship.",
+    "friction": {
+      "remove": ["Development barriers", "Repetitive tasks", "Limited access to experiments"],
+      "keep": ["Formulating the problem", "Scientific reasoning", "Discovery", "Engineering judgment"]
+    },
+    "rethink": [
+      { "title": "Teaching", "items": ["AI-inclusive classrooms", "AI as a teaching assistant", "Interactive simulations", "Gamified laboratories"] },
+      { "title": "Learning", "items": ["Learning through failure", "Exploratory experimentation", "Testing assumptions", "Evaluating AI solutions"] },
+      { "title": "Assessment", "items": ["Oral assessments", "Open-AI examinations", "Conceptual understanding", "Defense of engineering decisions"] }
+    ],
     "practices": [
       {
         "title": "Understanding before application",
@@ -128,8 +139,8 @@ window.SITE = {
         "text": "Sessions open with a question rather than a definition. Students question assumptions, evaluate alternatives and defend their engineering decisions, in open dialogue, in debates (one course I contributed to ran debates among 18 teams) and in regular oral presentations."
       },
       {
-        "title": "Friction in learning",
-        "text": "AI can remove the unnecessary friction in learning: development barriers, repetitive tasks and limited access to experimental environments. The productive friction must stay: formulating the problem, reasoning scientifically, discovering and exercising engineering judgment."
+        "title": "Responsibility",
+        "text": "Engineers must understand not only how to build something but what should be developed, why, and with what consequences. Scientific and ethical responsibility are discussed as part of the engineering itself."
       },
       {
         "title": "Experience the physics",
@@ -141,13 +152,20 @@ window.SITE = {
       },
       {
         "title": "Connected to practice",
-        "text": "Four and a half years in industry taught me how engineering is practised. Courses connect academic learning to professional practice and real challenges, together with what should be developed, why, and with what consequences."
+        "text": "Four and a half years in industry taught me how engineering is practised. Courses connect academic learning to professional practice and to the real challenges engineers face."
       }
     ]
   },
   teachingStatement: {
     "title": "Cultivating independent scientists and engineers",
     "lead": "Mentoring is about helping people grow into independent scientists who formulate their own questions, challenge established ideas and take ownership of their decisions. It takes patience, patience and patience. As a mentor I am like a farmer who cultivates seeds: I give water and nutrients when they are needed, in the right amount, not too much and not too little, and then I leave the seeds the room and the time to grow.",
+    "designTeams": 4,
+    "growth": [
+      { "stage": "seed", "title": "Patience", "text": "Growth cannot be rushed." },
+      { "stage": "sprout", "title": "The right dose", "text": "Support when it is needed, room when it is not." },
+      { "stage": "plant", "title": "Ownership", "text": "Own the question and the decisions." },
+      { "stage": "tree", "title": "Independence", "text": "Formulate and pursue their own questions." }
+    ],
     "practices": [
       {
         "title": "Scientific independence",
@@ -180,6 +198,7 @@ window.SITE = {
       "verb": "Pillar I",
       "icon": "Glide",
       "title": "Intelligent interfaces",
+    "short": "Contacts whose friction and adhesion are regulated on demand.",
       "text": "At a contact, friction lets a system grip, hold position and generate traction, but it also resists motion, dissipates energy and causes wear. This pillar studies the mechanisms that govern contact and engineers them for the behaviour a task needs: squeeze-film lubrication that lowers friction on demand, with its physics established in incompressible liquids, catheters whose friction drops by up to 82% on rigid surfaces and 42% in ex vivo tissue while vibrating, and electroadhesion that raises friction on demand.",
       "next": "Friction control that extends along the entire length of long, flexible structures, and squeeze films that do more than lubricate.",
       "pubs": [
@@ -197,6 +216,7 @@ window.SITE = {
       "verb": "Pillar II",
       "icon": "Propel",
       "title": "Intelligent system mechanics",
+    "short": "Motion and structure engineered to generate and regulate interaction forces.",
       "text": "How a system moves and deforms shapes the forces it exchanges with its surroundings. This pillar engineers motion and structure to generate and regulate those forces: sequencing the motion of many contacts encodes a frictional anisotropy that propels a soft pipeline robot and OSCAR, an ovipositor-inspired capsule for colonoscopy, and compliant, self-everting structures adapt to confined environments.",
       "next": "Systems whose own mechanics adapt their motion, and limit their contact forces, as conditions change.",
       "pubs": [
@@ -210,6 +230,7 @@ window.SITE = {
       "verb": "Pillar III",
       "icon": "Grip",
       "title": "Co-engineered interaction",
+    "short": "Interface and system mechanics designed together, for simpler machines.",
       "text": "Interaction depends on both the forces at the interface and the mechanics of the system that carries it. This pillar co-engineers the two: ultrasonic friction modules timed with the motion of inchworm- and ovipositor-inspired systems gave bidirectional locomotion with only two modules, under equal normal loads and isotropic contact, a path toward simpler and more efficient machines.",
       "next": "Friction as a control input for multi-contact robots, and the conditions under which it makes machines simpler and more efficient.",
       "pubs": [

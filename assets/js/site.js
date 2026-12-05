@@ -187,7 +187,7 @@
   /* ---------- contact links (footer and contact page) ---------- */
   function socialLinks(big) {
     const L = S.person.links, items = [
-      { k: "email", href: "mailto:" + S.person.email, label: "Email", sub: S.person.email, icon: ICON.mail },
+      { k: "email", href: S.person.email ? "mailto:" + S.person.email : "", label: "Email", sub: S.person.email, icon: ICON.mail },
       { k: "linkedin", href: L.linkedin, label: "LinkedIn", sub: "mostafa-atalla193", icon: ICON.linkedin, ext: true },
       { k: "youtube", href: L.youtube, label: "YouTube", sub: "@mostafaaatalla", icon: ICON.youtube, ext: true },
       { k: "scholar", href: L.scholar, label: "Google Scholar", sub: "Publications and citations", icon: ICON.gscholar, ext: true },
@@ -213,14 +213,14 @@
           <div class="footer-contact">
             <h4>Get in touch</h4>
             <div class="social">${socialLinks()}</div>
-            <p class="copy-line"><span>${esc(S.person.email)}</span><button type="button" data-copy="${esc(S.person.email)}">Copy</button></p>
+            ${S.person.email ? `<p class="copy-line"><span>${esc(S.person.email)}</span><button type="button" data-copy="${esc(S.person.email)}">Copy</button></p>` : ""}
             <p class="small muted">${ICON.pin.replace("<svg", '<svg class="inl"')} ${esc(S.person.location)}</p>
           </div>
         </div>
         <nav class="footer-nav" aria-label="Explore"><h4>Explore</h4><ul>${[{ href: "index.html", label: "Home" }, ...NAV, { href: "contact.html", label: "Contact" }].map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join("")}</ul></nav>
         <div class="footer-base"><p class="fb-copy">© ${new Date().getFullYear()} ${esc(S.person.name)}. All rights reserved. Text, photos, videos and figures may not be reused without permission. <a href="LICENSE.md">Terms</a></p><div class="fb-tools"><span class="fb-search">Press <span class="kbd-hint">Ctrl K</span> to search</span></div></div>
       </div>`;
-    footer.querySelector("[data-copy]").addEventListener("click", (e) => copy(e.currentTarget.dataset.copy, "Email copied"));
+    footer.querySelector("[data-copy]")?.addEventListener("click", (e) => copy(e.currentTarget.dataset.copy, "Email copied"));
   }
 
   /* ---------- command palette ---------- */

@@ -30,4 +30,4 @@ that show other people may not be reused in any form.
 
 ## Permission requests
 
-Write to mostafa.a.atalla@gmail.com.
+Send me a message on LinkedIn (linkedin.com/in/mostafa-atalla193), or use the email address in my CV.

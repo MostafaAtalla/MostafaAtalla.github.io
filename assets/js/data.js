@@ -17,7 +17,6 @@ window.SITE = {
     role: "Postdoctoral Researcher",
     affiliation: "Bio-Inspired Technology (BITE) group, TU Delft",
     location: "Delft, The Netherlands",
-    email: "mostafa.a.atalla@gmail.com",
     cv: "assets/docs/Atalla_CV.pdf",
     portrait: "", // e.g. "assets/photos/portrait.jpg"
     // References: shown on the Contact page with email only

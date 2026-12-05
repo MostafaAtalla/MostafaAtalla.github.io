@@ -310,7 +310,13 @@
     /* --- research snapshot --- */
     $("#snap-research").textContent = "Machines act on the world through physical interaction. I study the physics of that interaction and build intelligence into the mechanics of the machine itself, so it interacts safely and efficiently while relying less on computation.";
     $("#pillars3").innerHTML = [S.themes[0], S.themes[2], S.themes[1]].map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join("");
-    { const cards = [...$("#pillars3").children]; if (cards.length === 3) { const mk = (d) => { const x = document.createElement("span"); x.className = `p3-link pl-link-${d}`; x.setAttribute("aria-hidden", "true"); x.innerHTML = '<svg viewBox="0 0 60 20" preserveAspectRatio="none"><path class="pl-flow" d="M2 10H50"/><path class="pl-head" d="M46 3l9 7-9 7"/></svg>'; return x; }; cards[0].after(mk("r")); cards[1].after(mk("l")); } }
+    { const grid = $("#pillars3"); grid.insertAdjacentHTML("afterbegin", '<svg class="p3-arrows" aria-hidden="true"><defs><marker id="p3Head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>');
+      const lay = () => { const svg = grid.querySelector(".p3-arrows"), cards = [...grid.querySelectorAll(".p3")]; svg.querySelectorAll("path.pl-arc").forEach((x) => x.remove());
+        if (cards.length !== 3 || innerWidth <= 860) return; const R = grid.getBoundingClientRect(), L = (e) => { const b = e.getBoundingClientRect(); return { l: b.left - R.left, r: b.right - R.left, t: b.top - R.top, b: b.bottom - R.top }; };
+        const [A, C, B] = cards.map(L), k = 30; svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svg.setAttribute("width", R.width); svg.setAttribute("height", R.height);
+        const d = [`M${A.r} ${A.t + k}Q${C.l + k} ${A.t + k} ${C.l + k} ${C.t - 3}`, `M${A.r - k} ${A.b}Q${A.r - k} ${C.b - k} ${C.l - 3} ${C.b - k}`, `M${B.l} ${B.t + k}Q${C.r - k} ${B.t + k} ${C.r - k} ${C.t - 3}`, `M${B.l + k} ${B.b}Q${B.l + k} ${C.b - k} ${C.r + 3} ${C.b - k}`];
+        svg.insertAdjacentHTML("beforeend", d.map((x) => `<path class="pl-arc" d="${x}" marker-end="url(#p3Head)"/>`).join("")); };
+      lay(); addEventListener("resize", lay); addEventListener("load", lay); document.fonts?.ready.then(lay); grid.querySelectorAll("img").forEach((im) => im.addEventListener("load", lay)); }
 
     /* --- teaching & mentoring snapshot --- */
     const TP = S.teachingPhilosophy, TS = S.teachingStatement;
@@ -520,8 +526,10 @@
     imLayout(); addEventListener("resize", imLayout); document.fonts?.ready.then(imLayout); setTimeout(imLayout, 300);
     const F = I.featured;
     if (F && $("#doors-feature")) $("#doors-feature").innerHTML = `<a class="bf" href="${esc(F.url)}" target="_blank" rel="noopener"><span class="bf-imgs bf-one"><img src="${esc(F.img)}" alt="Illustration: a young researcher standing alone at a conference, then being welcomed by a senior colleague" loading="lazy"></span>
-      <span class="bf-txt"><span class="im-k">${esc(F.lead)}</span><span class="bf-q">“${esc(F.quote)}”</span><span class="im-when">${esc(F.when)}</span><span class="bf-d">${esc(F.text)}</span>
-      <span class="bf-stats">${F.stats.map(([n, l]) => `<span><b>${esc(n)}</b>${esc(l)}</span>`).join("")}</span><span class="btn bf-cta">Read the post on LinkedIn ↗</span></span></a>`;
+      <span class="bf-txt"><span class="bf-main"><span class="im-k">${esc(F.lead)}</span><span class="bf-q">“${esc(F.quote)}”</span><span class="im-when">${esc(F.when)}</span><span class="bf-d">${esc(F.text)}</span></span>
+      <span class="li-bar"><span class="li-react"><span class="li-ico li-like"><svg viewBox="0 0 16 16"><path d="M5 7v6H3V7zm1 6V7l3-4c.8 0 1.3.6 1.1 1.4L9.6 6H13a1 1 0 0 1 1 1.2l-1 4.8a1.3 1.3 0 0 1-1.3 1z"/></svg></span><span class="li-ico li-clap"><svg viewBox="0 0 16 16"><path d="M6 13.5 3.2 10a1 1 0 0 1 1.5-1.3L6 10V4.5a.9.9 0 0 1 1.8 0V8l.2-4.3a.9.9 0 0 1 1.8 0V8l.3-3a.9.9 0 0 1 1.7.2L10.7 11a3 3 0 0 1-3 2.5z"/></svg></span><span class="li-ico li-love"><svg viewBox="0 0 16 16"><path d="M8 13.4 3.3 8.9A2.8 2.8 0 0 1 8 5a2.8 2.8 0 0 1 4.7 3.9z"/></svg></span><span class="li-n">${esc(F.reactions)}</span></span><span class="li-meta">${esc(F.comments)} comments · ${esc(F.reposts)} reposts</span></span>
+      <span class="li-impr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 12V8M7 12V5M10 12V9M13 12V3"/></svg>${esc(F.impressions)} impressions</span>
+      <span class="btn bf-cta">Read the post on LinkedIn ↗</span></span></a>`;
     I.aims.forEach((a) => { const el = $(`#${a.id}-intro`); if (el) el.textContent = a.text; });
     $("#doors-cards").innerHTML = I.doors.map(imCard).join("");
     $("#doors-list").innerHTML = M.doors.map((d) => `<article class="dr">

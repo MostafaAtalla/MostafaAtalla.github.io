@@ -192,7 +192,7 @@
     } else $("#watch-defense")?.remove();
     $("#about-lead").textContent = S.bio[0];
     const [t1, t2] = String(d.thesis).split(":");
-    $("#thesis-title").innerHTML = `<span class="tv-k">PhD dissertation, TU Delft, 2026</span>${t2 ? `<em>${esc(t1)}:</em>${esc(t2)}` : esc(d.thesis)}`;
+    $("#thesis-title").innerHTML = `${t2 ? `<em>${esc(t1)}:</em>${esc(t2)}` : esc(d.thesis)}`;
     vm(); labPromo();
 
     /* --- latest: one carousel of news and perspectives --- */
@@ -238,7 +238,7 @@
     const dials = [
       { n: cnt("journal") + cnt("conference"), l: "Papers", sub: `${cnt("journal")} journal · ${cnt("conference")} conference`, href: "publications.html", c: "#7FB2F0", max: 20 },
       { n: cnt("patent"), l: "Patents", sub: "NL and US, granted", href: "publications.html#patent", c: "#5ED1C8", max: 4 },
-      { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#FF8A65", max: 10 },
+      { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#C9A8E8", max: 10 },
       { n: sup.length, l: "MSc theses", sub: `${withPaper} led to publications`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 }
     ];
     const R = 52, C = 2 * Math.PI * R;

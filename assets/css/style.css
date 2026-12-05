@@ -2272,3 +2272,78 @@ html.a11y-calm .violinist img { animation: none; }
 .home-vision .vm-ico svg { width: 44px; height: 44px; stroke: #45B7AD; stroke-width: 1.8; }
 .home-vision .vm-glyph { display: none; }
 @media (max-width: 860px) { .home-vision .vm-vision { grid-template-columns: 1fr; } .vm-venn { max-width: 320px; } }
+
+/* violinist: body sways, bow arm draws the bow along its own axis */
+.violinist { position: relative; aspect-ratio: 900 / 743; transform-origin: 45% 100%; animation: vl-body 2.4s ease-in-out infinite; filter: drop-shadow(0 14px 24px rgba(0,0,0,.18)); }
+.violinist img { position: absolute; inset: 0; width: 100%; height: 100%; animation: none !important; filter: none !important; transform: none; }
+.violinist .vl-arm { animation: vl-bow 1.2s ease-in-out infinite alternate !important; will-change: transform; }
+@keyframes vl-bow { from { transform: translate(-0.7%, 0.9%); } to { transform: translate(1.1%, -1.4%); } }
+@keyframes vl-body { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg) translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .violinist, .violinist .vl-arm { animation: none !important; } }
+html.a11y-calm .violinist, html.a11y-calm .violinist .vl-arm { animation: none !important; }
+
+/* ===================== Design direction A: Paper & ink =====================
+   Warm paper, ink navy, one teal accent; charcoal dark mode with lighter
+   elevated surfaces. Token layer plus structural fixes. */
+:root{--paper:#FAF8F4;--paper-2:#F2EEE6;--card:#FFFFFF;--ink:#1A2230;--ink-2:#4A5566;--ink-3:#636D7C;--rule:#E3DDD2;
+--acc-coral:#0B6662;--acc-teal:#0B6662;--acc-blue:#0B6662;--acc-gold:#0B6662;--tide:#0B6662;--tide-soft:rgba(11,102,98,.08);--brass:#0B6662;--brass-soft:rgba(11,102,98,.08);
+--m:#0B6662;--m-light:#0B6662;--sec-acc:#0B6662;--c-home:#0B6662;--c-research:#0B6662;--c-publications:#0B6662;--c-journey:#0B6662;--c-mission:#0B6662;--c-writing:#0B6662;--c-studio:#0B6662;--c-gallery:#0B6662;
+--cl-home:#0B6662;--cl-research:#0B6662;--cl-publications:#0B6662;--cl-journey:#0B6662;--cl-mission:#0B6662;--cl-writing:#0B6662;--cl-studio:#0B6662;--cl-gallery:#0B6662;
+--shadow:0 1px 2px rgba(40,30,10,.05), 0 8px 24px rgba(40,30,10,.07);--band:#F2EEE6;--band-ink:#1A2230;--radius:12px;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme='light']){--paper:#14181F;--paper-2:#1A2029;--card:#1F2631;--ink:#ECE8E1;--ink-2:#B9B3A9;--ink-3:#9A948A;--rule:#2E3642;
+--acc-coral:#5FB8AE;--acc-teal:#5FB8AE;--acc-blue:#5FB8AE;--acc-gold:#5FB8AE;--tide:#5FB8AE;--tide-soft:rgba(95,184,174,.12);--brass:#5FB8AE;--brass-soft:rgba(95,184,174,.12);
+--m:#5FB8AE;--m-light:#5FB8AE;--sec-acc:#5FB8AE;--c-home:#5FB8AE;--c-research:#5FB8AE;--c-publications:#5FB8AE;--c-journey:#5FB8AE;--c-mission:#5FB8AE;--c-writing:#5FB8AE;--c-studio:#5FB8AE;--c-gallery:#5FB8AE;
+--cl-home:#5FB8AE;--cl-research:#5FB8AE;--cl-publications:#5FB8AE;--cl-journey:#5FB8AE;--cl-mission:#5FB8AE;--cl-writing:#5FB8AE;--cl-studio:#5FB8AE;--cl-gallery:#5FB8AE;
+--shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.30);--band:#1A2029;--band-ink:#ECE8E1;--radius:12px;color-scheme:dark}}
+:root[data-theme='dark']{--paper:#14181F;--paper-2:#1A2029;--card:#1F2631;--ink:#ECE8E1;--ink-2:#B9B3A9;--ink-3:#9A948A;--rule:#2E3642;
+--acc-coral:#5FB8AE;--acc-teal:#5FB8AE;--acc-blue:#5FB8AE;--acc-gold:#5FB8AE;--tide:#5FB8AE;--tide-soft:rgba(95,184,174,.12);--brass:#5FB8AE;--brass-soft:rgba(95,184,174,.12);
+--m:#5FB8AE;--m-light:#5FB8AE;--sec-acc:#5FB8AE;--c-home:#5FB8AE;--c-research:#5FB8AE;--c-publications:#5FB8AE;--c-journey:#5FB8AE;--c-mission:#5FB8AE;--c-writing:#5FB8AE;--c-studio:#5FB8AE;--c-gallery:#5FB8AE;
+--cl-home:#5FB8AE;--cl-research:#5FB8AE;--cl-publications:#5FB8AE;--cl-journey:#5FB8AE;--cl-mission:#5FB8AE;--cl-writing:#5FB8AE;--cl-studio:#5FB8AE;--cl-gallery:#5FB8AE;
+--shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.30);--band:#1A2029;--band-ink:#ECE8E1;--radius:12px;color-scheme:dark}
+
+/* structural fixes shared by every direction */
+body,body[data-page]{--m:var(--acc-teal)!important;--m-light:var(--acc-teal)!important}
+body{background:var(--paper)}
+.hs:not(.band-dark):not(.home-highlights):not(.home-vision):nth-of-type(odd){background:var(--paper)!important}
+.hs{border-top:1px solid var(--rule)}
+.tint,section.block.tint{background:var(--paper-2)!important}
+/* feature bands: one consistent treatment instead of navy/gold blocks */
+.home-vision,.home-highlights,.hs-glance,.band-dark:not(.lab-band):not(#orchestra){background:var(--band)!important;color:var(--band-ink)!important;--ink:var(--band-ink);--rule:color-mix(in srgb,var(--band-ink) 14%,transparent)}
+.home-vision .sec-name,.home-highlights .sec-name,.band-dark:not(.lab-band):not(#orchestra) .sec-name{color:var(--band-ink)!important}
+.home-vision .vm,.home-vision .vm-s{background:color-mix(in srgb,var(--band-ink) 4%,transparent)!important;border:1px solid color-mix(in srgb,var(--band-ink) 14%,transparent)!important;color:var(--band-ink)!important}
+.home-vision .vm p,.home-vision .vm-s p,.home-vision .vm-vision p{color:color-mix(in srgb,var(--band-ink) 75%,transparent)!important}
+.home-vision .vm-k,.home-vision .vm-sk,.home-vision .sec-head .kicker,.home-vision .sec-name em,.home-vision .text-link{color:var(--acc-teal)!important}
+.vm-venn text{fill:var(--band-ink)!important}.vm-venn text.s{fill:color-mix(in srgb,var(--band-ink) 60%,transparent)!important}.vm-venn .ic{stroke:var(--band-ink)!important}
+.vm-venn circle{stroke:var(--acc-teal)!important;fill:color-mix(in srgb,var(--acc-teal) 8%,transparent)!important}
+.vm-venn circle.b{stroke:#B98A2E!important;fill:rgba(185,138,46,.07)!important}
+.home-vision .vm-ico svg{stroke:var(--acc-teal)!important}
+.dial{color:var(--band-ink)!important;border-color:color-mix(in srgb,var(--band-ink) 14%,transparent)!important}
+.dials{border-color:color-mix(in srgb,var(--band-ink) 14%,transparent)!important}
+.dial .track{stroke:color-mix(in srgb,var(--band-ink) 12%,transparent)!important}
+.dial{--c:var(--acc-teal)!important}
+.lead-card{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--rule)!important;border-left:4px solid var(--acc-teal)!important;box-shadow:var(--shadow)}
+.lead-card .lead-k{color:var(--acc-teal)!important}.lead-card p,.lead-card .lead-b{color:var(--ink-2)!important}
+.jn-noimg{background:var(--paper-2)!important;color:var(--acc-teal)!important}
+/* one card language */
+.card,.persp,.car-card,.p3,.t2,.ch3,.jn,.cm,.dr,.sv,.bi-card,.rt,.fil-side,.tv-vm>div,.ms,.practice,.theme,.vm-s,.pub2,.news-item{border-radius:var(--radius)!important}
+.practice,.jn,.cm,.dr,.sv,.bi-card,.rt,.fil-side,.p3,.t2,.ch3,.car-card,.persp,.ms{background:var(--card)!important;border:1px solid var(--rule)!important;box-shadow:var(--shadow)}
+.practice::before{background:var(--acc-teal)!important;opacity:.85}
+.sv{border-left:1px solid var(--rule)!important}
+.cm{border-left-color:var(--rule)!important}
+/* type: calmer headings, readable labels */
+.sec-head .sec-name{font-size:clamp(2.2rem,4.6vw,3.6rem)!important;max-width:none!important;letter-spacing:-.025em}
+.sec-head .kicker,.tv-k,.bi-k,.jn-when,.cc-m,.lt-m,.ch3-y{color:var(--acc-teal)}
+.muted,.sub,.hc-p,.cc-m{color:var(--ink-3)}
+.kpill,.tag{background:var(--tide-soft)!important;color:var(--acc-teal)!important}
+.btn.lab-cta,.contact-btn,.hdr-contact,.lab-enter{background:var(--acc-teal)!important;border-color:var(--acc-teal)!important}
+.site-footer{background:var(--band)!important;color:var(--band-ink)!important;--ink:var(--band-ink);--ink-2:color-mix(in srgb,var(--band-ink) 72%,transparent);--ink-3:color-mix(in srgb,var(--band-ink) 58%,transparent);--rule:color-mix(in srgb,var(--band-ink) 14%,transparent)}
+.site-footer::before{background:var(--acc-teal)!important;height:2px!important}
+.sec-head .sec-name em{color:var(--acc-teal)}
+html body section.home-vision .sec-head .sec-name,html body section.home-vision .vm-mline,html body section.home-vision .vm-short,html body section.home-vision h4,html body section.home-highlights .sec-head .sec-name,html body .band-dark:not(.lab-band):not(#orchestra) .sec-head .sec-name{color:var(--band-ink)!important}
+html body section.home-vision .sec-head .sec-name em,html body section.home-highlights .sec-head .sec-name em{color:var(--acc-teal)!important}
+html body section.home-vision .vm-mission>.vm-k,html body section.home-vision .vm-vision .vm-k{color:var(--acc-teal)!important}
+html body .dial-l,html body .dial-sub{color:var(--band-ink)!important}
+html body .affil-title{color:color-mix(in srgb,var(--band-ink) 70%,transparent)!important}
+/* the two deliberate dark stages (Lab, orchestra) use the light teal for contrast */
+section.lab-band, section#orchestra { --acc-teal: #5FB8AE !important; --m: #5FB8AE !important; --m-light: #5FB8AE !important; --sec-acc: #5FB8AE !important; }
+section.lab-band .btn.lab-enter { background: #0B6662 !important; border-color: #0B6662 !important; color: #fff !important; }

@@ -197,7 +197,7 @@
       };
       $("#tp-practices").className = "pp-grid";
       $("#tp-practices").innerHTML = TP.practices.map((p, i) => `<div class="pp" style="--d:${i * 120}ms"><span class="pp-sym" aria-hidden="true">${PSYM[p.title] || ""}</span><span class="pp-n">${i + 1}</span><h3>${esc(p.title)}</h3><p>${esc(p.short || p.text)}</p></div>`).join("");
-      if ("IntersectionObserver" in window) { const g = $("#tp-practices"); new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { g.classList.add("in"); o.disconnect(); } }), { threshold: .2 }).observe(g); } else $("#tp-practices").classList.add("in");
+      if ("IntersectionObserver" in window) { const g = $("#tp-practices"); new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { g.classList.add("in"); o.disconnect(); } }), { threshold: 0 }).observe(g); } else $("#tp-practices").classList.add("in");
     }
     const T = S.teachingStatement;
     if ($("#ts-title")) $("#ts-title").textContent = T.title;
@@ -215,10 +215,10 @@
       <article class="vm vm-vision"><div><span class="vm-k">Vision</span><h3 class="vm-short">${esc(V.short)}</h3><p>${esc(V.text)}</p></div>
         <svg class="vm-venn" viewBox="0 0 420 260" aria-hidden="true">
           <circle cx="150" cy="130" r="105"/><circle class="b" cx="270" cy="130" r="105"/>
-          <g class="ic" transform="translate(96 72)"><rect x="4" y="18" width="40" height="14" rx="7"/><path d="M0 40c5-4 10 4 15 0s10-4 15 0 10 4 15 0"/><path d="M24 0v10m-5-5 5 5 5-5"/></g>
-          <text x="122" y="146">Intelligent</text><text x="122" y="166">machines</text><text class="s" x="122" y="188">in the body</text>
-          <g class="ic" transform="translate(286 70)"><path d="M18 2a14 14 0 0 0-8 25v7h16v-7A14 14 0 0 0 18 2z"/><path d="M12 40h12"/><path d="M18 10v8m-4-4h8"/></g>
-          <text x="298" y="146">Independent</text><text x="298" y="166">minds</text><text class="s" x="298" y="188">with AI</text>
+          <g class="ic" transform="translate(78 72)"><rect x="4" y="18" width="40" height="14" rx="7"/><path d="M0 40c5-4 10 4 15 0s10-4 15 0 10 4 15 0"/><path d="M24 0v10m-5-5 5 5 5-5"/></g>
+          <text x="102" y="146">Intelligent</text><text x="102" y="166">machines</text><text class="s" x="102" y="188">in the body</text>
+          <g class="ic" transform="translate(300 70)"><path d="M18 2a14 14 0 0 0-8 25v7h16v-7A14 14 0 0 0 18 2z"/><path d="M12 40h12"/><path d="M18 10v8m-4-4h8"/></g>
+          <text x="318" y="146">Independent</text><text x="318" y="166">minds</text><text class="s" x="318" y="188">with AI</text>
           <g transform="translate(198 112)"><ellipse class="note" cx="6" cy="24" rx="7" ry="5" transform="rotate(-20 6 24)"/><path d="M12 22V0c6 3 10 4 12 9" stroke="#E9C77B" stroke-width="3" fill="none" stroke-linecap="round"/></g>
           <text class="s" x="210" y="168">the art of</text><text class="s" x="210" y="182">science</text>
         </svg></article>
@@ -310,7 +310,7 @@
     /* --- research snapshot --- */
     $("#snap-research").textContent = "Machines act on the world through physical interaction. I study the physics of that interaction and build intelligence into the mechanics of the machine itself, so it interacts safely and efficiently while relying less on computation.";
     $("#pillars3").innerHTML = [S.themes[0], S.themes[2], S.themes[1]].map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join("");
-    { const grid = $("#pillars3"); grid.insertAdjacentHTML("afterbegin", '<svg class="p3-arrows" aria-hidden="true"><defs><marker id="p3Head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>');
+    { const grid = $("#pillars3"); grid.insertAdjacentHTML("beforeend", '<div class="p3-fork" aria-hidden="true"><svg viewBox="0 0 200 70"><path class="pl-flow" d="M40 4C40 40 100 30 100 64"/><path class="pl-flow" d="M160 4C160 40 100 30 100 64"/><path class="pl-head" d="M93 56l7 9 7-9"/></svg></div>'); grid.insertAdjacentHTML("afterbegin", '<svg class="p3-arrows" aria-hidden="true"><defs><marker id="p3Head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>');
       const lay = () => { const svg = grid.querySelector(".p3-arrows"), cards = [...grid.querySelectorAll(".p3")]; svg.querySelectorAll("path.pl-arc").forEach((x) => x.remove());
         if (cards.length !== 3 || innerWidth <= 860) return; const R = grid.getBoundingClientRect(), L = (e) => { const b = e.getBoundingClientRect(); return { l: b.left - R.left, r: b.right - R.left, t: b.top - R.top, b: b.bottom - R.top }; };
         const [A, C, B] = cards.map(L), k = 30; svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); svg.setAttribute("width", R.width); svg.setAttribute("height", R.height);
@@ -428,7 +428,7 @@
       <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div></article>`; };
     const [T1, T2, T3] = S.themes;
     $("#themes").classList.add("pl-linked");
-    $("#themes").innerHTML = `<p class="pl-intro">Pillar I engineers the contact. Pillar II engineers the system that carries it. Pillar III is where the two meet: both engineered together.</p><div class="pl-row3"><svg class="pl-arrows" aria-hidden="true"><defs><marker id="plHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>${themeCard(T1)}${themeCard(T3)}${themeCard(T2)}<div class="pl-fork" aria-hidden="true"><svg viewBox="0 0 200 70"><path class="pl-flow" d="M40 4C40 40 100 30 100 64"/><path class="pl-flow" d="M160 4C160 40 100 30 100 64"/><path class="pl-head" d="M93 56l7 9 7-9"/></svg><span>I and II meet in III</span></div></div>`;
+    $("#themes").innerHTML = `<p class="pl-intro">Pillar I engineers the contact. Pillar II engineers the system that carries it. Pillar III is where the two meet: both engineered together.</p><div class="pl-row3"><svg class="pl-arrows" aria-hidden="true"><defs><marker id="plHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>${themeCard(T1)}${themeCard(T3)}${themeCard(T2)}<div class="pl-fork" aria-hidden="true"><svg viewBox="0 0 200 70"><path class="pl-flow" d="M40 4C40 40 100 30 100 64"/><path class="pl-flow" d="M160 4C160 40 100 30 100 64"/><path class="pl-head" d="M93 56l7 9 7-9"/></svg></div></div>`;
     const plLayout = () => {
       const row = $("#themes .pl-row3"); if (!row) return;
       const cards = [...row.querySelectorAll(".pl-card")], parts = [".pl-top", "figcaption", ".pl-body > h3", ".pl-body > p:not(.theme-next)", ".theme-next"];
@@ -849,7 +849,7 @@
     $("#aw-list").innerHTML = main.map((a, k) => `<article class="awr${k % 2 ? " flip" : ""}" id="${a.slug}">
       <div class="awr-media"><div class="awr-main"><span class="awr-bg" style="background-image:url('${esc(a.photos[0])}')"></span><img src="${esc(a.photos[0])}" alt="${esc(a.title)}, ${esc(a.org)}" loading="lazy"></div>
         ${a.photos.length > 1 ? `<div class="awr-thumbs">${a.photos.map((p, j) => `<button type="button" data-src="${esc(p)}" aria-pressed="${j === 0}" aria-label="Photo ${j + 1}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}</div>
-      <div class="awr-txt"><span class="awr-lau">${LAUREL}</span><span class="awr-y">${a.year}</span><h2>${esc(a.title)}</h2><p class="awr-org">${esc(a.org)}</p>
+      <div class="awr-txt"><div class="awr-head"><span class="awr-lau">${LAUREL}</span><div><span class="awr-y">${a.year}</span><h2>${esc(a.title)}</h2></div></div><p class="awr-org">${esc(a.org)}</p>
         ${a.work ? `<p class="awr-work"><span>For</span>${esc(a.work)}</p>` : ""}<p class="awr-story">${esc(a.story || "")}</p>
         <p class="awr-links">${a.pub ? `<a href="publications.html#${a.pub}">The paper →</a>` : ""}${a.award_url ? `<a href="${esc(a.award_url)}" target="_blank" rel="noopener">TU Delft prize page ↗</a>` : ""}${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${/linkedin/.test(a.url) ? "The post ↗" : "Announcement ↗"}</a>` : ""}</p></div></article>`).join("");
     $("#aw-early").innerHTML = early.map((a) => `<div class="awe" id="${a.slug}"><span class="aw-lau">${LAUREL}</span><div><span class="awr-y">${a.year}</span><h3>${esc(a.title)}</h3><p>${esc(a.org)}</p></div></div>`).join("");

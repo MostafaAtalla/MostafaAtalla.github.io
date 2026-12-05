@@ -312,7 +312,7 @@
     });
     const nav = document.createElement("nav");
     nav.className = "sidenav"; nav.setAttribute("aria-label", "Sections on this page");
-    nav.innerHTML = `<button class="sidenav-toggle" type="button" aria-expanded="false" aria-controls="sidenav-list"><span aria-hidden="true">§</span> Sections</button>
+    nav.innerHTML = `<button class="sidenav-toggle" type="button" aria-expanded="false" aria-controls="sidenav-list"><span aria-hidden="true">§</span><span class="sn-l"> Sections</span></button>
       <p class="sidenav-title">On this page</p>
       <ol id="sidenav-list">${items.map((it) => `<li><a href="#${it.id}" data-id="${it.id}"><span class="dot" aria-hidden="true"></span><span class="lbl">${esc(it.label)}</span></a></li>`).join("")}</ol>`;
     document.body.appendChild(nav);
@@ -329,4 +329,19 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(buildSectionNav, 0));
   else setTimeout(buildSectionNav, 0);
+
+  /* ---------- justify long prose: only real paragraphs, never headings, quotes, captions or narrow columns ---------- */
+  const JX_SEL = "main p, main .im-d, main .bf-d, main .jn-d, main .ws-org, main .media-d, main .cm-d, footer .never";
+  const justify = () => {
+    document.querySelectorAll(JX_SEL).forEach((el) => {
+      if (el.closest(".hero-title, blockquote, figcaption, .pl-fig, .mg-steps, .gr, .mg, .awe, .aw-badge, .lp-state, .ws-mock, nav, .chips")) return;
+      const cs = getComputedStyle(el), txt = (el.textContent || "").trim(), w = el.getBoundingClientRect().width;
+      const ok = txt.length >= 150 && w >= 250 && cs.fontStyle !== "italic" && parseFloat(cs.fontSize) <= 22 && !/center|right|end/.test(cs.textAlign) && cs.display !== "flex";
+      el.classList.toggle("jx", ok);
+    });
+  };
+  let jxT = 0; const jxLater = () => { clearTimeout(jxT); jxT = setTimeout(justify, 120); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", jxLater); else jxLater();
+  addEventListener("load", jxLater); addEventListener("resize", jxLater);
+  new MutationObserver(jxLater).observe(document.documentElement, { childList: true, subtree: true });
 })();

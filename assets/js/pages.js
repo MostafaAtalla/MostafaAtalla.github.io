@@ -293,7 +293,8 @@
 
     /* --- research snapshot --- */
     $("#snap-research").textContent = "Machines act on the world through physical interaction. I study the physics of that interaction and build intelligence into the mechanics of the machine itself, so it interacts safely and efficiently while relying less on computation.";
-    $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join('<span class="p3-op" aria-hidden="true"></span>');
+    $("#pillars3").innerHTML = S.themes.map((t) => `<a class="p3" href="research.html#themes"><span class="p3-img${t.fig ? " p3-fig" : ""}">${t.fig ? `<img src="${esc(t.fig)}" alt="${esc(t.figAlt || "")}" loading="lazy">` : t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" style="object-position:${esc(t.imgPos || "center")}">` : ""}<span class="verb">${esc(t.verb)}</span></span><span class="p3-body"><h3>${esc(t.title)}</h3><p>${esc(t.short || "")}</p></span></a>`).join("");
+    if (!document.querySelector(".pv-compact")) $("#pillars3").insertAdjacentHTML("beforebegin", pillarVenn(true));
 
     /* --- teaching & mentoring snapshot --- */
     const TP = S.teachingPhilosophy, TS = S.teachingStatement;
@@ -384,6 +385,16 @@
           <a class="lp-play" href="lab.html#${g.id}">${g.status === "live" ? "Play ▶" : "Preview ▶"}</a></div></article>`).join("")}</div>`;
   }
 
+
+  /* How the pillars relate: I and II are two domains, III is their overlap */
+  function pillarVenn(compact) {
+    return `<figure class="pv${compact ? " pv-compact" : ""}"><svg viewBox="0 0 460 214" role="img" aria-label="Two overlapping circles: Pillar I, intelligent interfaces, and Pillar II, intelligent system mechanics. Pillar III, co-engineered interaction, is their overlap.">
+      <circle cx="175" cy="107" r="102" class="pv-a"/><circle cx="285" cy="107" r="102" class="pv-b"/>
+      <text x="124" y="92" class="pv-n">I</text><text x="124" y="116" class="pv-t">Intelligent</text><text x="124" y="133" class="pv-t">interfaces</text>
+      <text x="336" y="84" class="pv-n">II</text><text x="336" y="108" class="pv-t">Intelligent</text><text x="336" y="125" class="pv-t">system</text><text x="336" y="142" class="pv-t">mechanics</text>
+      <text x="230" y="92" class="pv-n pv-n3">III</text><text x="230" y="116" class="pv-t pv-t3">Co-</text><text x="230" y="133" class="pv-t pv-t3">engineered</text>
+    </svg>${compact ? "" : `<figcaption>Pillar I engineers the contact. Pillar II engineers the system that carries it. Pillar III works where the two overlap, engineering both together.</figcaption>`}</figure>`;
+  }
   function research() {
     statement(); labPromo();
     researchLines();
@@ -395,10 +406,7 @@
       <details class="th-pubs"><summary>${ps.length} papers and patents</summary><ul>${ps.map((p) => `<li><a href="publications.html#${p.id}">${esc(p.title)}</a></li>`).join("")}</ul></details></div></article>`; };
     const [T1, T2, T3] = S.themes;
     $("#themes").classList.add("pl-linked");
-    $("#themes").innerHTML = `<p class="pl-intro">Pillars I and II each engineer one side of a physical interaction: the contact, and the system that carries it. Pillar III engineers the two together.</p>
-      <div class="pl-row">${themeCard(T1)}<span class="pl-plus" aria-hidden="true">+</span>${themeCard(T2)}</div>
-      <div class="pl-merge" aria-hidden="true"><svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path d="M250 0C250 40 500 26 500 62M750 0C750 40 500 26 500 62" vector-effect="non-scaling-stroke"/></svg><span class="pl-merge-l">combined in</span></div>
-      ${themeCard(T3, true)}`;
+    $("#themes").innerHTML = `${pillarVenn(false)}<div class="pl-row3">${themeCard(T1)}${themeCard(T2)}${themeCard(T3)}</div>`;
   }
 
   /* ================= TEACHING ================= */

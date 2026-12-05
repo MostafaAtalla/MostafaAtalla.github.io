@@ -203,7 +203,7 @@ window.SITE = {
       "icon": "Glide",
       "title": "Intelligent interfaces",
     "img": "assets/img/pubs/squeezefilm.jpg", "imgPos": "center",
-    "fig": "assets/img/pubs/squeezefilm.jpg", "figAlt": "Schematic of squeeze-film levitation in a liquid environment: a vibrating piston at the bottom levitates a free-floating reflector above it on a thin fluid film.", "figCap": "Squeeze-film levitation in liquid: a vibrating source levitates a free-floating reflector on a pressurized fluid film (Applied Physics Letters, 2023).",
+    "fig": "assets/img/research/pillar1-squeeze-film-levitation.webp", "figAlt": "Schematic of squeeze-film levitation in a liquid environment: a vibrating piston at the bottom levitates a free-floating reflector above it on a thin fluid film.", "figCap": "Squeeze-film levitation in liquid: a vibrating source levitates a free-floating reflector on a pressurized fluid film (Applied Physics Letters, 2023).",
     "short": "Contacts whose friction and adhesion are regulated on demand.",
       "text": "At a contact, friction lets a system grip, hold position and generate traction, but it also resists motion, dissipates energy and causes wear. This pillar studies the mechanisms that govern contact and engineers them for the behaviour a task needs: squeeze-film lubrication that lowers friction on demand, with its physics established in incompressible liquids, catheters whose friction drops by up to 82% on rigid surfaces and 42% in ex vivo tissue while vibrating, and electroadhesion that raises friction on demand.",
       "next": "Friction control that extends along the entire length of long, flexible structures, and squeeze films that do more than lubricate.",
@@ -235,7 +235,7 @@ window.SITE = {
       ]
     },
     {
-      "verb": "Pillar III", "role": "Both, engineered together",
+      "verb": "Pillar III", "role": "Where the two overlap",
       "icon": "Grip",
       "title": "Co-engineered interaction",
     "img": "assets/img/pubs/icra26.jpg", "imgPos": "center 78%",

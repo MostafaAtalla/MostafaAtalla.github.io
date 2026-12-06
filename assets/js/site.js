@@ -200,7 +200,7 @@
       { k: "scholar", href: L.scholar, label: "Google Scholar", sub: "Publications and citations", icon: ICON.gscholar, ext: true },
       { k: "orcid", href: L.orcid, label: "ORCID", sub: "0000-0002-0861-8142", icon: ICON.orcid, ext: true },
       { k: "cv", href: S.person.cv, label: "CV", sub: "Download PDF", icon: ICON.doc, ext: true }
-    ].filter((x) => x.href);
+    ].filter((x) => x.href && !(big && (x.k === "scholar" || x.k === "orcid")));  // Scholar and ORCID: footer only
     return items.map((x) => big
       ? `<a class="contact-card c-${x.k}" href="${esc(x.href)}" ${x.ext ? 'target="_blank" rel="noopener"' : ""}><span class="cc-ico">${x.icon}</span><span class="cc-txt"><span class="cc-l">${x.label}</span><span class="cc-s">${esc(x.sub)}</span></span><span class="cc-go">${x.ext ? "↗" : "→"}</span></a>`
       : `<a class="soc c-${x.k}" href="${esc(x.href)}" ${x.ext ? 'target="_blank" rel="noopener"' : ""} aria-label="${x.label}" title="${x.label}">${x.icon}<span>${x.label}</span></a>`).join("");

@@ -313,7 +313,7 @@ window.SITE = {
       venue: "Proceedings of IEEE SENSORS 2026, Rotterdam", doi: "10.48550/arXiv.2609.18700", img: "assets/img/pubs/sensors26.jpg",
       hl: "Multi-material 3D printing builds electrodes into curved shafts in one step, avoiding the delamination of wrapped flat pads, with electrically controlled adhesion shown experimentally." },    { id: "C2", type: "conference", year: 2026,
       title: "Grip as Needed, Glide on Demand: Ultrasonic Lubrication for Robotic Locomotion",
-      authors: "M. A. Atalla, D. van Bemmel, J. Cummings, P. Breedveld, M. Wiertlewski, and A. Sakes",
+      authors: "M. A. Atalla, J. Cumming, D. van Bemmel, P. Breedveld, M. Wiertlewski, and A. Sakes",
       venue: "2026 IEEE International Conference on Robotics and Automation (ICRA), Vienna, 23957–23964", doi: "10.1109/ICRA57385.2026.11696075", img: "assets/img/pubs/icra26.jpg", video: "kEHPD8XW58o",
       hl: "Switching ultrasonic vibration on and off toggles each module between grip and glide, so locomotion needs neither normal-force control nor anisotropic surfaces.",
       also: [{ t: "Oral presentation, Mechanisms Design session, ICRA 2026" }, { t: "“Unconventional robotic locomotion: the ultrasonic lubrication way”, Unconventional Robotics Symposium 2025 (poster)" }] },

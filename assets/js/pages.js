@@ -13,7 +13,7 @@
   function ytThumb(v, label) {
     if (v.id && YT_POSTER[v.id]) { const b = YT_POSTER[v.id]; return `<img src="${b}-1600.webp" srcset="${b}-1600.webp 1600w, ${b}-2560.webp 2560w" sizes="(max-width: 900px) 100vw, 1280px" alt="" loading="lazy">`; }
     return v.id
-      ? `<img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.src=this.src.replace('maxresdefault','hqdefault')" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">`
+      ? `<img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy">`
       : coverSVG(v.title, { cls: "bg", label: "", alt: "" });
   }
   function bindYT(root) {
@@ -795,7 +795,7 @@
             <p class="venue" title="${esc(p.venue)}">${esc(p.venue)}${p.cat === "prep" || p.cat === "review" || /\b(19|20)\d\d\b/.test(p.venue) ? "" : `, ${p.year}`}</p>
             <div class="actions">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}${p.video ? `<button type="button" class="act-video" data-play="${esc(p.video)}" data-title="${esc(p.title)}">▶ Video</button>` : ""}${p.cat === "prep" ? "" : `<button type="button" data-cite="${p.id}">Copy citation</button>`}${(p.also || []).length ? `<details class="act-also"><summary>Presented at (${p.also.length})</summary><ul>${p.also.map((a) => `<li>${esc(a.t)}${a.award ? ` · <b>${esc(a.award)}</b>` : ""}</li>`).join("")}</ul></details>` : ""}</div>
           </div></article>`;
-    const vthumb = (id) => YT_POSTER[id] ? `${YT_POSTER[id]}-1600.webp` : `https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg`;
+    const vthumb = (id) => YT_POSTER[id] ? `${YT_POSTER[id]}-1600.webp` : `https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg`;
     const thesisCard = (p) => `
         <article class="pub2 thesis-card" id="${p.id}">
           <div class="th-left"><a class="th-spread" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener" aria-label="Open the dissertation"><span class="th-back"><img src="${esc(p.banner)}" alt="" loading="lazy"></span><span class="th-front"><img src="${esc(p.cover)}" alt="Cover of the dissertation ${esc(p.title)}" loading="lazy"></span></a>

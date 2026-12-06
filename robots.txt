@@ -22,4 +22,10 @@ Disallow: /
 User-agent: PerplexityBot
 Disallow: /
 
+# Gallery and event photos stay on the site but out of Google Images.
+User-agent: Googlebot-Image
+Disallow: /assets/photos/defense/
+Disallow: /assets/photos/li/
+Disallow: /assets/photos/heroes/
+
 Sitemap: https://mostafaatalla.github.io/sitemap.xml

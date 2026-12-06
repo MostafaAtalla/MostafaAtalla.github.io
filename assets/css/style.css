@@ -3229,3 +3229,9 @@ html[data-theme="dark"] .th-t1, html[data-theme="dark"] .th-by b { color: #E8A55
 /* cover typography: Roboto Slab, medium weight as on the printed cover */
 .th-t1 { font-family: "Roboto Slab", "Roboto Serif", serif !important; font-weight: 600 !important; letter-spacing: 0 !important; }
 .th-by b { font-family: "Roboto Slab", "Roboto Serif", serif !important; font-weight: 500 !important; letter-spacing: .04em !important; }
+/* active filters and number tags: site teal instead of near-black */
+.chip[aria-pressed="true"] { background: var(--acc-teal) !important; border-color: var(--acc-teal) !important; color: #fff !important; }
+.chip[aria-pressed="true"] .count { color: rgba(255,255,255,.8) !important; }
+.pub-cv { background: color-mix(in srgb, var(--acc-teal) 12%, transparent) !important; color: var(--acc-teal) !important; border-color: color-mix(in srgb, var(--acc-teal) 40%, transparent) !important; font-weight: 600; }
+html[data-theme="dark"] .chip[aria-pressed="true"] { color: #0F1720 !important; } html[data-theme="dark"] .chip[aria-pressed="true"] .count { color: rgba(15,23,32,.7) !important; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #0F1720 !important; } html:not([data-theme="light"]) .chip[aria-pressed="true"] .count { color: rgba(15,23,32,.7) !important; } }

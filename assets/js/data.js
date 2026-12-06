@@ -587,8 +587,8 @@ window.SITE = {
     ],
     education: [
       { title: "The Lab: play the research", when: "Online · free", img: "assets/img/lab/violin-catheter.jpg", url: "lab.html", text: "Games built with AI tools on the models from my papers. Anyone with a browser can feel how friction lets catheters glide, capsules crawl and skis grip." },
-      { title: "Mechanisms explained", when: "Animation and interactive page", img: "https://i.ytimg.com/vi/F5wwk_rw39A/hqdefault.jpg", url: "millionaire/", text: "How the 1892 Millionaire calculator multiplies with one crank turn per digit: a two-minute animation made with Paul Breedveld and an interactive page to explore it." },
-      { title: "Open lectures", when: "YouTube · free", img: "https://i.ytimg.com/vi/yYFy0NK4XKE/hqdefault.jpg", url: "studio.html", text: "Recorded lectures on scientific figures and robot kinematics, open to anyone, anywhere." }
+      { title: "Mechanisms explained", when: "Animation and interactive page", img: "https://i.ytimg.com/vi/F5wwk_rw39A/maxresdefault.jpg", url: "millionaire/", text: "How the 1892 Millionaire calculator multiplies with one crank turn per digit: a two-minute animation made with Paul Breedveld and an interactive page to explore it." },
+      { title: "Open lectures", when: "YouTube · free", img: "https://i.ytimg.com/vi/yYFy0NK4XKE/maxresdefault.jpg", url: "studio.html", text: "Recorded lectures on scientific figures and robot kinematics, open to anyone, anywhere." }
     ],
     workshops: [
       { venue: "ICRA", year: 2026, city: "Vienna", art: 0, badge: "Origin of the working group", role: "Lead organiser", title: "Soft ≠ Safe? Rethinking Softness in Medical Robotics", org: ["M. A. Atalla", "S. Sharma", "T. Morimoto", "T. Nanayakkara", "R. J. Webster III", "A. Menciassi"], url: "https://sites.google.com/view/rethinkingsoftness/home", img: "assets/photos/li/softsafe-1.jpg" },
@@ -624,7 +624,7 @@ window.SITE = {
     ],
     // Acting on the mission: things done specifically for junior researchers
     public: [
-      { title: "Mechanisms explained: the Millionaire calculator", when: "2026 · video and interactive page", img: "https://i.ytimg.com/vi/F5wwk_rw39A/hqdefault.jpg", url: "millionaire/", text: "With Paul Breedveld, a two-minute animation and an interactive page on how the 1892 Millionaire calculator multiplies with one crank turn per digit, by storing the multiplication table in stepped brass plates." },
+      { title: "Mechanisms explained: the Millionaire calculator", when: "2026 · video and interactive page", img: "https://i.ytimg.com/vi/F5wwk_rw39A/maxresdefault.jpg", url: "millionaire/", text: "With Paul Breedveld, a two-minute animation and an interactive page on how the 1892 Millionaire calculator multiplies with one crank turn per digit, by storing the multiplication table in stepped brass plates." },
       { title: "“Make your own soft robot”", when: "RoboCup 2024, Eindhoven", img: "assets/photos/li/robocup24-1.jpg", url: "", text: "With the Reshape Lab at TU Eindhoven, a hands-on workshop where children built their own soft grippers: more than 500 in total. Photo: Bart van Overbeeke." },
       { title: "The Lab: play the research", when: "On this site", img: "assets/img/lab/violin-catheter.jpg", url: "lab.html", text: "Interactive games that run on the models from my papers, so anyone can feel how friction lets catheters glide, capsules crawl and skis grip." },
       { title: "Perspectives", when: "Essays and posts", img: "assets/photos/li/phd-ph-1.jpg", url: "perspectives.html", text: "Short pieces on research culture, supervision, AI and science communication, written for a broad academic audience." },
@@ -708,7 +708,7 @@ window.SITE = {
      type "linkedin": external piece, set url to the LinkedIn article/post.
      type "press": media coverage of your work.                          */
   posts: [
-    { type: "link", cat: "news", kind: "outreach", date: "2026-12-02", url: "https://youtu.be/F5wwk_rw39A", title: 'Explainer: the Millionaire calculator (1892)', summary: 'A two-minute animation, made with Paul Breedveld, of how Otto Steiger’s Millionaire multiplies with one crank turn per digit, plus an interactive page to explore it.', img: "https://i.ytimg.com/vi/F5wwk_rw39A/hqdefault.jpg" },
+    { type: "link", cat: "news", kind: "outreach", date: "2026-12-02", url: "https://youtu.be/F5wwk_rw39A", title: 'Explainer: the Millionaire calculator (1892)', summary: 'A two-minute animation, made with Paul Breedveld, of how Otto Steiger’s Millionaire multiplies with one crank turn per digit, plus an interactive page to explore it.', img: "https://i.ytimg.com/vi/F5wwk_rw39A/maxresdefault.jpg" },
     { slug: "4500-years-in-academia", type: "essay", cat: "news", kind: "career", url: "post-4500-years-in-academia.html", date: "2026-12-05", title: "After 4,500 years in academia, time for a change",
       summary: "A former professor of stone robotics at Anubis University of Egypt, now a postdoc at TU Delft, is exploring faculty opportunities.", img: "assets/photos/li/faculty26-pharaoh-card.jpg", shareImg: "assets/photos/li/faculty26-pharaoh.jpg", shareCard: "assets/img/share/post-4500-years-in-academia-v2.jpg", band: "pharaoh" },
     { type: "linkedin", cat: "perspective", date: "2026-11-11", urn: "7526138708769570816", urnType: "share", url: "https://www.linkedin.com/posts/mostafa-atalla193_there-is-something-interesting-about-the-share-7526138708769570816-UMWS/", title: 'The Ph in PhD', summary: 'We focus on the D, but the Ph deserves as much attention: the philosophical dimension of doing science, from medieval faculties to Einstein on simultaneity.', img: "assets/photos/li/phd-ph-1.jpg", imgFit: "contain" },

@@ -358,7 +358,7 @@ window.SITE = {
     { id: "A1", type: "abstract", year: 2025,
       title: "Electroadhesive Stabilization of Soft Robotic Catheters",
       authors: "M. A. Atalla, T. de Visser, A. Sakes, M. Wiertlewski, and Y. Vardar",
-      venue: "8th IEEE International Conference on Soft Robotics (RoboSoft), Lausanne, 2025. Extended abstract; preprint HAL hal-05022573", url: "https://hal.science/hal-05022573",
+      venue: "8th IEEE International Conference on Soft Robotics (RoboSoft), Lausanne, 2025. Extended abstract; preprint HAL hal-05022573", url: "https://hal.science/hal-05022573", img: "assets/img/pubs/electroadhesion-catheter.jpg",
       hl: "Electroadhesion anchors a soft catheter against the lumen wall to stabilise it during a task." },
 
     { id: "A4", type: "abstract", year: 2024,

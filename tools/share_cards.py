@@ -119,6 +119,9 @@ def set_meta(src, image, title=None, desc=None, url=None):
         s = put(s, "description", desc, "name")
     if url:
         s = put(s, "og:url", url)
+        s = s.replace('<meta name="robots" content="noindex, follow">\n', "")  # post template is noindex; real posts are indexable
+        canon = f'<link rel="canonical" href="{html.escape(url, quote=True)}">'
+        s = re.sub(r'<link rel="canonical" href="[^"]*">', canon, s) if 'rel="canonical"' in s else s.replace('<meta name="twitter:card"', canon + '\n<meta name="twitter:card"', 1)
     return s
 
 

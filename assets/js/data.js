@@ -376,12 +376,12 @@ window.SITE = {
     { id: "P1", type: "patent", year: 2025,
       title: "Medical device for intraluminal intervention",
       authors: "M. A. Atalla, J. Nieuwenhuis, M. Wiertlewski, and A. Sakes",
-      venue: "Dutch patent NL2036368B1, granted, published 4 June 2025", url: "https://patents.google.com/patent/NL2036368B1", img: "assets/img/pubs/activelub-proto.jpg",
+      venue: "Dutch patent NL2036368B1, granted, published 4 June 2025", url: "https://patents.google.com/patent/NL2036368B1", img: "assets/img/pubs/patent-nl-fig3.jpg",
       hl: "Covers intraluminal devices with ultrasonic friction control." },
     { id: "P2", type: "patent", year: 2025,
       title: "Mechanical Shear Wave Generation for Ultrasonic Elastography",
       authors: "M. A. Atalla, R. Q. Erkamp, and M. M. Nguyen",
-      venue: "U.S. Patent US12364463B2 (2025), granted; also granted in China as CN 115551415 B (2026). Koninklijke Philips", url: "https://patents.google.com/patent/US12364463B2",
+      venue: "U.S. Patent US12364463B2 (2025), granted; also granted in China as CN 115551415 B (2026). Koninklijke Philips", url: "https://patents.google.com/patent/US12364463B2", img: "assets/img/pubs/patent-us-shearwave.jpg",
       hl: "From Philips Research: mechanical generation of shear waves for ultrasound elastography." }
   ],
 

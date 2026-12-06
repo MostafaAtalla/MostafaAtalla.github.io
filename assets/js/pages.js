@@ -806,6 +806,7 @@
             ${p.hl ? `<p class="th-sum">${esc(p.hl)}</p>` : ""}
             ${(p.contrib || []).length ? `<ul class="th-con">${p.contrib.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
             <p class="th-by"><b>${esc(p.authors.replace("M. A.", "Mostafa A."))}</b><span>PhD dissertation, TU Delft, ${p.year}</span></p>
+            ${(p.promotors || p.committee) ? `<div class="th-people">${(p.promotors || []).length ? `<p><span class="th-pk">Promotors</span>${esc(p.promotors.map((x) => x.n).join(", ").replace(/, ([^,]*)$/, " and $1"))}<i>, ${esc([...new Set(p.promotors.map((x) => x.a))].join(", "))}</i></p>` : ""}${(p.committee || []).length ? `<p><span class="th-pk">Doctoral committee</span>${p.committee.map((x) => `<span class="th-pm">${esc(x.n)}<i>, ${esc(x.a)}</i></span>`).join("")}</p>` : ""}</div>` : ""}
             <div class="actions"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">Read the dissertation ↗</a><button type="button" data-cite="${p.id}">Copy citation</button></div>
 
           </div></article>`;

@@ -3270,3 +3270,13 @@ html[data-theme="dark"] #pubs .tag.tide { color: #5FB8AE !important; } html[data
   #pubs .pub2 .authors, #pubs .pub2 .venue { white-space: normal; }
 }
 .act-also summary { font: 500 .74rem var(--body) !important; padding: 5px 11px !important; }
+
+/* Dissertation: promotors and doctoral committee */
+.th-people { display: grid; gap: 6px; margin: 2px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+.th-people p { margin: 0; font-size: .84rem; line-height: 1.45; color: var(--ink-2); }
+.th-pk { display: block; font: 500 .7rem "Roboto", var(--sans, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: #5E979F; margin-bottom: 1px; }
+.th-people i { color: var(--ink-3, var(--ink-2)); font-style: italic; }
+html[data-theme="dark"] .th-pk { color: #8CC3CA; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .th-pk { color: #8CC3CA; } }
+.th-people p { text-align: left !important; hyphens: manual; }
+.th-pm { display: block; }

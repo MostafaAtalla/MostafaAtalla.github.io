@@ -833,7 +833,18 @@ window.SITE = {
       { src: "assets/photos/li/tue26-3.jpg", caption: 'With colleagues at TU/e' },
       { src: "assets/photos/li/tue26-4.jpg", caption: 'Catching up' }
     ] },
-    { id: "phd-defense-2026", kind: "trips", title: "PhD defense", place: "TU Delft", year: 2026, cover: "assets/photos/defense/17-225.jpg", credit: "Photos: Roy Borghouts Fotografie, except the laudatio photo", timeline: true, photos: [
+    { id: "phd-defense-2026", kind: "trips", title: "PhD defense", place: "TU Delft", year: 2026, cover: "assets/photos/defense/17-225.jpg", credit: "Photos: Roy Borghouts Fotografie, except the laudatio photo · Times approximate", timeline: true,
+      intro: "1 September 2026, TU Delft. One morning, from the opening of the session to the toast with the committee.",
+      // Story layout: each chapter shows photos[lead] large and photos[side] beside it (indices into photos below)
+      chapters: [
+        { t: "10:00", title: "Opening", text: "The committee takes the table and the Rector Magnificus opens the session.", lead: 0, side: [1, 3] },
+        { t: "10:05", title: "When Friction Meets Function", text: "Six years of friction, from the violin bow to the catheter, in fifteen minutes.", lead: 8, side: [5, 7] },
+        { t: "10:15", title: "The defense", text: "Questions from the committee, with the hourglass running.", lead: 9, side: [10, 12] },
+        { t: "11:10", title: "The verdict", text: "The committee returns, diploma in hand.", lead: 13, side: [], wide: true },
+        { t: "11:16", title: "Laudatio", text: "The promotor’s words, and the diploma.", lead: 14, side: [15, 17] },
+        { t: "After", title: "Celebration", text: "With the committee, colleagues and friends at the Faculty Club.", lead: 16, side: [18, 19] }
+      ],
+      photos: [
       { src: "assets/photos/defense/01-041.jpg", caption: 'Opening of the defense' },
       { src: "assets/photos/defense/02-042.jpg", caption: 'The doctoral committee' },
       { src: "assets/photos/defense/03-044.jpg", caption: 'The doctoral committee' },

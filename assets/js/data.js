@@ -833,6 +833,28 @@ window.SITE = {
       { src: "assets/photos/li/tue26-3.jpg", caption: 'With colleagues at TU/e' },
       { src: "assets/photos/li/tue26-4.jpg", caption: 'Catching up' }
     ] },
+    { id: "phd-defense-2026", kind: "trips", title: "PhD defense", place: "TU Delft", year: 2026, cover: "assets/photos/defense/17-225.jpg", credit: "Photos: Roy Borghouts Fotografie, except the laudatio photo", timeline: true, photos: [
+      { src: "assets/photos/defense/01-041.jpg", caption: 'Opening of the defense' },
+      { src: "assets/photos/defense/02-042.jpg", caption: 'The doctoral committee' },
+      { src: "assets/photos/defense/03-044.jpg", caption: 'The doctoral committee' },
+      { src: "assets/photos/defense/04-045.jpg", caption: 'The committee follows the presentation' },
+      { src: "assets/photos/defense/05-046.jpg", caption: 'At the committee table' },
+      { src: "assets/photos/defense/06-049.jpg", caption: 'Presenting the dissertation' },
+      { src: "assets/photos/defense/07-082.jpg", caption: 'Presenting, with my paranymph beside me' },
+      { src: "assets/photos/defense/08-085.jpg", caption: 'Presenting to the committee' },
+      { src: "assets/photos/defense/09-091.jpg", caption: 'When Friction Meets Function' },
+      { src: "assets/photos/defense/10-095.jpg", caption: 'Questions from the committee' },
+      { src: "assets/photos/defense/11-121.jpg", caption: 'Questions from the committee' },
+      { src: "assets/photos/defense/12-129.jpg", caption: 'Answering the committee' },
+      { src: "assets/photos/defense/13-134.jpg", caption: 'Answering the committee' },
+      { src: "assets/photos/defense/14-162.jpg", caption: 'The committee returns with the diploma' },
+      { src: "assets/photos/defense/15-phone-1116.jpg", caption: 'The laudatio' },
+      { src: "assets/photos/defense/16-194.jpg", caption: 'Diploma in hand' },
+      { src: "assets/photos/defense/17-225.jpg", caption: 'With the committee and my paranymph, Arianna Menciassi joining online' },
+      { src: "assets/photos/defense/18-227.jpg", caption: 'The committee, after the ceremony' },
+      { src: "assets/photos/defense/19-279.jpg", caption: 'Celebrating with colleagues and friends' },
+      { src: "assets/photos/defense/20-286.jpg", caption: 'A toast with the committee' }
+    ] },
     { id: "icra-2026", kind: "trips", title: "ICRA 2026", place: "Vienna", year: 2026, photos: [
       { src: "assets/photos/li/badges-1.jpg", caption: '“Approachable! Ask me anything!” badges for first-time attendees' },
       { src: "assets/photos/li/icra26-2.jpg", caption: '3D-printed badges' },

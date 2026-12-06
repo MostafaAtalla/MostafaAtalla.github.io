@@ -800,15 +800,16 @@
     const vthumb = (id) => YT_POSTER[id] ? `${YT_POSTER[id]}-1600.webp` : `https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg`;
     const thesisCard = (p) => `
         <article class="pub2 thesis-card" id="${p.id}">
-          <a class="th-spread" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener" aria-label="Open the dissertation"><span class="th-back"><img src="${esc(p.banner)}" alt="" loading="lazy"></span><span class="th-front"><img src="${esc(p.cover)}" alt="Cover of the dissertation ${esc(p.title)}" loading="lazy"></span></a>
+          <div class="th-left"><a class="th-spread" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener" aria-label="Open the dissertation"><span class="th-back"><img src="${esc(p.banner)}" alt="" loading="lazy"></span><span class="th-front"><img src="${esc(p.cover)}" alt="Cover of the dissertation ${esc(p.title)}" loading="lazy"></span></a>
+            ${(p.videos || []).length ? `<div class="th-vids"><span class="th-vk">Watch</span>${p.videos.map((v) => `<button type="button" class="th-vid" data-play="${esc(v.id)}" data-title="${esc(v.t)}"><span class="th-vimg"><img src="${vthumb(v.id)}" alt="" loading="lazy"><span class="th-play" aria-hidden="true">▶</span></span><span class="th-vt"><b>${esc(v.t)}</b><small>${esc(v.len)}</small></span></button>`).join("")}</div>` : ""}</div>
           <div class="pub-txt th-txt">
             <div class="pub-tags"><span class="tag pub-cv">${esc(p.cv)}</span><span class="tag tide">PhD dissertation · ${p.year}</span></div>
-            <h4 class="title">${esc(p.title)}</h4>
-            ${p.hl ? `<p class="hl">${esc(p.hl)}</p>` : ""}
-            <p class="authors">${meName(p.authors)}</p>
-            <p class="venue">${esc(p.venue)}, ${p.year}</p>
+            <h4 class="th-title"><span class="th-t1">${esc(p.title.split(":")[0])}</span><span class="th-t2">${esc((p.title.split(":")[1] || "").trim())}</span></h4>
+            ${p.hl ? `<p class="th-sum">${esc(p.hl)}</p>` : ""}
+            ${(p.contrib || []).length ? `<ul class="th-con">${p.contrib.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+            <p class="th-by"><b>${esc(p.authors.replace("M. A.", "Mostafa A."))}</b><span>PhD dissertation, TU Delft, ${p.year}</span></p>
             <div class="actions"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">Read the dissertation ↗</a><button type="button" data-cite="${p.id}">Copy citation</button></div>
-            ${(p.videos || []).length ? `<div class="th-vids"><span class="th-vk">Watch</span>${p.videos.map((v) => `<button type="button" class="th-vid" data-play="${esc(v.id)}" data-title="${esc(v.t)}"><span class="th-vimg"><img src="${vthumb(v.id)}" alt="" loading="lazy"><span class="th-play" aria-hidden="true">▶</span></span><span class="th-vt"><b>${esc(v.t)}</b><small>${esc(v.len)}</small></span></button>`).join("")}</div>` : ""}
+
           </div></article>`;
     function render() {
       const list = ALL.filter((p) => (state.type === "all" || p.cat === state.type) && (!state.q || (p.title + p.authors + p.venue + p.year + (p.hl || "") + p.cv).toLowerCase().includes(state.q)));

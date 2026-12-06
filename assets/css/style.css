@@ -3285,3 +3285,36 @@ html[data-theme="dark"] .th-pk { color: #8CC3CA; }
 .photo-grid.timeline { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .photo-grid.timeline button { margin: 0; aspect-ratio: 3 / 2; }
 .photo-grid.timeline button img { height: 100%; object-fit: cover; }
+
+/* Story layout for milestone albums (PhD defense) */
+.dstory-intro { max-width: 640px; color: var(--ink-2); font-size: 1.02rem; line-height: 1.55; margin: 6px 0 0; }
+.dstory.photo-grid { columns: auto; display: block; position: relative; margin-top: 34px; padding-left: 118px; }
+.dstory::before { content: ""; position: absolute; left: 84px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--tide), var(--brass)); }
+.ds-ch { position: relative; margin: 0 0 56px; }
+.ds-t { position: absolute; left: -118px; top: 4px; width: 70px; text-align: right; font: 500 .92rem var(--mono); color: var(--tide); }
+.ds-dot { position: absolute; left: -41px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 3px solid var(--tide); }
+.ds-ch.last .ds-dot { border-color: var(--brass); }
+.ds-ch h3 { font-family: var(--display); font-weight: 500; font-size: 1.7rem; margin: 0 0 4px; line-height: 1.2; }
+.ds-ch p { margin: 0 0 14px; color: var(--ink-2); line-height: 1.5; max-width: 640px; }
+.ds-grid { display: grid; grid-template-columns: 2.1fr 1fr; gap: 12px; }
+.ds-ch.wide .ds-grid { grid-template-columns: 1fr; }
+.dstory button { display: block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background: var(--paper-2); border-radius: 12px; overflow: hidden; cursor: zoom-in; break-inside: auto; }
+.dstory button img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.dstory button:hover img { transform: scale(1.02); }
+.ds-lead { aspect-ratio: 3 / 2; }
+.ds-ch.wide .ds-lead { aspect-ratio: 21 / 9; }
+.ds-ch.wide .ds-lead img { object-position: 50% 30%; }
+.ds-side { display: grid; gap: 12px; grid-auto-rows: 1fr; }
+.ds-s { border-radius: 10px !important; }
+.dstory-all { font-size: .85rem; margin: -24px 0 0; }
+@media (max-width: 700px) {
+  .dstory.photo-grid { padding-left: 30px; }
+  .dstory::before { left: 6px; }
+  .ds-t { position: static; display: block; text-align: left; width: auto; margin-bottom: 2px; }
+  .ds-dot { left: -31px; top: 2px; }
+  .ds-ch h3 { font-size: 1.35rem; }
+  .ds-grid { grid-template-columns: 1fr; }
+  .ds-side { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
+  .ds-s { aspect-ratio: 3 / 2; }
+  .ds-ch.wide .ds-lead { aspect-ratio: 3 / 2; }
+}

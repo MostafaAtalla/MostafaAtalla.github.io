@@ -18,7 +18,7 @@ window.SITE = {
     affiliation: "TU Delft",
     location: "Delft, The Netherlands",
     email: "mostafa.a.atalla@gmail.com",
-    cv: "assets/docs/Atalla_CV.pdf",
+    cv: "assets/docs/Atalla_CV.pdf?v=bcf0e32e",
     portrait: "", // e.g. "assets/photos/portrait.jpg"
     // References: shown on the Contact page with email only
     references: [

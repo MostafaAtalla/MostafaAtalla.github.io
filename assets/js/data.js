@@ -850,7 +850,7 @@ window.SITE = {
       { src: "assets/photos/defense/14-162.jpg", caption: 'The committee returns with the diploma' },
       { src: "assets/photos/defense/15-phone-1116.jpg", caption: 'The laudatio' },
       { src: "assets/photos/defense/16-194.jpg", caption: 'Diploma in hand' },
-      { src: "assets/photos/defense/17-225.jpg", caption: 'With the committee and my paranymph, Arianna Menciassi joining online' },
+      { src: "assets/photos/defense/17-225.jpg", caption: 'With the committee and my paranymph, Prof. Arianna Menciassi joining online' },
       { src: "assets/photos/defense/18-227.jpg", caption: 'The committee, after the ceremony' },
       { src: "assets/photos/defense/19-279.jpg", caption: 'Celebrating with colleagues and friends' },
       { src: "assets/photos/defense/20-286.jpg", caption: 'A toast with the committee' }

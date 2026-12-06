@@ -783,19 +783,17 @@
     $("#pub-q").addEventListener("input", (e) => { state.q = e.target.value.toLowerCase(); render(); });
     const cite = (p) => `${p.authors}, "${p.title}," ${p.venue}, ${p.year}.${p.doi ? " doi:" + p.doi : ""}`;
     const media = (p) => p.img ? `<img src="${esc(p.img)}" alt="Figure from ${esc(p.title)}" loading="lazy">`
-      : p.video ? (YT_POSTER[p.video] ? `<img src="${YT_POSTER[p.video]}-1600.webp" alt="" loading="lazy">` : `<img src="https://i.ytimg.com/vi/${esc(p.video)}/maxresdefault.jpg" alt="" loading="lazy">`)
       : `<span class="pub-ph">${esc(SHORT[p.cat] || "")}<b>${p.year}</b></span>`;
     const card = (p) => `
         <article class="pub2" id="${p.id}">
-          <div class="pub-media">${media(p)}${p.video ? `<button class="pub-play" data-vid="${esc(p.video)}" aria-label="Play video">${ICON.play}</button>` : ""}</div>
+          <div class="pub-media">${media(p)}</div>
           <div class="pub-txt">
             <div class="pub-tags"><span class="tag pub-cv">${esc(p.cv)}</span>${p.status && p.cat !== "review" && p.cat !== "prep" ? `<span class="tag tide">${esc(p.status)}</span>` : ""}${p.cat === "review" ? "" : (p.also || []).filter((a) => a.award).map((a) => `<span class="tag brass">★ ${esc(a.award)}</span>`).join("")}</div>
-            <h4 class="title">${esc(p.title)}</h4>
-            ${p.hl ? `<p class="hl">${esc(p.hl)}</p>` : ""}
-            <p class="authors">${meName(p.authors)}</p>
-            <p class="venue">${esc(p.venue)}${p.cat === "prep" || p.cat === "review" || /\b(19|20)\d\d\b/.test(p.venue) ? "" : `, ${p.year}`}</p>
-            ${(p.also || []).length ? `<ul class="also">${p.also.map((a) => `<li>${esc(a.t)}${a.award ? ` · <b>${esc(a.award)}</b>` : ""}</li>`).join("")}</ul>` : ""}
-            <div class="actions">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}${p.cat === "prep" ? "" : `<button type="button" data-cite="${p.id}">Copy citation</button>`}</div>
+            <h4 class="title" title="${esc(p.title)}">${esc(p.title)}</h4>
+            ${p.hl ? `<p class="hl" title="${esc(p.hl)}">${esc(p.hl)}</p>` : ""}
+            <p class="authors" title="${esc(p.authors)}">${meName(p.authors)}</p>
+            <p class="venue" title="${esc(p.venue)}">${esc(p.venue)}${p.cat === "prep" || p.cat === "review" || /\b(19|20)\d\d\b/.test(p.venue) ? "" : `, ${p.year}`}</p>
+            <div class="actions">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}${p.video ? `<button type="button" class="act-video" data-play="${esc(p.video)}" data-title="${esc(p.title)}">▶ Video</button>` : ""}${p.cat === "prep" ? "" : `<button type="button" data-cite="${p.id}">Copy citation</button>`}${(p.also || []).length ? `<details class="act-also"><summary>Presented at (${p.also.length})</summary><ul>${p.also.map((a) => `<li>${esc(a.t)}${a.award ? ` · <b>${esc(a.award)}</b>` : ""}</li>`).join("")}</ul></details>` : ""}</div>
           </div></article>`;
     const vthumb = (id) => YT_POSTER[id] ? `${YT_POSTER[id]}-1600.webp` : `https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg`;
     const thesisCard = (p) => `

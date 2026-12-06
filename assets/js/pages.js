@@ -919,7 +919,7 @@
       }
       grid.className = "grid c3 albums";
       grid.innerHTML = S.albums.filter((a) => year === "all" || String(a.year) === year).map((a) => {
-        const first = a.photos.find((p) => p.src);
+        const first = a.cover ? { src: a.cover } : a.photos.find((p) => p.src);
         const stack = a.photos.slice(1, 3).map((p) => `<img class="stack" src="${esc(p.src)}" alt="" loading="lazy">`).join("");
         return `<a class="card album" href="#${a.id}"><div class="cover">${first ? `<img src="${esc(first.src)}" alt="" loading="lazy">` : coverSVG(a.id, { alt: "" })}${stack}<span class="count">${a.photos.length} photo${a.photos.length === 1 ? "" : "s"}</span></div><div class="body"><div class="meta"><span>${esc([a.place, a.year].filter(Boolean).join(" · "))}</span></div><h3>${esc(a.title)}</h3></div></a>`;
       }).join("");
@@ -928,8 +928,8 @@
       const a = S.albums.find((x) => x.id === id);
       if (!a) { view.hidden = true; grid.hidden = false; chips.hidden = false; return false; }
       grid.hidden = true; chips.hidden = true; view.hidden = false;
-      view.innerHTML = `<div class="head"><div><a class="link-arrow" href="#gallery" id="back">← All albums</a><h2>${esc(a.title)}</h2><p class="muted">${esc([a.place, a.year].filter(Boolean).join(" · "))}</p></div></div>
-        <div class="photo-grid">${a.photos.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}">${photoArt(p, a, i)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</button>`).join("")}</div>`;
+      view.innerHTML = `<div class="head"><div><a class="link-arrow" href="#gallery" id="back">← All albums</a><h2>${esc(a.title)}</h2><p class="muted">${esc([a.place, a.year].filter(Boolean).join(" · "))}</p>${a.credit ? `<p class="muted album-credit">${esc(a.credit)}</p>` : ""}</div></div>
+        <div class="photo-grid${a.timeline ? " timeline" : ""}">${a.photos.map((p, i) => `<button data-i="${i}" aria-label="Open photo ${i + 1}">${photoArt(p, a, i)}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</button>`).join("")}</div>`;
       view.querySelector(".photo-grid").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) lightbox(a, a.photos, +b.dataset.i); });
       $("#gallery").scrollIntoView();
       return true;

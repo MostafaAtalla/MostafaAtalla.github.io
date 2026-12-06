@@ -3280,3 +3280,8 @@ html[data-theme="dark"] .th-pk { color: #8CC3CA; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .th-pk { color: #8CC3CA; } }
 .th-people p { text-align: left !important; hyphens: manual; }
 .th-pm { display: block; }
+.album-credit { font-size: .8rem; margin-top: 2px; }
+/* Albums that tell a sequence: read left to right, row by row */
+.photo-grid.timeline { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.photo-grid.timeline button { margin: 0; aspect-ratio: 3 / 2; }
+.photo-grid.timeline button img { height: 100%; object-fit: cover; }

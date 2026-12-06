@@ -341,11 +341,11 @@
     });
 
     /* --- dials: animated gauges with a breakdown on hover --- */
-    const P = S.publications, cnt = (t) => P.filter((p) => p.type === t).length;
+    const P = S.publications, cnt = (t) => P.filter((p) => p.type === t && p.status !== "under review").length, rev = P.filter((p) => p.status === "under review").length;
     const awardsN = S.awards.filter((a) => a.kind === "award").length, grantsN = S.awards.filter((a) => a.kind === "grant").length;
     const dials = [
-      { n: cnt("journal") + cnt("conference"), l: "Papers", sub: `${cnt("journal")} journal · ${cnt("conference")} conference`, href: "publications.html", c: "#7FB2F0", max: 20 },
-      { n: cnt("patent"), l: "Patents", sub: "NL and US, granted", href: "publications.html#patent", c: "#45B7AD", max: 4 },
+      { n: cnt("journal") + cnt("conference"), l: "Papers", sub: `${cnt("journal")} journal · ${cnt("conference")} conference · ${rev} under review`, href: "publications.html", c: "#7FB2F0", max: 20 },
+      { n: cnt("patent"), l: "Patents", sub: "granted in NL, US and China", href: "publications.html#patent", c: "#45B7AD", max: 4 },
       { n: awardsN, l: "Awards", sub: grantsN ? `plus ${grantsN} grants and scholarships` : "conference and academic awards", href: "awards.html", c: "#F48FA8", max: 10 },
       { n: sup.length, l: "MSc theses", sub: `${withPaper} led to co-authored work`, href: "teaching.html#orchestra", c: "#FFC94D", max: 10 }
     ];

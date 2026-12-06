@@ -257,7 +257,9 @@ window.SITE = {
       doi: "10.4233/uuid:03d8697a-d8ba-47b4-b779-892ae2e980c4", img: "assets/img/thesis/cover-front.jpg", cover: "assets/img/thesis/cover-front.jpg", banner: "assets/img/thesis/davinci-band.jpg",
       videos: [{ id: "pBPTiyE4l84", t: "Dissertation defense", len: "58:29" }, { id: "Jq_5KxhyKdg", t: "Ceremony and laudatio", len: "9:00" }, { id: "VXnhmwvI3oM", t: "The Maestro: short movie", len: "10:50" }],
       hl: "Engineering robots with friction rather than around it, and controlling it actively for safer and more functional physical interaction.",
-      contrib: ["Active friction modulation", "Motion-encoded friction anisotropy", "Friction-controlled locomotion"] },
+      contrib: ["Active friction modulation", "Motion-encoded friction anisotropy", "Friction-controlled locomotion"],
+      promotors: [{ n: "Dr. Michaël Wiertlewski", a: "TU Delft" }, { n: "Dr. Aimée Sakes", a: "TU Delft" }, { n: "Prof. Paul Breedveld", a: "TU Delft" }],
+      committee: [{ n: "Prof. Jenny Dankelman", a: "TU Delft" }, { n: "Prof. Just Herder", a: "TU Delft" }, { n: "Prof. Arianna Menciassi", a: "Scuola Superiore Sant’Anna" }, { n: "Prof. Robert J. Webster III", a: "Vanderbilt University" }] },
 
     { id: "J1", type: "journal", cat: "review", cv: "U2", year: 2026, status: "under review",
       title: "OSCAR: An Ovipositor-Inspired Self-Propelling Capsule Robot for Colonoscopy",

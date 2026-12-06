@@ -22,9 +22,9 @@ window.SITE = {
     portrait: "", // e.g. "assets/photos/portrait.jpg"
     // References: shown on the Contact page with email only
     references: [
-      { name: "Prof. dr. ir. Paul Breedveld", title: "Full Professor, Faculty of Mechanical Engineering, TU Delft", email: "p.breedveld@tudelft.nl" },
-      { name: "Dr. ir. Aimée Sakes", title: "Associate Professor, Faculty of Mechanical Engineering, TU Delft", email: "a.sakes@tudelft.nl" },
       { name: "Dr. Michaël Wiertlewski", title: "Associate Professor, Faculty of Mechanical Engineering, TU Delft", email: "m.wiertlewski@tudelft.nl" },
+      { name: "Dr. ir. Aimée Sakes", title: "Associate Professor, Faculty of Mechanical Engineering, TU Delft", email: "a.sakes@tudelft.nl" },
+      { name: "Prof. dr. ir. Paul Breedveld", title: "Full Professor, Faculty of Mechanical Engineering, TU Delft", email: "p.breedveld@tudelft.nl" },
       { name: "Prof. dr. ir. Gijs Krijnen", title: "Full Professor, Faculty of EEMCS, University of Twente", email: "gijs.krijnen@utwente.nl" },
       { name: "Prof. Robert J. Webster III", title: "Richard A. Schroeder Professor of Mechanical Engineering, Vanderbilt University", email: "robert.webster@vanderbilt.edu" }
     ],

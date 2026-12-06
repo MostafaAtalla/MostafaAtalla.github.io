@@ -3235,3 +3235,38 @@ html[data-theme="dark"] .th-t1, html[data-theme="dark"] .th-by b { color: #E8A55
 .pub-cv { background: color-mix(in srgb, var(--acc-teal) 12%, transparent) !important; color: var(--acc-teal) !important; border-color: color-mix(in srgb, var(--acc-teal) 40%, transparent) !important; font-weight: 600; }
 html[data-theme="dark"] .chip[aria-pressed="true"] { color: #0F1720 !important; } html[data-theme="dark"] .chip[aria-pressed="true"] .count { color: rgba(15,23,32,.7) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #0F1720 !important; } html:not([data-theme="light"]) .chip[aria-pressed="true"] .count { color: rgba(15,23,32,.7) !important; } }
+
+/* ===== Publications: uniform entry boxes ===== */
+#pubs .pub2:not(.thesis-card) { grid-template-columns: 280px minmax(0, 1fr); gap: 24px; height: 246px; padding: 18px; align-items: stretch; }
+#pubs .pub2:not(.thesis-card) .pub-media { width: 280px; height: 210px; aspect-ratio: auto; align-self: center; }
+#pubs .pub2:not(.thesis-card) .pub-media img { object-fit: contain; padding: 6px; }
+#pubs .pub2:not(.thesis-card) .pub-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; height: 210px; align-self: center; }
+#pubs .pub2 .title { font-size: 1.12rem !important; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+#pubs .pub2 .hl { font-size: .88rem !important; line-height: 1.4; margin: 0 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: left !important; }
+#pubs .pub2 .authors, #pubs .pub2 .venue { font-size: .8rem !important; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left !important; }
+#pubs .pub2 .actions { margin-top: auto !important; align-items: center; position: relative; }
+#pubs .pub2 .pub-tags { display: flex; flex-wrap: nowrap; gap: 6px; overflow: hidden; }
+.act-also { position: relative; }
+.act-also summary { list-style: none; cursor: pointer; font: 500 .72rem var(--mono); padding: 4px 8px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-2); }
+.act-also summary::-webkit-details-marker { display: none; }
+.act-also[open] summary { border-color: var(--acc-teal); color: var(--acc-teal); }
+.act-also ul { position: absolute; z-index: 20; bottom: calc(100% + 6px); left: 0; width: min(420px, 80vw); margin: 0; padding: 10px 14px 10px 26px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--shadow); font-size: .8rem; color: var(--ink-2); display: grid; gap: 4px; }
+/* tags and actions in the contact-button style */
+#pubs .tag { font: 600 .7rem/1 var(--body) !important; letter-spacing: .02em !important; text-transform: none !important; padding: 6px 10px !important; border-radius: 999px !important; }
+.pub-cv { background: #0B6662 !important; color: #fff !important; border: 0 !important; }
+#pubs .tag.tide { background: color-mix(in srgb, #0B6662 10%, transparent) !important; color: #0B6662 !important; }
+#pubs .tag.brass { background: color-mix(in srgb, #B98A2E 14%, transparent) !important; color: #8A6418 !important; }
+#pubs .pub2 .actions a, #pubs .pub2 .actions button { border-radius: 999px !important; font: 500 .74rem var(--body) !important; padding: 5px 11px !important; }
+#pubs .pub2 .actions .act-video { background: #0B6662 !important; border-color: #0B6662 !important; color: #fff !important; }
+.chip[aria-pressed="true"] { background: #0B6662 !important; border-color: #0B6662 !important; color: #fff !important; }
+.chip[aria-pressed="true"] .count { color: rgba(255,255,255,.8) !important; }
+html[data-theme="dark"] .pub-cv, html[data-theme="dark"] #pubs .actions .act-video, html[data-theme="dark"] .chip[aria-pressed="true"] { background: #45B7AD !important; border-color: #45B7AD !important; color: #0F1720 !important; }
+html[data-theme="dark"] #pubs .tag.tide { color: #5FB8AE !important; } html[data-theme="dark"] #pubs .tag.brass { color: #E9C77B !important; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .pub-cv, html:not([data-theme="light"]) #pubs .actions .act-video, html:not([data-theme="light"]) .chip[aria-pressed="true"] { background: #45B7AD !important; border-color: #45B7AD !important; color: #0F1720 !important; } html:not([data-theme="light"]) #pubs .tag.tide { color: #5FB8AE !important; } html:not([data-theme="light"]) #pubs .tag.brass { color: #E9C77B !important; } }
+@media (max-width: 760px) {
+  #pubs .pub2:not(.thesis-card) { grid-template-columns: 1fr; height: auto; }
+  #pubs .pub2:not(.thesis-card) .pub-media { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  #pubs .pub2:not(.thesis-card) .pub-txt { height: auto; }
+  #pubs .pub2 .authors, #pubs .pub2 .venue { white-space: normal; }
+}
+.act-also summary { font: 500 .74rem var(--body) !important; padding: 5px 11px !important; }

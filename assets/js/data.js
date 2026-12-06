@@ -254,7 +254,8 @@ window.SITE = {
     { id: "T1", type: "thesis", cat: "thesis", cv: "D1", year: 2026,
       title: "When Friction Meets Function: Engineering Medical Instruments with Friction to Glide, Grip and Propel",
       authors: "M. A. Atalla", venue: "PhD dissertation, Delft University of Technology",
-      doi: "10.4233/uuid:03d8697a-d8ba-47b4-b779-892ae2e980c4", video: "pBPTiyE4l84", img: "assets/photos/defense-day.jpg",
+      doi: "10.4233/uuid:03d8697a-d8ba-47b4-b779-892ae2e980c4", img: "assets/img/thesis/cover-front.jpg", cover: "assets/img/thesis/cover-front.jpg", banner: "assets/img/thesis/davinci-band.jpg",
+      videos: [{ id: "pBPTiyE4l84", t: "Dissertation defense", len: "58:29" }, { id: "Jq_5KxhyKdg", t: "Ceremony and laudatio", len: "9:00" }, { id: "VXnhmwvI3oM", t: "The Maestro: short movie of the day", len: "10:50" }],
       hl: "Friction treated as a design variable: modulated by ultrasound to glide, switched on to grip, and coordinated across contacts to propel." },
 
     { id: "J1", type: "journal", cat: "review", cv: "U2", year: 2026, status: "under review",

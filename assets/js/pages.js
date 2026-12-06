@@ -762,42 +762,56 @@
 
   /* ================= PUBLICATIONS ================= */
   function publications() {
+    // Categories and order exactly as in the CV
+    const CATS = [
+      ["journal", "Published Journal Articles", "Journal articles"],
+      ["review", "Journal Manuscripts Under Review", "Under review"],
+      ["prep", "Journal Manuscripts in Preparation", "In preparation"],
+      ["conference", "Full Conference Papers (Published or Accepted)", "Conference papers"],
+      ["abstract", "Conference Abstracts and Extended Abstracts", "Abstracts"],
+      ["thesis", "Doctoral Dissertation", "Dissertation"],
+      ["patent", "Patents", "Patents"]
+    ];
+    const SHORT = Object.fromEntries(CATS.map(([k, , s]) => [k, s]));
+    const num = (p) => +(String(p.cv || "").replace(/\D/g, "") || 99);
     const state = { type: "all", q: "" };
-    const types = ["all", "journal", "conference", "abstract", "patent", "thesis"];
-    const count = (t) => t === "all" ? S.publications.length : S.publications.filter((p) => p.type === t).length;
+    const ALL = S.publications.filter((p) => p.cat);
+    const count = (t) => t === "all" ? ALL.length : ALL.filter((p) => p.cat === t).length;
     const chips = $("#pub-chips");
-    chips.innerHTML = types.filter((t) => count(t)).map((t) => `<button class="chip" data-t="${t}" aria-pressed="${t === "all"}">${t === "all" ? "All" : TYPE_LABEL[t]}<span class="count">${count(t)}</span></button>`).join("");
+    chips.innerHTML = [["all", "", "All"], ...CATS].filter(([k]) => count(k)).map(([k, , l]) => `<button class="chip" data-t="${k}" aria-pressed="${k === "all"}">${esc(l)}<span class="count">${count(k)}</span></button>`).join("");
     chips.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; state.type = b.dataset.t; chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b)); render(); });
     $("#pub-q").addEventListener("input", (e) => { state.q = e.target.value.toLowerCase(); render(); });
     const cite = (p) => `${p.authors}, "${p.title}," ${p.venue}, ${p.year}.${p.doi ? " doi:" + p.doi : ""}`;
     const media = (p) => p.img ? `<img src="${esc(p.img)}" alt="Figure from ${esc(p.title)}" loading="lazy">`
       : p.video ? (YT_POSTER[p.video] ? `<img src="${YT_POSTER[p.video]}-1600.webp" alt="" loading="lazy">` : `<img src="https://i.ytimg.com/vi/${esc(p.video)}/maxresdefault.jpg" alt="" loading="lazy">`)
-      : `<span class="pub-ph">${esc(TYPE_LABEL[p.type])}<b>${p.year}</b></span>`;
-    function render() {
-      const list = S.publications.filter((p) => (state.type === "all" || p.type === state.type) && (!state.q || (p.title + p.authors + p.venue + p.year + (p.hl || "")).toLowerCase().includes(state.q)));
-      const years = [...new Set(list.map((p) => p.year))].sort((a, b) => b - a);
-      $("#pubs").innerHTML = list.length ? years.map((y) => `<div class="pub-year" data-nav="${y}"><h3>${y}</h3><div class="pub-list">${list.filter((p) => p.year === y).map((p) => `
+      : `<span class="pub-ph">${esc(SHORT[p.cat] || "")}<b>${p.year}</b></span>`;
+    const card = (p) => `
         <article class="pub2" id="${p.id}">
           <div class="pub-media">${media(p)}${p.video ? `<button class="pub-play" data-vid="${esc(p.video)}" aria-label="Play video">${ICON.play}</button>` : ""}</div>
           <div class="pub-txt">
-            <div class="pub-tags"><span class="tag">${TYPE_LABEL[p.type]}</span>${p.status ? `<span class="tag tide">${esc(p.status)}</span>` : ""}${(p.also || []).filter((a) => a.award).map((a) => `<span class="tag brass">★ ${esc(a.award)}</span>`).join("")}</div>
+            <div class="pub-tags"><span class="tag pub-cv">${esc(p.cv)}</span>${p.status && p.cat !== "review" && p.cat !== "prep" ? `<span class="tag tide">${esc(p.status)}</span>` : ""}${p.cat === "review" ? "" : (p.also || []).filter((a) => a.award).map((a) => `<span class="tag brass">★ ${esc(a.award)}</span>`).join("")}</div>
             <h4 class="title">${esc(p.title)}</h4>
             ${p.hl ? `<p class="hl">${esc(p.hl)}</p>` : ""}
             <p class="authors">${meName(p.authors)}</p>
-            <p class="venue">${esc(p.venue)}</p>
+            <p class="venue">${esc(p.venue)}${p.cat === "prep" || p.cat === "review" || /\b(19|20)\d\d\b/.test(p.venue) ? "" : `, ${p.year}`}</p>
             ${(p.also || []).length ? `<ul class="also">${p.also.map((a) => `<li>${esc(a.t)}${a.award ? ` · <b>${esc(a.award)}</b>` : ""}</li>`).join("")}</ul>` : ""}
-            <div class="actions">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}<button type="button" data-cite="${p.id}">Copy citation</button></div>
-          </div></article>`).join("")}</div></div>`).join("") : `<p class="pub-empty">No publications match “${esc(state.q)}”.</p>`;
+            <div class="actions">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}${p.cat === "prep" ? "" : `<button type="button" data-cite="${p.id}">Copy citation</button>`}</div>
+          </div></article>`;
+    function render() {
+      const list = ALL.filter((p) => (state.type === "all" || p.cat === state.type) && (!state.q || (p.title + p.authors + p.venue + p.year + (p.hl || "") + p.cv).toLowerCase().includes(state.q)));
+      $("#pubs").innerHTML = list.length ? CATS.filter(([k]) => list.some((p) => p.cat === k)).map(([k, name]) => `<section class="pub-cat" data-nav="${esc(SHORT[k])}" id="cat-${k}"><h3 class="pub-cat-h">${esc(name)}<span>${list.filter((p) => p.cat === k).length}</span></h3><div class="pub-list">${list.filter((p) => p.cat === k).sort((a, b) => num(a) - num(b)).map(card).join("")}</div></section>`).join("") : `<p class="pub-empty">No publications match “${esc(state.q)}”.</p>`;
     }
     $("#pubs").addEventListener("click", (e) => {
       const b = e.target.closest("[data-cite]"); if (b) copy(cite(pubById[b.dataset.cite]), "Citation copied");
       const v = e.target.closest("[data-vid]"); if (v) { const box = v.closest(".pub-media"); box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.dataset.vid)}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; box.classList.add("playing"); }
     });
+    const legacy = { journal: "journal", conference: "conference", abstract: "abstract", patent: "patent", thesis: "thesis", review: "review", prep: "prep" };
     const h = location.hash.slice(1);
-    if (types.includes(h)) { state.type = h; chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.t === h)); }
+    if (legacy[h] && count(h)) { state.type = h; chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.t === h)); }
     render();
     if (pubById[h]) { const el = document.getElementById(h); el?.scrollIntoView({ block: "center" }); el?.classList.add("flash"); }
   }
+
 
   /* ================= PERSPECTIVES ================= */
   function perspectives() {

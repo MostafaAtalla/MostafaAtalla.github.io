@@ -797,12 +797,29 @@
             ${(p.also || []).length ? `<ul class="also">${p.also.map((a) => `<li>${esc(a.t)}${a.award ? ` · <b>${esc(a.award)}</b>` : ""}</li>`).join("")}</ul>` : ""}
             <div class="actions">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">View ↗</a>` : ""}${p.cat === "prep" ? "" : `<button type="button" data-cite="${p.id}">Copy citation</button>`}</div>
           </div></article>`;
+    const vthumb = (id) => YT_POSTER[id] ? `${YT_POSTER[id]}-1600.webp` : `https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg`;
+    const thesisCard = (p) => `
+        <article class="pub2 thesis-card" id="${p.id}">
+          <a class="th-spread" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener" aria-label="Open the dissertation"><span class="th-back"><img src="${esc(p.banner)}" alt="" loading="lazy"></span><span class="th-front"><img src="${esc(p.cover)}" alt="Cover of the dissertation ${esc(p.title)}" loading="lazy"></span></a>
+          <div class="pub-txt th-txt">
+            <div class="pub-tags"><span class="tag pub-cv">${esc(p.cv)}</span><span class="tag tide">PhD dissertation · ${p.year}</span></div>
+            <h4 class="title">${esc(p.title)}</h4>
+            ${p.hl ? `<p class="hl">${esc(p.hl)}</p>` : ""}
+            <p class="authors">${meName(p.authors)}</p>
+            <p class="venue">${esc(p.venue)}, ${p.year}</p>
+            <div class="actions"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">Read the dissertation ↗</a><button type="button" data-cite="${p.id}">Copy citation</button></div>
+            ${(p.videos || []).length ? `<div class="th-vids"><span class="th-vk">Watch</span>${p.videos.map((v) => `<button type="button" class="th-vid" data-play="${esc(v.id)}" data-title="${esc(v.t)}"><span class="th-vimg"><img src="${vthumb(v.id)}" alt="" loading="lazy"><span class="th-play" aria-hidden="true">▶</span></span><span class="th-vt"><b>${esc(v.t)}</b><small>${esc(v.len)}</small></span></button>`).join("")}</div>` : ""}
+          </div></article>`;
     function render() {
       const list = ALL.filter((p) => (state.type === "all" || p.cat === state.type) && (!state.q || (p.title + p.authors + p.venue + p.year + (p.hl || "") + p.cv).toLowerCase().includes(state.q)));
-      $("#pubs").innerHTML = list.length ? CATS.filter(([k]) => list.some((p) => p.cat === k)).map(([k, name]) => `<section class="pub-cat" data-nav="${esc(SHORT[k])}" id="cat-${k}"><h3 class="pub-cat-h">${esc(name)}<span>${list.filter((p) => p.cat === k).length}</span></h3><div class="pub-list">${list.filter((p) => p.cat === k).sort((a, b) => num(a) - num(b)).map(card).join("")}</div></section>`).join("") : `<p class="pub-empty">No publications match “${esc(state.q)}”.</p>`;
+      $("#pubs").innerHTML = list.length ? CATS.filter(([k]) => list.some((p) => p.cat === k)).map(([k, name]) => `<section class="pub-cat" data-nav="${esc(SHORT[k])}" id="cat-${k}"><h3 class="pub-cat-h">${esc(name)}<span>${list.filter((p) => p.cat === k).length}</span></h3><div class="pub-list">${list.filter((p) => p.cat === k).sort((a, b) => num(a) - num(b)).map((p) => p.cat === "thesis" ? thesisCard(p) : card(p)).join("")}</div></section>`).join("") : `<p class="pub-empty">No publications match “${esc(state.q)}”.</p>`;
     }
     $("#pubs").addEventListener("click", (e) => {
       const b = e.target.closest("[data-cite]"); if (b) copy(cite(pubById[b.dataset.cite]), "Citation copied");
+      const pv = e.target.closest("[data-play]"); if (pv) { const m = document.createElement("div"); m.className = "modal vid-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", pv.dataset.title);
+        m.innerHTML = `<div class="modal-card vm-card"><button class="modal-x" aria-label="Close">${ICON.close}</button><div class="vm-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(pv.dataset.play)}?autoplay=1&rel=0&playsinline=1" title="${esc(pv.dataset.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>`;
+        const close = () => { m.remove(); document.body.style.overflow = ""; removeEventListener("keydown", key); }; const key = (ev) => { if (ev.key === "Escape") close(); };
+        m.addEventListener("click", (ev) => { if (ev.target === m || ev.target.closest(".modal-x")) close(); }); addEventListener("keydown", key); document.body.appendChild(m); document.body.style.overflow = "hidden"; return; }
       const v = e.target.closest("[data-vid]"); if (v) { const box = v.closest(".pub-media"); box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.dataset.vid)}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; box.classList.add("playing"); }
     });
     const legacy = { journal: "journal", conference: "conference", abstract: "abstract", patent: "patent", thesis: "thesis", review: "review", prep: "prep" };

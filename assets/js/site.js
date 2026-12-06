@@ -93,6 +93,7 @@
     /* Brand icons: Font Awesome Free 6.5.2 (CC BY 4.0, fontawesome.com/license/free) */
     linkedin: '<svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>',
     youtube: '<svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>',
+    orcid: '<svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="118" fill="none" stroke="currentColor" stroke-width="18"/><rect x="76" y="104" width="18" height="88" rx="3" fill="currentColor"/><circle cx="85" cy="78" r="12" fill="currentColor"/><path d="M114 104h34c29 0 46 20 46 44s-17 44-46 44h-34zm18 16v56h16c19 0 28-13 28-28s-9-28-28-28z" fill="currentColor"/></svg>',
     gscholar: '<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
     video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg>',
@@ -191,6 +192,7 @@
       { k: "linkedin", href: L.linkedin, label: "LinkedIn", sub: "mostafa-atalla193", icon: ICON.linkedin, ext: true },
       { k: "youtube", href: L.youtube, label: "YouTube", sub: "@mostafaaatalla", icon: ICON.youtube, ext: true },
       { k: "scholar", href: L.scholar, label: "Google Scholar", sub: "Publications and citations", icon: ICON.gscholar, ext: true },
+      { k: "orcid", href: L.orcid, label: "ORCID", sub: "0000-0002-0861-8142", icon: ICON.orcid, ext: true },
       { k: "cv", href: S.person.cv, label: "CV", sub: "Download PDF", icon: ICON.doc, ext: true }
     ].filter((x) => x.href);
     return items.map((x) => big

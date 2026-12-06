@@ -31,8 +31,8 @@ window.SITE = {
     links: {
       // Paste your full profile URLs. Empty links are hidden automatically.
       linkedin: "https://www.linkedin.com/in/mostafa-atalla193/",
-      scholar: "",
-      orcid: "",
+      scholar: "https://scholar.google.com/citations?user=R9iyna8AAAAJ&hl=en",
+      orcid: "https://orcid.org/0000-0002-0861-8142",
       github: "",
       youtube: "https://www.youtube.com/@mostafaaatalla",
       researchgate: ""

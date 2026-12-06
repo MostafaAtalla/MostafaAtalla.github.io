@@ -3226,3 +3226,6 @@ html[data-theme="dark"] .th-t1, html[data-theme="dark"] .th-by b { color: #E8A55
 .th-txt { align-self: center; }
 @media (max-width: 900px) { .thesis-card { grid-template-columns: 1fr !important; } .th-by { flex-wrap: wrap; white-space: normal; } }
 @media (max-width: 520px) { .th-vid { flex-direction: column !important; align-items: stretch !important; } .th-vimg { width: 100% !important; } }
+/* cover typography: Roboto Slab, medium weight as on the printed cover */
+.th-t1 { font-family: "Roboto Slab", "Roboto Serif", serif !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.th-by b { font-family: "Roboto Slab", "Roboto Serif", serif !important; font-weight: 500 !important; letter-spacing: .04em !important; }

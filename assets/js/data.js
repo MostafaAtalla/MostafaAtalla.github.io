@@ -118,8 +118,8 @@ window.SITE = {
   teachingPhilosophy: {
     "title": "Engineering education in the era of AI",
     "lead": "How can engineering education capitalize on increasingly powerful computational intelligence while strengthening human intellectual independence? Access to sophisticated solutions does not necessarily translate into understanding or independent reasoning, and as information and computation become ever more accessible, fundamental understanding, scientific curiosity and engineering judgment matter more, not less.",
-    "vision": "A generation of engineers and scientists capable of understanding, questioning, testing and advancing engineering solutions while taking responsibility for their decisions.",
-    "mission": "Rethink engineering learning and assessment through experiential education, purposeful integration of AI and individualized mentorship.",
+    "vision": "An engineering education that develops intellectually independent and responsible individuals who can harness technological advances without becoming intellectually dependent on them.",
+    "mission": "To design teaching, assessment, and mentoring practices that cultivate curiosity, conceptual understanding, critical reasoning, and intellectual independence while embracing AI and preserving productive intellectual friction.",
     "friction": {
       "remove": ["Development barriers", "Repetitive tasks", "Limited access to experiments"],
       "keep": ["Formulating the problem", "Scientific reasoning", "Discovery", "Engineering judgment"]

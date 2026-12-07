@@ -3318,3 +3318,16 @@ html[data-theme="dark"] .th-pk { color: #8CC3CA; }
   .ds-s { aspect-ratio: 3 / 2; }
   .ds-ch.wide .ds-lead { aspect-ratio: 3 / 2; }
 }
+/* Contact: on wide screens the link cards share the portrait card's height, so no empty band is left under them */
+@media (min-width: 861px) {
+  .contact-grid { align-items: stretch; }
+  .contact-cards { grid-auto-rows: 1fr; align-content: stretch; }
+  .contact-cards .contact-card { height: 100%; }
+}
+@media (min-width: 861px) {
+  .contact-cards .cc-ico { width: 64px; height: 64px; border-radius: 16px; }
+  .contact-cards .cc-ico svg { width: 30px; height: 30px; }
+  .contact-cards .cc-l { font-size: 1.5rem; }
+  .contact-cards .cc-s { font-size: .98rem; }
+}
+@media (min-width: 861px) { .contact-cards .contact-card { grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: 20px; } }

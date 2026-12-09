@@ -961,8 +961,9 @@
       if (/^>\s?/.test(l)) { const buf = []; while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, "")); out.push(`<blockquote>${inline(buf.join(" "))}</blockquote>`); continue; }
       if (/^\s*[-*]\s+/.test(l)) { const buf = []; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) buf.push(`<li>${inline(lines[i++].replace(/^\s*[-*]\s+/, ""))}</li>`); out.push(`<ul>${buf.join("")}</ul>`); continue; }
       if (/^\s*\d+\.\s+/.test(l)) { const buf = []; while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) buf.push(`<li>${inline(lines[i++].replace(/^\s*\d+\.\s+/, ""))}</li>`); out.push(`<ol>${buf.join("")}</ol>`); continue; }
+      const vd = l.match(/^@video\(([^)|\s]+)(?:\|([^)\s]+))?\)\s*$/); if (vd) { out.push(`<figure class="post-video"><video controls playsinline preload="metadata" src="${esc(vd[1])}"${vd[2] ? ` poster="${esc(vd[2])}"` : ""}></video></figure>`); i++; continue; }
       if (!l.trim()) { i++; continue; }
-      const buf = []; while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|>|```|\s*[-*]\s|\s*\d+\.\s)/.test(lines[i])) buf.push(lines[i++]);
+      const buf = []; while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|>|```|\s*[-*]\s|\s*\d+\.\s|@video\()/.test(lines[i])) buf.push(lines[i++]);
       if (!buf.length) buf.push(lines[i++]);
       out.push(`<p>${inline(buf.join(" "))}</p>`);
     }

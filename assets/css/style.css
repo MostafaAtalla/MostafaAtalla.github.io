@@ -3331,3 +3331,7 @@ html[data-theme="dark"] .th-pk { color: #8CC3CA; }
   .contact-cards .cc-s { font-size: .98rem; }
 }
 @media (min-width: 861px) { .contact-cards .contact-card { grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: 20px; } }
+
+/* video inside a post */
+.article .content .post-video { margin: 1.6em auto; max-width: 520px; }
+.article .content .post-video video { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--rule); background: #fff; }

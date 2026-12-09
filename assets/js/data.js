@@ -710,6 +710,8 @@ window.SITE = {
      type "linkedin": external piece, set url to the LinkedIn article/post.
      type "press": media coverage of your work.                          */
   posts: [
+    { slug: "wg-safety-surgical-robotics", type: "essay", cat: "news", kind: "community", url: "post-wg-safety-surgical-robotics.html", date: "2026-12-09", title: "What does it mean for a surgical robot to be safe?",
+      summary: "Announcing the IEEE RAS Working Group on Safety in Surgical Robotics (2027–2028), which grew out of our ICRA 2026 workshop “Soft ≠ Safe?”, with a short video on its aims and plans.", img: "assets/photos/li/wg-safety-card.jpg", shareCard: "assets/img/share/post-wg-safety-surgical-robotics.jpg" },
     { type: "link", cat: "news", kind: "outreach", date: "2026-12-02", url: "https://youtu.be/F5wwk_rw39A", title: 'Explainer: the Millionaire calculator (1892)', summary: 'A two-minute animation, made with Paul Breedveld, of how Otto Steiger’s Millionaire multiplies with one crank turn per digit, plus an interactive page to explore it.', img: "https://i.ytimg.com/vi/F5wwk_rw39A/maxresdefault.jpg" },
     { slug: "4500-years-in-academia", type: "essay", cat: "news", kind: "career", url: "post-4500-years-in-academia.html", date: "2026-12-05", title: "After 4,500 years in academia, time for a change",
       summary: "A former professor of stone robotics at Anubis University of Egypt, now a postdoc at TU Delft, is exploring faculty opportunities.", img: "assets/photos/li/faculty26-pharaoh-card.jpg", shareImg: "assets/photos/li/faculty26-pharaoh.jpg", shareCard: "assets/img/share/post-4500-years-in-academia-v2.jpg", band: "pharaoh" },

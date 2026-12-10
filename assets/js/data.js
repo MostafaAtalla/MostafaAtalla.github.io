@@ -868,11 +868,20 @@ window.SITE = {
       { src: "assets/photos/defense/19-279.jpg", caption: 'Celebrating with colleagues and friends' },
       { src: "assets/photos/defense/20-286.jpg", caption: 'A toast with the committee' }
     ] },
-    { id: "icra-2026", kind: "trips", title: "ICRA 2026", place: "Vienna", year: 2026, photos: [
+    { id: "icra-2026", kind: "trips", title: "ICRA 2026", place: "Vienna", year: 2026, cover: "assets/photos/icra26/05-workshop-group.jpg", timeline: true,
+      intro: "1–5 June 2026, Vienna. A talk on OSCAR, an oral presentation on ultrasonic lubrication, and the Soft ≠ Safe? workshop that became the IEEE RAS Working Group on Safety in Surgical Robotics.",
+      photos: [
       { src: "assets/photos/li/badges-1.jpg", caption: '“Approachable! Ask me anything!” badges for first-time attendees' },
       { src: "assets/photos/li/icra26-2.jpg", caption: '3D-printed badges' },
+      { src: "assets/photos/icra26/01-oscar.jpg", caption: 'Presenting OSCAR, our ovipositor-inspired capsule robot for colonoscopy' },
+      { src: "assets/photos/icra26/02-question.jpg", caption: 'A question from the floor' },
       { src: "assets/photos/li/icra26-1.jpg", caption: 'Oral presentation: Grip as Needed, Glide on Demand' },
-      { src: "assets/photos/li/softsafe-1.jpg", caption: 'Soft ≠ Safe? workshop programme' }
+      { src: "assets/photos/icra26/03-oral.jpg", caption: 'Ultrasonic lubrication for robotic locomotion, Mechanisms Design session' },
+      { src: "assets/photos/icra26/04-oral-slide.jpg", caption: 'Why locomotion fails without ultrasonic lubrication: frictional symmetry' },
+      { src: "assets/photos/li/softsafe-1.jpg", caption: 'Soft ≠ Safe? workshop programme' },
+      { src: "assets/photos/icra26/05-workshop-group.jpg", caption: 'Speakers, organisers and participants of the Soft ≠ Safe? workshop, 5 June' },
+      { src: "assets/photos/icra26/06-organizers.jpg", caption: 'With co-organiser Susheela Sharma Stern and speaker Josie Hughes' },
+      { src: "assets/photos/icra26/07-reception.jpg", caption: 'Evening reception with fellow roboticists' }
     ] },
     { id: "hamlyn-2025", kind: "trips", title: "Hamlyn Symposium 2025", place: "London", year: 2025, photos: [
       { src: "assets/photos/li/hamlyn25-1.jpg", caption: 'Robotic colonoscopy workshop: speakers and organisers' },

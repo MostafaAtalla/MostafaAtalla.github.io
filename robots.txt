@@ -27,5 +27,6 @@ User-agent: Googlebot-Image
 Disallow: /assets/photos/defense/
 Disallow: /assets/photos/li/
 Disallow: /assets/photos/heroes/
+Disallow: /assets/photos/icra26/
 
 Sitemap: https://mostafaatalla.github.io/sitemap.xml

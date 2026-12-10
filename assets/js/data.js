@@ -884,6 +884,21 @@ window.SITE = {
       { src: "assets/photos/icra26/06-organizers.jpg", caption: 'With co-organiser Susheela Sharma Stern and speaker Josie Hughes' },
       { src: "assets/photos/icra26/07-reception.jpg", caption: 'Evening reception with fellow roboticists' }
     ] },
+    { id: "techmed-2026", kind: "trips", title: "TechMed Research Day 2026", place: "Enschede", year: 2026, photos: [
+      { src: "assets/photos/events/techmed26-1.jpg", caption: 'Oral presentation at TechMed Research Day, University of Twente' },
+      { src: "assets/photos/events/techmed26-2.jpg", caption: 'The mechanical challenges of colonoscopy, and the robotic capsules proposed to address them' }
+    ] },
+    { id: "orsi-2026", kind: "trips", title: "ORSI Innotech Surgical AI & Telesurgery Days 2026", place: "Ghent", year: 2026, photos: [
+      { src: "assets/photos/events/orsi26-1.jpg", caption: 'Invited talk: “The Body Thinks Too: Physical Intelligence for Medical Robotics in the Age of AI”' }
+    ] },
+    { id: "cras-2025", kind: "trips", title: "CRAS 2025", place: "Lisbon", year: 2025, cover: "assets/photos/events/cras25-talk.jpg", photos: [
+      { src: "assets/photos/events/cras25-talk.jpg", caption: 'Presenting OSCAR, which received the Best Paper and Oral Presentation Award' },
+      { src: "assets/photos/events/cras25-2.jpg", caption: 'Between sessions' },
+      { src: "assets/photos/events/cras25-3.jpg", caption: 'With fellow attendees' },
+      { src: "assets/photos/events/cras25-4.jpg", caption: 'CRAS 2025, Lisboa' },
+      { src: "assets/photos/events/cras25-5.jpg", caption: 'In the Lisbon sun' },
+      { src: "assets/photos/events/cras25-6.jpg", caption: 'Dinner in Lisbon' }
+    ] },
     { id: "hamlyn-2025", kind: "trips", title: "Hamlyn Symposium 2025", place: "London", year: 2025, photos: [
       { src: "assets/photos/li/hamlyn25-1.jpg", caption: 'Robotic colonoscopy workshop: speakers and organisers' },
       { src: "assets/photos/li/hamlyn25-2.jpg", caption: 'The Hamlyn Symposium 2025' },

@@ -28,5 +28,6 @@ Disallow: /assets/photos/defense/
 Disallow: /assets/photos/li/
 Disallow: /assets/photos/heroes/
 Disallow: /assets/photos/icra26/
+Disallow: /assets/photos/events/
 
 Sitemap: https://mostafaatalla.github.io/sitemap.xml

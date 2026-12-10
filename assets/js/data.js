@@ -876,6 +876,7 @@ window.SITE = {
       { src: "assets/photos/icra26/01-oscar.jpg", caption: 'Presenting OSCAR, our ovipositor-inspired capsule robot for colonoscopy' },
       { src: "assets/photos/icra26/02-question.jpg", caption: 'A question from the floor' },
       { src: "assets/photos/li/icra26-1.jpg", caption: 'Oral presentation: Grip as Needed, Glide on Demand' },
+      { src: "assets/photos/icra26/03a-oral-hall.jpg", caption: 'Friction control for locomotion, in nature and robotics: opening the oral talk' },
       { src: "assets/photos/icra26/03-oral.jpg", caption: 'Ultrasonic lubrication for robotic locomotion, Mechanisms Design session' },
       { src: "assets/photos/icra26/04-oral-slide.jpg", caption: 'Why locomotion fails without ultrasonic lubrication: frictional symmetry' },
       { src: "assets/photos/li/softsafe-1.jpg", caption: 'Soft ≠ Safe? workshop programme' },

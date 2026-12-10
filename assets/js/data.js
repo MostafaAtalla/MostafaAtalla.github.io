@@ -518,7 +518,7 @@ window.SITE = {
 
   talks: [
     // kind: Invited | Oral | Poster ; award shown with a star
-    { year: 2026, kind: "Invited", title: "Le bon contact, au bon moment: Engineering Robots for Safe and Functional Physical Interaction", venue: "DEFROST team, Inria, Lille (scheduled, December 2026)" },
+    { year: 2026, kind: "Invited", title: "Le bon contact, au bon moment: Engineering Robots for Safe and Functional Physical Interaction", venue: "DEFROST team, Inria and CRIStAL, Lille, 8 December 2026" },
     { year: 2026, kind: "Invited", title: "Safe and Functional by Design: Engineering Robots for Intelligent Physical Interaction", venue: "Robotics (RBT) Colloquium, TU Eindhoven" },
     { year: 2026, kind: "Poster", title: "Self-Everting Toroidal Locomotion for Interaction-Safe Navigation in Confined Spaces", venue: "The Unconventional Robotics Symposium, TU Delft" },
     { year: 2026, kind: "Invited", title: "When Friction Meets Function: A Fairytale of Friction in Medical Instruments", venue: "Hawkes Institute Seminar Series, University College London" },
@@ -823,6 +823,12 @@ window.SITE = {
   ],
 
   albums: [
+    { id: "lille-2026", kind: "trips", title: "Invited talk, DEFROST team", place: "Lille", year: 2026, cover: "assets/photos/events/lille26-2.jpg", photos: [
+      { src: "assets/photos/events/lille26-1.jpg", caption: 'Seminar announcement: “Le bon contact, au bon moment”, CRIStAL, 8 December 2026' },
+      { src: "assets/photos/events/lille26-2.jpg", caption: 'With the DEFROST team after the talk' },
+      { src: "assets/photos/events/lille26-3.jpg", caption: 'Leaving a copy of When Friction Meets Function with the team' },
+      { src: "assets/photos/events/lille26-4.jpg", caption: 'Outside the lab in Lille' }
+    ] },
     { id: "sensors-2026", kind: "trips", title: "IEEE SENSORS 2026", place: "Rotterdam", year: 2026, photos: [
       { src: "assets/photos/li/sensors26-2.jpg", caption: 'Carol Derla presenting our 3D-printed electroadhesion paper' },
       { src: "assets/photos/li/sensors26-3.jpg", caption: 'The SENSORS session' },

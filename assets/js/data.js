@@ -842,7 +842,7 @@ window.SITE = {
       { src: "assets/photos/li/tue26-3.jpg", caption: 'With colleagues at TU/e' },
       { src: "assets/photos/li/tue26-4.jpg", caption: 'Catching up' }
     ] },
-    { id: "phd-defense-2026", kind: "trips", title: "PhD defense", place: "TU Delft", year: 2026, cover: "assets/photos/defense/17-225.jpg", credit: "Photos: Roy Borghouts Fotografie, except the laudatio photo · Times approximate", timeline: true,
+    { id: "phd-defense-2026", kind: "trips", title: "PhD defense", place: "TU Delft", year: 2026, cover: "assets/photos/defense/17-225.jpg", credit: "Photos: Roy Borghouts Fotografie, except the laudatio photo and the last portrait · Times approximate", timeline: true,
       intro: "1 September 2026, TU Delft. One morning, from the opening of the session to the toast with the committee.",
       // Story layout: each chapter shows photos[lead] large and photos[side] beside it (indices into photos below)
       chapters: [
@@ -851,7 +851,7 @@ window.SITE = {
         { t: "10:15", title: "The defense", text: "Questions from the committee, with the hourglass running.", lead: 9, side: [10, 12] },
         { t: "11:10", title: "The verdict", text: "The committee returns, diploma in hand.", lead: 13, side: [], wide: true },
         { t: "11:16", title: "Laudatio", text: "The promotor’s words, and the diploma.", lead: 14, side: [15, 17] },
-        { t: "After", title: "Celebration", text: "With the committee, colleagues and friends at the Faculty Club.", lead: 16, side: [18, 19] }
+        { t: "After", title: "Celebration", text: "With the committee, colleagues and friends at the Faculty Club.", lead: 16, side: [18, 19, 20] }
       ],
       photos: [
       { src: "assets/photos/defense/01-041.jpg", caption: 'Opening of the defense' },
@@ -873,7 +873,8 @@ window.SITE = {
       { src: "assets/photos/defense/17-225.jpg", caption: 'With the committee and my paranymph, Prof. Arianna Menciassi joining online' },
       { src: "assets/photos/defense/18-227.jpg", caption: 'The committee, after the ceremony' },
       { src: "assets/photos/defense/19-279.jpg", caption: 'Celebrating with colleagues and friends' },
-      { src: "assets/photos/defense/20-286.jpg", caption: 'A toast with the committee' }
+      { src: "assets/photos/defense/20-286.jpg", caption: 'A toast with the committee' },
+      { src: "assets/photos/defense/21-phone-1147.jpg", caption: 'With the diploma, the dissertation and “Picture a PhD”, a collection of PhD memories in pictures' }
     ] },
     { id: "icra-2026", kind: "trips", title: "ICRA 2026", place: "Vienna", year: 2026, cover: "assets/photos/icra26/05-workshop-group.jpg", timeline: true,
       intro: "1–5 June 2026, Vienna. A talk on OSCAR, an oral presentation on ultrasonic lubrication, and the Soft ≠ Safe? workshop that became the IEEE RAS Working Group on Safety in Surgical Robotics.",

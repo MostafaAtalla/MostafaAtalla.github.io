@@ -3335,3 +3335,7 @@ html[data-theme="dark"] .th-pk { color: #8CC3CA; }
 /* video inside a post */
 .article .content .post-video { margin: 1.6em auto; max-width: 520px; }
 .article .content .post-video video { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--rule); background: #fff; }
+/* Story chapter with three side photos: the lead spans the full width and the three sit in a row beneath it */
+.ds-grid:has(.ds-side > :nth-child(3)) { grid-template-columns: 1fr; }
+.ds-side:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; }
+.ds-side:has(> :nth-child(3)) .ds-s { aspect-ratio: 4 / 5; }

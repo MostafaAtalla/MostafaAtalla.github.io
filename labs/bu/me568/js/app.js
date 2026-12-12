@@ -1,665 +1,271 @@
-/* Bend to Reach — game logic and SVG rendering. */
+/* Cable-driven actuation — interactive virtual lab (BU ENG ME 568, Lab 2).
+   Three levels, one control each; Explore mode exposes L, d and the pull, and compares with lab data. */
 (function () {
   'use strict';
-  const CC = window.CC, MI = window.B2RMissions, TX = window.B2RContent;
-  const $ = (id) => document.getElementById(id);
-  const mm = 1e-3, deg = Math.PI / 180, TOMM = 1000;
-  const [M1, M2, M3, M4] = MI.MISSIONS;
+  const CC = window.CC;
+  const $ = (s) => document.querySelector(s);
   const NS = 'http://www.w3.org/2000/svg';
-  const SPOOL = { x: -18, y: -32, r: 7 }; // mm, drawing only
-  const VIEW = { 1: [-40, -45, 150, 110], 2: [-40, -45, 160, 115], 3: [-40, -45, 175, 130], 4: [-40, -45, 175, 130] }; // world mm: x0, y0, x1, y1
+  const mm = 1e-3, TOMM = 1000, WID = 16 * mm, DEG = Math.PI / 180;
+  const SPOOL = { x: -18, y: -32, r: 7 };            // mm, world (y up)
+  const view = $('#view');
 
-  /* ---------------- persistence ---------------- */
-  const KEY = 'b2r-v1';
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
-  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ } };
-  function fresh() {
-    return {
-      v: 1, current: 1,
-      m: {
-        1: { done: false, caught: {}, note: '', maxDl: 0 },
-        2: { done: false, round: 0, results: [], note: '' },
-        3: { done: false, round: 0, designs: [{ L: 70, d: 5 }, { L: 70, d: 5 }, { L: 70, d: 5 }], note: '' },
-        4: { done: false, design: { L: 70, d: 5 }, committed: false, status: {}, redesigns: 0, wrong: 0, note: '' }
-      },
-      cmp: { L: 80, d: 5, rows: [{ dl: 5, th: '' }, { dl: 10, th: '' }, { dl: 15, th: '' }], note: '' }
-    };
-  }
-  let S = load();
-  if (!S || S.v !== 1) S = fresh();
-  const ms = () => S.m[S.current];
-
-  /* ---------------- live state ---------------- */
-  let dl = 0;              // current tendon shortening (m)
-  let pred = null;         // M2 prediction {x, y, phi} in m
-  let revealed = false;    // M2 round tested
-  let anim = null;
-  let selected = null;     // M4/M3 selected target id
-  let flash = null;        // constraint message
-
-  function W() { return MI.W; }
-  function design() {
-    if (S.current === 1) return M1.design;
-    if (S.current === 2) return M2.rounds[Math.min(ms().round, 4)].design;
-    if (S.current === 3) { const d = ms().designs[ms().round] || ms().designs[2]; return { L: d.L * mm, d: d.d * mm, w: W() }; }
-    const d = S.m[4].design; return { L: d.L * mm, d: d.d * mm, w: W() };
-  }
-  function act() {
-    if (S.current === 1) return M1.act;
-    if (S.current === 2) return { stroke: 22 * mm, step: 0.05 * mm };
-    if (S.current === 3) return M3.rounds[Math.min(ms().round, 2)].act;
-    return M4.act;
-  }
-  function targets() {
-    if (S.current === 1) return M1.targets;
-    if (S.current === 3) return [Object.assign({ id: 'T' }, M3.rounds[Math.min(ms().round, 2)].target)];
-    if (S.current === 4) return M4.targets;
-    return [];
-  }
-
-  /* ---------------- SVG helpers ---------------- */
-  const el = (tag, attrs, parent) => {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
+  const LEVELS = [
+    { title: 'Pull the tendon', step: '1 · Pull' },
+    { title: 'Predict, then pull', step: '2 · Predict' },
+    { title: 'Choose the tendon offset', step: '3 · Offset' }
+  ];
+  const L1 = { des: { L: 90 * mm, d: 5 * mm, w: WID }, angles: [45, 90, 150] };
+  const ROUNDS = [
+    { L: 90, d: 5, dl: 7.85, why: 'θ = Δl/d = 7.85/5 = 1.57 rad = 90°.' },
+    { L: 90, d: 2.5, dl: 7.85, why: 'Halving the offset doubles the bend for the same pull: θ = 7.85/2.5 = 3.14 rad = 180°.' },
+    { L: 60, d: 5, dl: 7.85, why: 'The shorter finger bends through the same 90°, because θ does not depend on L. Its curvature κ = θ/L is larger, so the tip ends closer to the mount.' }
+  ];
+  const L3 = { L: 100 * mm, stroke: 12 * mm, theta: 270 * DEG };
+  const S = {
+    mode: 'lab', level: 0, done: [false, false, false],
+    dl: 0, caught: [], hold: null,
+    round: 0, pred: null, pulled: false, anim: null, score: 0,
+    d3: 5,
+    ex: { L: 90, d: 5, dl: 8 }, vb: null
   };
-  const P = (x, y) => (x * TOMM).toFixed(2) + ',' + (-y * TOMM).toFixed(2); // SI → svg (mm, y down)
-  const pathOf = (pts) => 'M' + pts.map((p) => P(p[0], p[1])).join('L');
 
-  function drawFinger(g, des, dlv, opts) {
-    opts = opts || {};
-    const n = 72, half = des.w / 2;
-    const outer = CC.curve(des, dlv, -half, n), inner = CC.curve(des, dlv, half, n);
-    const chk = CC.check(des, dlv);
-    const body = outer.concat(inner.slice().reverse());
-    el('path', { d: pathOf(body) + 'Z', class: 'finger' + (chk.reason === 'fold' ? ' fold' : '') }, g);
-    // segments (the lab finger is segmented; this one bends as one arc)
-    const nSeg = Math.max(3, Math.round(des.L / (10 * mm)));
-    for (let i = 1; i < nSeg; i++) {
-      const k = Math.round((n * i) / nSeg);
-      el('line', { x1: outer[k][0] * TOMM, y1: -outer[k][1] * TOMM, x2: inner[k][0] * TOMM, y2: -inner[k][1] * TOMM, class: 'seg' }, g);
-    }
-    // tip cap
-    const tip = CC.pose(des, dlv).tip;
-    // tendon inside the finger
-    const tend = CC.curve(des, dlv, des.d, n);
-    el('path', { d: pathOf(tend), class: 'tendon' }, g);
-    for (let i = 1; i < nSeg; i++) {
-      const k = Math.round((n * i) / nSeg);
-      el('circle', { cx: tend[k][0] * TOMM, cy: -tend[k][1] * TOMM, r: 0.9, class: 'guide' }, g);
-    }
-    el('circle', { cx: tend[n][0] * TOMM, cy: -tend[n][1] * TOMM, r: 1.2, fill: '#c00' }, g); // anchor at the tip
-    if (!opts.noTip) {
-      el('circle', { cx: tip.x * TOMM, cy: -tip.y * TOMM, r: 1.4, class: 'tip' }, g);
-      const ax = tip.x + 7 * mm * Math.cos(tip.phi), ay = tip.y + 7 * mm * Math.sin(tip.phi);
-      el('line', { x1: tip.x * TOMM, y1: -tip.y * TOMM, x2: ax * TOMM, y2: -ay * TOMM, stroke: '#1b1e23', 'stroke-width': 0.8 }, g);
-    }
-    return { tip, chk, tend };
+  /* ---------- svg helpers ---------- */
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || view).appendChild(e); return e; };
+  const X = (x) => (x * TOMM).toFixed(2), Y = (y) => (-y * TOMM).toFixed(2);
+  const pathOf = (pts) => 'M' + pts.map((p) => X(p[0]) + ',' + Y(p[1])).join('L');
+
+  function outline(des, dl) {
+    const n = 48, h = des.w / 2;
+    return CC.curve(des, dl, -h, n).concat(CC.curve(des, dl, h, n));
   }
-
-  function drawTarget(g, t, cls) {
-    const c = el('g', { class: 'tg', 'data-id': t.id || '' }, g);
-    el('circle', { cx: t.x * TOMM, cy: -t.y * TOMM, r: t.tolPos * TOMM, class: 'target ' + (cls || '') }, c);
-    if (t.phi != null) {
-      const r = 12;
-      const a0 = t.phi - t.tolAng, a1 = t.phi + t.tolAng;
-      const p0 = [t.x * TOMM + r * Math.cos(a0), -t.y * TOMM - r * Math.sin(a0)], p1 = [t.x * TOMM + r * Math.cos(a1), -t.y * TOMM - r * Math.sin(a1)];
-      el('path', { d: `M${t.x * TOMM},${-t.y * TOMM}L${p0[0]},${p0[1]}A${r},${r} 0 0 0 ${p1[0]},${p1[1]}Z`, class: 'wedge' }, c);
-      el('line', { x1: t.x * TOMM, y1: -t.y * TOMM, x2: t.x * TOMM + 13 * Math.cos(t.phi), y2: -t.y * TOMM - 13 * Math.sin(t.phi), class: 'tarrow ' + (cls || '') }, c);
-    }
-    if (t.id) {
-      const lab = el('text', { x: t.x * TOMM + t.tolPos * TOMM + 1.5, y: -t.y * TOMM - t.tolPos * TOMM, class: 'lbl b' }, c);
-      lab.textContent = t.id;
-    }
-    return c;
+  function fitView(poses, extra) {
+    let x0 = SPOOL.x - SPOOL.r - 12, x1 = 10, y0 = SPOOL.y - SPOOL.r - 4, y1 = 14; // mm, world
+    const add = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+    for (const [des, dl] of poses) for (const [x, y] of outline(des, dl)) add(x * TOMM, y * TOMM);
+    for (const [x, y] of extra || []) add(x * TOMM, y * TOMM);
+    x0 -= 6; x1 += 8; y0 -= 6; y1 += 8;
+    const ar = 760 / 430; let w = x1 - x0, h = y1 - y0;
+    if (w / h < ar) { const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
+    S.vb = { x: x0, y: -(y0 + h), w, h };
+    view.setAttribute('viewBox', `${S.vb.x.toFixed(1)} ${S.vb.y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
   }
-
-  function drawRig(g, des, dlv, hit) {
-    // palm (finger mount)
+  function grid() {
+    const g = el('g', { class: 'grid' }), v = S.vb;
+    for (let x = Math.ceil(v.x / 10) * 10; x < v.x + v.w; x += 10) el('line', { x1: x, x2: x, y1: v.y, y2: v.y + v.h }, g);
+    for (let y = Math.ceil(v.y / 10) * 10; y < v.y + v.h; y += 10) el('line', { x1: v.x, x2: v.x + v.w, y1: y, y2: y }, g);
+  }
+  function rig(des, dl, hit) {
     const pm = CC.PALM;
-    el('rect', { x: pm.x0 * TOMM, y: -pm.y1 * TOMM, width: (pm.x1 - pm.x0) * TOMM, height: (pm.y1 - pm.y0) * TOMM, class: 'palm' + (hit ? ' hit' : ''), rx: 1 }, g);
-    for (let k = -3; k < 6; k++) el('line', { x1: pm.x0 * TOMM + k * 5, y1: -pm.y1 * TOMM, x2: pm.x0 * TOMM + k * 5 + 24, y2: -pm.y0 * TOMM, class: 'palm-hatch' }, g);
-    // tendon from the finger base through the palm to the spool
-    const yb = des.d * TOMM;
-    const sx = SPOOL.x + SPOOL.r;
-    el('path', { d: `M0,${-yb}L${sx},${-yb}L${sx},${-SPOOL.y}`, class: 'tendon' }, g);
-    el('circle', { cx: sx, cy: -yb, r: 1.3, fill: '#fff', stroke: '#8b6a4f', 'stroke-width': 0.4 }, g); // pulley
-    // motor and spool, rotated by Δl / r
-    el('rect', { x: SPOOL.x - 11, y: -SPOOL.y - 6, width: 9, height: 12, rx: 1.5, fill: '#2a303a' }, g);
-    el('circle', { cx: SPOOL.x, cy: -SPOOL.y, r: SPOOL.r, class: 'spool' }, g);
-    const ang = (dlv * TOMM) / SPOOL.r;
-    for (let k = 0; k < 3; k++) {
-      const a = ang + (k * 2 * Math.PI) / 3;
-      el('line', { x1: SPOOL.x, y1: -SPOOL.y, x2: SPOOL.x + SPOOL.r * 0.85 * Math.cos(a), y2: -SPOOL.y + SPOOL.r * 0.85 * Math.sin(a), class: 'spool-mark' }, g);
+    el('rect', { x: X(pm.x0), y: Y(pm.y1), width: (pm.x1 - pm.x0) * TOMM, height: (pm.y1 - pm.y0) * TOMM, rx: 1, class: 'palm' + (hit ? ' hit' : '') });
+    const yb = des.d * TOMM, sx = SPOOL.x + SPOOL.r;
+    el('path', { d: `M0,${-yb}L${sx},${-yb}L${sx},${-SPOOL.y}`, class: 'tendon' });
+    el('circle', { cx: sx, cy: -yb, r: 1.3, fill: '#fff', stroke: '#8B6A4F', 'stroke-width': 0.4 });
+    el('rect', { x: SPOOL.x - 11, y: -SPOOL.y - 6, width: 9, height: 12, rx: 1.5, fill: '#2A303A' });
+    el('circle', { cx: SPOOL.x, cy: -SPOOL.y, r: SPOOL.r, class: 'spool' });
+    const ang = (dl * TOMM) / SPOOL.r;
+    for (let k = 0; k < 3; k++) { const a = ang + (k * 2 * Math.PI) / 3; el('line', { x1: SPOOL.x, y1: -SPOOL.y, x2: SPOOL.x + SPOOL.r * 0.85 * Math.cos(a), y2: -SPOOL.y + SPOOL.r * 0.85 * Math.sin(a), class: 'mark' }); }
+  }
+  function finger(des, dl, bad) {
+    const n = 72, h = des.w / 2, outer = CC.curve(des, dl, -h, n), inner = CC.curve(des, dl, h, n);
+    el('path', { d: pathOf(outer.concat(inner.slice().reverse())) + 'Z', class: 'finger' + (bad ? ' bad' : '') });
+    const nSeg = Math.max(3, Math.round(des.L / (10 * mm)));
+    for (let i = 1; i < nSeg; i++) { const k = Math.round((n * i) / nSeg); el('line', { x1: X(outer[k][0]), y1: Y(outer[k][1]), x2: X(inner[k][0]), y2: Y(inner[k][1]), class: 'seg' }); }
+    const tend = CC.curve(des, dl, des.d, n);
+    el('path', { d: pathOf(tend), class: 'tendon' });
+    for (let i = 1; i < nSeg; i++) { const k = Math.round((n * i) / nSeg); el('circle', { cx: X(tend[k][0]), cy: Y(tend[k][1]), r: 0.9, class: 'guide' }); }
+    const tip = CC.pose(des, dl).tip;
+    el('circle', { cx: X(tip.x), cy: Y(tip.y), r: 1.5, class: 'tip' });
+    el('line', { x1: X(tip.x), y1: Y(tip.y), x2: X(tip.x + 7 * mm * Math.cos(tip.phi)), y2: Y(tip.y + 7 * mm * Math.sin(tip.phi)), stroke: '#1D2733', 'stroke-width': 0.8 });
+    return tip;
+  }
+  function target(t, done) {
+    el('circle', { cx: X(t.x), cy: Y(t.y), r: t.tolPos * TOMM, class: 'target' + (done ? ' done' : '') });
+    if (t.phi != null) {
+      const r = 12, cx = t.x * TOMM, cy = -t.y * TOMM, a0 = t.phi - t.tolAng, a1 = t.phi + t.tolAng;
+      el('path', { d: `M${cx},${cy}L${cx + r * Math.cos(a0)},${cy - r * Math.sin(a0)}A${r},${r} 0 0 0 ${cx + r * Math.cos(a1)},${cy - r * Math.sin(a1)}Z`, class: 'wedge' });
+      el('line', { x1: cx, y1: cy, x2: cx + 13 * Math.cos(t.phi), y2: cy - 13 * Math.sin(t.phi), class: 'tarrow' });
     }
-    el('circle', { cx: SPOOL.x, cy: -SPOOL.y, r: SPOOL.r + 0.5 + Math.min(1.5, dlv * TOMM / 15), fill: 'none', stroke: '#c00', 'stroke-width': 0.8, opacity: 0.8 }, g); // wound tendon
-    const t = el('text', { x: SPOOL.x + SPOOL.r + 4, y: -SPOOL.y + 2, class: 'lbl' }, g);
-    t.textContent = 'motor + spool · Δl ' + (dlv * TOMM).toFixed(1) + ' mm';
   }
 
-  /* ---------------- main stage ---------------- */
-  const stage = $('stage');
-  function render() {
-    stage.innerHTML = '';
-    const vb = VIEW[S.current];
-    stage.setAttribute('viewBox', vb[0] + ' ' + (-vb[3]) + ' ' + (vb[2] - vb[0]) + ' ' + (vb[3] - vb[1]));
-    const des = design();
-    const g = el('g', {}, stage);
-    // light grid
-    for (let x = -40; x <= vb[2]; x += 20) el('line', { x1: x, y1: -vb[3], x2: x, y2: -vb[1], class: 'axis' }, g);
-    for (let y = -40; y <= vb[3]; y += 20) el('line', { x1: vb[0], y1: -y, x2: vb[2], y2: -y, class: 'axis' }, g);
-    const sc = el('text', { x: vb[2] - 22, y: -vb[1] - 3, class: 'lbl' }, g); sc.textContent = 'grid 20 mm';
+  /* ---------- level logic ---------- */
+  const l1Targets = () => L1.angles.map((a) => Object.assign(CC.poseOnArc(L1.des.L, a * DEG), { phi: null, tolPos: 4 * mm, a }));
+  const roundDes = (r) => ({ L: r.L * mm, d: r.d * mm, w: WID });
+  const l3Des = () => ({ L: L3.L, d: S.d3 * mm, w: WID });
+  const l3Target = () => Object.assign(CC.poseOnArc(L3.L, L3.theta), { tolPos: 4 * mm, tolAng: 8 * DEG });
 
-    // M1 explored path
-    if (S.current === 1 && S.m[1].maxDl > 0) {
-      const pts = [];
-      for (let i = 0; i <= 60; i++) { const tp = CC.pose(des, (S.m[1].maxDl * i) / 60).tip; pts.push([tp.x, tp.y]); }
-      el('path', { d: pathOf(pts), class: 'trail' }, g);
+  function draw() {
+    view.innerHTML = '';
+    if (S.mode === 'explore') {
+      const des = { L: S.ex.L * mm, d: S.ex.d * mm, w: WID }, req = S.ex.dl * mm, dl = CC.maxAdmissible(des, req), chk = CC.check(des, req);
+      grid(); rig(des, dl, chk.reason === 'palm'); finger(des, dl, !chk.ok); return;
     }
-    // targets
-    for (const t of targets()) {
-      let cls = '';
-      if (S.current === 1 && S.m[1].caught[t.id]) cls = 'done';
-      if (S.current === 4) { const st = S.m[4].status[t.id]; if (st === 'served') cls = 'done'; else if (st === 'impossible') cls = 'no'; }
-      if (S.current === 3 && ms().done) cls = 'done';
-      if ((S.current === 4 || S.current === 3) && selected === t.id) cls += ' sel';
-      const node = drawTarget(g, t, cls);
-      node.style.cursor = S.current === 4 ? 'pointer' : 'default';
-      node.addEventListener('click', (e) => { if (S.current === 4) { e.stopPropagation(); select(t.id); } });
-    }
-    const chk = CC.check(des, dl);
-    drawRig(g, des, dl, chk.reason === 'palm' || (flash && flash.reason === 'palm'));
-    // M2 prediction and its ghost
-    if (S.current === 2 && pred) {
-      el('circle', { cx: pred.x * TOMM, cy: -pred.y * TOMM, r: M2.tolPos * TOMM, class: 'pred' }, g);
-      const hx = pred.x + 12 * mm * Math.cos(pred.phi), hy = pred.y + 12 * mm * Math.sin(pred.phi);
-      el('line', { x1: pred.x * TOMM, y1: -pred.y * TOMM, x2: hx * TOMM, y2: -hy * TOMM, class: 'predarrow' }, g);
-      const h = el('circle', { cx: hx * TOMM, cy: -hy * TOMM, r: 2.4, fill: '#2f5f9e', id: 'predHandle' }, g);
-      h.style.cursor = 'grab';
-      const lab = el('text', { x: pred.x * TOMM - 8, y: -pred.y * TOMM - M2.tolPos * TOMM - 2, class: 'lbl', fill: '#2f5f9e' }, g); lab.textContent = 'your prediction';
-    }
-    const res = drawFinger(g, des, dl);
-    if (S.current === 2 && revealed && pred) {
-      // connect prediction to the actual tip
-      el('line', { x1: pred.x * TOMM, y1: -pred.y * TOMM, x2: res.tip.x * TOMM, y2: -res.tip.y * TOMM, stroke: '#2f5f9e', 'stroke-width': 0.5, 'stroke-dasharray': '1.5 1' }, g);
-    }
-    if (S.current === 2 && !revealed) {
-      const b = el('text', { x: vb[0] + 3, y: -vb[3] + 7, class: 'lbl b', 'font-size': 6 }, g);
-      b.textContent = 'Click where the tip will go · drag the blue knob to set its direction';
-    }
-    return res;
-  }
-
-  /* ---------------- actuator ---------------- */
-  function setDl(req, source) {
-    const a = act(), des = design();
-    req = Math.max(0, Math.min(a.stroke, Math.round(req / a.step) * a.step));
-    flash = null;
-    if (!CC.check(des, req).ok) {
-      const lim = CC.maxAdmissible(des, req);
-      const k = Math.floor(lim / a.step + 1e-9);
-      const reason = CC.check(des, req).reason;
-      flash = { reason, at: k * a.step };
-      req = k * a.step;
-    }
-    dl = req;
-    if (source !== 'slider') $('inDl').value = (dl * TOMM).toFixed(2);
-    update();
-  }
-
-  function update() {
-    const res = render();
-    const a = act(), des = design();
-    $('oDl').textContent = (dl * TOMM).toFixed(1) + ' mm';
-    const frac = dl / a.stroke;
-    $('gaugeFill').style.width = (100 * frac).toFixed(1) + '%';
-    $('gaugeTxt').textContent = 'stroke ' + (dl * TOMM).toFixed(1) + ' / ' + (a.stroke * TOMM).toFixed(0) + ' mm';
-    const p = CC.pose(des, dl);
-    const rows = [['tip x', (p.tip.x * TOMM).toFixed(1) + ' mm'], ['tip y', (p.tip.y * TOMM).toFixed(1) + ' mm'], ['tip direction', (p.theta / deg).toFixed(1) + '°']];
-    if (S.current !== 1 || S.m[1].done) rows.push(['bend radius', Number.isFinite(p.R) ? (p.R * TOMM).toFixed(1) + ' mm' : '∞ (straight)']);
-    $('readout').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
-    missionLogic(res);
-    statusLine(res);
-  }
-
-  function statusLine(res) {
-    const st = $('status');
-    st.className = 'status';
-    const a = act();
-    if (flash) {
-      st.className = 'status bad';
-      st.textContent = flash.reason === 'palm' ? 'Stopped: pulling further would drive the finger into its own palm (limit at Δl = ' + (flash.at * TOMM).toFixed(1) + ' mm).'
-        : 'Stopped: the inner surface would fold onto itself (R < w/2), so the constant-curvature body is no longer valid.';
-      return;
-    }
-    if (statusMsg) { st.className = 'status ' + (statusMsg.cls || ''); st.textContent = statusMsg.text; return; }
-    if (dl >= a.stroke - 1e-12) { st.className = 'status warn'; st.textContent = 'End of actuator stroke (' + (a.stroke * TOMM).toFixed(0) + ' mm): the finger cannot bend any further.'; return; }
-    st.textContent = defaultStatus();
-  }
-  let statusMsg = null;
-  function defaultStatus() {
-    if (S.current === 1) return 'Drag the slider (or the spool) to pull the tendon. Equations are hidden: find out how the finger behaves.';
-    if (S.current === 2) {
-      const r = ms().results[ms().round];
-      if (revealed && r) return (r.good ? 'Good prediction: ' : 'Off: ') + 'your tip was ' + (r.ePos * TOMM).toFixed(1) + ' mm and ' + (r.eAng / deg).toFixed(0) + '° from the simulated one. Compare the blue marker with the finger.';
-      return 'Predict first. The actuator is locked until you test your prediction.';
-    }
-    if (S.current === 3) {
-      const t = targets()[0], tip = CC.pose(design(), dl).tip, h = CC.hits(tip, t);
-      return 'Tip is ' + (h.ePos * TOMM).toFixed(1) + ' mm from the target and points ' + (h.eAng / deg).toFixed(0) + '° off its direction (need ≤ ' + (t.tolPos * TOMM).toFixed(0) + ' mm, ≤ ' + (t.tolAng / deg).toFixed(0) + '°).';
-    }
-    if (S.current === 4) {
-      if (!S.m[4].committed) return 'Design phase: shape your finger and test it against the requests, then commit.';
-      if (!selected) return 'Select a request, then serve it with the actuator, or declare it impossible.';
-      const t = M4.targets.find((x) => x.id === selected), h = CC.hits(CC.pose(design(), dl).tip, t);
-      return selected + ': tip ' + (h.ePos * TOMM).toFixed(1) + ' mm away, ' + (h.eAng / deg).toFixed(0) + '° off.';
-    }
-    return '';
-  }
-
-  /* ---------------- mission logic ---------------- */
-  let holdTimer = null;
-  function missionLogic(res) {
-    statusMsg = null;
-    const des = design();
-    if (S.current === 1) {
-      const m = S.m[1];
-      if (dl > m.maxDl) { m.maxDl = dl; persist(); }
-      for (const t of M1.targets) {
-        if (m.caught[t.id]) continue;
-        if (CC.hits(res.tip, t).ok) {
-          clearTimeout(holdTimer);
-          const dlNow = dl;
-          holdTimer = setTimeout(() => {
-            if (Math.abs(dl - dlNow) > 0.25 * mm || m.caught[t.id]) return;
-            m.caught[t.id] = { dl: dl, th: CC.pose(des, dl).theta };
-            persist();
-            toast('Target ' + t.id + ' reached at Δl = ' + (dl * TOMM).toFixed(1) + ' mm');
-            if (Object.keys(m.caught).length === M1.targets.length) complete(1);
-            renderMission(); update();
-          }, 350);
-        }
+    grid();
+    if (S.level === 0) {
+      const ts = l1Targets(); ts.forEach((t, i) => target(t, S.caught.some((c) => c.i === i)));
+      const dl1 = CC.maxAdmissible(L1.des, S.dl); rig(L1.des, dl1); finger(L1.des, dl1);
+    } else if (S.level === 1) {
+      const r = ROUNDS[S.round], des = roundDes(r), dl = S.anim != null ? S.anim : S.pulled ? r.dl * mm : 0;
+      rig(des, dl); finger(des, dl);
+      if (S.pred) {
+        el('circle', { cx: X(S.pred.x), cy: Y(S.pred.y), r: 3, class: 'pred' });
+        el('circle', { cx: X(S.pred.x), cy: Y(S.pred.y), r: 0.9, fill: '#2F6FB3' });
       }
-    }
-    if (S.current === 3 && !ms().done) {
-      const t = targets()[0];
-      if (CC.hits(res.tip, t).ok && res.chk.ok) {
-        statusMsg = { cls: 'ok', text: 'On target: position and direction match.' };
-        clearTimeout(holdTimer);
-        const r0 = ms().round;
-        holdTimer = setTimeout(() => {
-          if (ms().round !== r0 || !CC.hits(CC.pose(design(), dl).tip, t).ok) return;
-          if (r0 < 2) { ms().round++; persist(); toast('Round ' + (r0 + 1) + ' complete: ' + M3.rounds[r0].name); dl = 0; $('inDl').value = 0; renderAll(); }
-          else complete(3);
-        }, 500);
-      }
-    }
-    if (S.current === 4 && S.m[4].committed && selected) {
-      const t = M4.targets.find((x) => x.id === selected);
-      const st = S.m[4].status[selected];
-      if (!st && CC.hits(res.tip, t).ok && res.chk.ok) {
-        clearTimeout(holdTimer);
-        const sel0 = selected;
-        holdTimer = setTimeout(() => {
-          if (selected !== sel0 || !CC.hits(CC.pose(design(), dl).tip, t).ok) return;
-          S.m[4].status[sel0] = 'served'; persist();
-          toast('Request ' + sel0 + ' served.');
-          nextOpen(); checkM4(); renderMission(); update();
-        }, 450);
-      }
-    }
-  }
-
-  function complete(id) {
-    if (!S.m[id].done) { S.m[id].done = true; persist(); }
-    renderTabs(); renderReflect(); renderMission();
-    $('compare').hidden = !S.m[1].done;
-    $('theoryLock').textContent = S.m[1].done ? '' : '(unlocks after Mission 1)';
-    setTimeout(() => $('reflect').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300);
-  }
-
-  /* ---------- M2 prediction ---------- */
-  function svgPoint(evt) {
-    const pt = stage.createSVGPoint();
-    pt.x = evt.clientX; pt.y = evt.clientY;
-    const p = pt.matrixTransform(stage.getScreenCTM().inverse());
-    return { x: p.x * mm, y: -p.y * mm };
-  }
-  let dragHandle = false;
-  stage.addEventListener('pointerdown', (e) => {
-    if (S.current !== 2 || revealed) return;
-    const p = svgPoint(e);
-    if (e.target && e.target.id === 'predHandle') { dragHandle = true; stage.setPointerCapture(e.pointerId); return; }
-    pred = { x: p.x, y: p.y, phi: pred ? pred.phi : 0 };
-    syncPredInputs(); update(); renderMission();
-  });
-  stage.addEventListener('pointermove', (e) => {
-    if (!dragHandle || !pred) return;
-    const p = svgPoint(e);
-    pred.phi = Math.atan2(p.y - pred.y, p.x - pred.x);
-    if (pred.phi < -Math.PI / 2) pred.phi += 2 * Math.PI; // allow curls past 180°
-    syncPredInputs(); update();
-  });
-  stage.addEventListener('pointerup', () => { dragHandle = false; });
-
-  function syncPredInputs() {
-    if (!$('pX')) return;
-    $('pX').value = pred ? (pred.x * TOMM).toFixed(1) : '';
-    $('pY').value = pred ? (pred.y * TOMM).toFixed(1) : '';
-    $('pPhi').value = pred ? Math.round(pred.phi / deg) : '';
-    $('btnTest').disabled = !pred || revealed;
-  }
-  function testPrediction() {
-    if (!pred || revealed) return;
-    const r = M2.rounds[ms().round];
-    const t0 = performance.now(), D = 1100;
-    revealed = true;
-    cancelAnimationFrame(anim);
-    const stepA = (now) => {
-      const u = Math.min(1, (now - t0) / D), e = u * u * (3 - 2 * u);
-      dl = r.dl * e; $('inDl').value = (dl * TOMM).toFixed(2);
-      update();
-      if (u < 1) anim = requestAnimationFrame(stepA);
-      else {
-        const tip = CC.pose(r.design, r.dl).tip;
-        const ePos = Math.hypot(tip.x - pred.x, tip.y - pred.y), eAng = Math.abs(CC.wrapPi(tip.phi - pred.phi));
-        const good = ePos <= M2.tolPos && eAng <= M2.tolAng;
-        ms().results[ms().round] = { ePos, eAng, good };
-        persist(); renderMission(); update();
-      }
-    };
-    anim = requestAnimationFrame(stepA);
-  }
-  function nextRound() {
-    const m = ms();
-    if (m.round < 4) { m.round++; pred = null; revealed = false; dl = 0; persist(); renderAll(); return; }
-    const good = m.results.filter((r) => r && r.good).length;
-    if (good >= M2.pass) complete(2);
-    else { m.round = 0; m.results = []; pred = null; revealed = false; dl = 0; persist(); toast(good + ' of 5 within tolerance: try the set again (need ' + M2.pass + ').'); renderAll(); }
-  }
-
-  /* ---------- M4 ---------- */
-  function select(id) { selected = id; dl = 0; $('inDl').value = 0; renderMission(); update(); }
-  function nextOpen() {
-    const open = M4.targets.find((t) => !S.m[4].status[t.id]);
-    selected = open ? open.id : null; dl = 0; $('inDl').value = 0;
-  }
-  function declare() {
-    const m = S.m[4], t = M4.targets.find((x) => x.id === selected);
-    if (!t || !m.committed) return;
-    const reason = $('reasonSel').value;
-    const res = CC.reachable(design(), M4.act, t);
-    if (res.feasible) {
-      m.wrong++; persist();
-      statusMsg = null;
-      toast('Not impossible: this finger can serve ' + t.id + '. Keep experimenting with the actuator.');
-      renderMission(); return;
-    }
-    const why = res.reasons.map((r) => MI.REASONS[r]).filter(Boolean);
-    const right = res.reasons.includes(reason);
-    if (t.required) {
-      m.status[t.id] = 'blocked'; persist();
-      toast('Correct, ' + t.id + ' is out of reach for this finger (' + why.join('; ') + '). But it is required: redesign.');
     } else {
-      m.status[t.id] = 'impossible'; m.why = m.why || {}; m.why[t.id] = { right, why }; persist();
-      toast(right ? 'Correct: ' + t.id + ' ' + MI.REASONS[reason] + '.' : 'Yes, ' + t.id + ' is impossible, but the limiting factor is: ' + why.join('; ') + '.');
-      nextOpen();
-    }
-    checkM4(); renderMission(); update();
-  }
-  function checkM4() {
-    const m = S.m[4];
-    const all = M4.targets.every((t) => m.status[t.id] === 'served' || m.status[t.id] === 'impossible');
-    const req = M4.targets.filter((t) => t.required).every((t) => m.status[t.id] === 'served');
-    if (all && req) complete(4);
-  }
-  function commit() {
-    const m = S.m[4];
-    m.committed = true; m.status = {}; persist(); nextOpen(); renderAll();
-  }
-  function redesign() {
-    const m = S.m[4];
-    m.committed = false; m.status = {}; m.redesigns++; m.why = {}; selected = null; dl = 0; persist(); renderAll();
-  }
-
-  /* ---------------- panels ---------------- */
-  function renderTabs() {
-    const nav = $('tabs'); nav.innerHTML = '';
-    MI.MISSIONS.forEach((m) => {
-      const b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = '<span class="dot"></span>' + m.code + ' ' + m.short;
-      b.title = m.title;
-      b.dataset.done = S.m[m.id].done ? '1' : '0';
-      b.setAttribute('aria-current', S.current === m.id ? 'true' : 'false');
-      b.addEventListener('click', () => { S.current = m.id; dl = 0; pred = null; revealed = false; selected = null; persist(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-      nav.appendChild(b);
-    });
-  }
-  function renderBrief() {
-    const m = MI.MISSIONS[S.current - 1];
-    $('brief').innerHTML = '<span class="code">' + m.code + '</span><h2>' + m.title + '</h2><p>' + m.brief + '</p>';
-  }
-  function renderControls() {
-    const a = act(), des = design();
-    const sl = $('inDl');
-    sl.max = (a.stroke * TOMM).toFixed(2); sl.step = (a.step * TOMM).toFixed(2); sl.value = (dl * TOMM).toFixed(2);
-    const lockAct = S.current === 2;
-    sl.disabled = lockAct; $('dlMinus').disabled = lockAct; $('dlPlus').disabled = lockAct;
-    const editable = S.current === 3 || (S.current === 4 && !S.m[4].committed);
-    $('inL').disabled = !editable; $('inD').disabled = !editable;
-    $('inL').closest('.ctl').classList.toggle('locked', !editable); $('inD').closest('.ctl').classList.toggle('locked', !editable);
-    $('inL').value = Math.round(des.L * TOMM); $('inD').value = (des.d * TOMM).toFixed(1);
-    $('oL').textContent = (des.L * TOMM).toFixed(0) + ' mm'; $('oD').textContent = (des.d * TOMM).toFixed(1) + ' mm';
-    $('designLock').textContent = editable ? '' : S.current === 4 ? '(committed)' : '(given)';
-    $('theoryLock').textContent = S.m[1].done ? '' : '(unlocks after Mission 1)';
-    $('theory').innerHTML = S.m[1].done ? TX.THEORY : '<p class="muted">Discover first: the model opens once you have finished Mission 1.</p>';
-  }
-
-  function renderMission() {
-    const c = $('missionCard'); c.className = 'card mcard';
-    const m = ms();
-    if (S.current === 1) {
-      const caught = M1.targets.filter((t) => m.caught[t.id]);
-      c.innerHTML = '<h2>Targets ' + caught.length + ' / ' + M1.targets.length + '</h2>' +
-        '<ul class="tlist">' + M1.targets.map((t) => '<li><span class="tag">' + t.id + '</span><span>' + (m.caught[t.id] ? 'reached at Δl = ' + (m.caught[t.id].dl * TOMM).toFixed(1) + ' mm' : 'not yet') + '</span><span class="st ' + (m.caught[t.id] ? 'ok' : '') + '">' + (m.caught[t.id] ? '✓' : '') + '</span></li>').join('') + '</ul>' +
-        '<p class="note">Each target you reach adds a point to your bend-versus-pull plot.</p>' + miniPlot(caught.map((t) => m.caught[t.id]));
-    } else if (S.current === 2) {
-      const r = M2.rounds[m.round], res = m.results[m.round];
-      const good = m.results.filter((x) => x && x.good).length;
-      c.innerHTML = '<h2>Round ' + (m.round + 1) + ' of 5</h2>' +
-        '<p>Finger L = <b>' + (r.design.L * TOMM).toFixed(0) + ' mm</b>, d = <b>' + (r.design.d * TOMM).toFixed(1) + ' mm</b>. Pull: <b>Δl = ' + (r.dl * TOMM).toFixed(2) + ' mm</b>.</p>' +
-        '<div class="pinputs"><label>tip x (mm)<input id="pX" type="number" step="1"></label><label>tip y (mm)<input id="pY" type="number" step="1"></label><label>direction (°)<input id="pPhi" type="number" step="5"></label></div>' +
-        '<div class="mrow"><button class="primary go" id="btnTest" type="button"' + (revealed || !pred ? ' disabled' : '') + '>Test it</button>' +
-        (revealed && res ? '<button class="primary" id="btnRound" type="button">' + (m.round < 4 ? 'Next round' : 'Finish') + '</button>' : '') + '</div>' +
-        (res ? '<p class="score">' + (res.good ? '✓ within tolerance' : '✗ outside tolerance') + ': position off by ' + (res.ePos * TOMM).toFixed(1) + ' mm, direction off by ' + (res.eAng / deg).toFixed(0) + '°</p>' : '') +
-        '<p class="note">Good prediction: within ' + (M2.tolPos * TOMM) + ' mm and ' + (M2.tolAng / deg) + '°. ' + good + ' good so far; ' + M2.pass + ' of 5 needed.</p>';
-      syncPredInputs();
-      const upd = () => {
-        const x = parseFloat($('pX').value), y = parseFloat($('pY').value), ph = parseFloat($('pPhi').value);
-        if (Number.isFinite(x) && Number.isFinite(y)) { pred = { x: x * mm, y: y * mm, phi: Number.isFinite(ph) ? ph * deg : 0 }; $('btnTest').disabled = revealed; render(); }
-      };
-      ['pX', 'pY', 'pPhi'].forEach((id) => $(id).addEventListener('change', upd));
-      $('btnTest').addEventListener('click', testPrediction);
-      if ($('btnRound')) $('btnRound').addEventListener('click', nextRound);
-    } else if (S.current === 3) {
-      const r = M3.rounds[Math.min(m.round, 2)];
-      c.innerHTML = '<h2>Round ' + (Math.min(m.round, 2) + 1) + ' of 3 · ' + r.name + '</h2>' +
-        '<p>Match the red target: position within ' + (r.target.tolPos * TOMM) + ' mm and direction within ' + (r.target.tolAng / deg) + '°.</p>' +
-        '<p>Actuator: stroke <b>' + (r.act.stroke * TOMM) + ' mm</b>, moves in steps of <b>' + (r.act.step * TOMM) + ' mm</b>.</p>' +
-        '<p class="note">No solver here. Change L and d, pull, look, and think about what each change does.</p>' +
-        (m.done ? '<p class="st ok">All three rounds complete.</p>' : '');
-    } else {
-      const st = m.status;
-      c.innerHTML = '<h2>Requests</h2>' +
-        (m.committed ? '<p class="note">Design committed: L = ' + m.design.L + ' mm, d = ' + m.design.d.toFixed(1) + ' mm. Stroke 22 mm in 0.5 mm steps.</p>' : '<p class="note">Design and test freely. When you commit, the geometry is frozen for every request.</p>') +
-        '<ul class="tlist">' + M4.targets.map((t) => {
-          const s = st[t.id];
-          const lab = s === 'served' ? '<span class="st ok">served ✓</span>' : s === 'impossible' ? '<span class="st no">impossible ✓</span>' : s === 'blocked' ? '<span class="st bad">out of reach</span>' : '<span class="st"></span>';
-          return '<li data-id="' + t.id + '" aria-selected="' + (selected === t.id) + '"><span class="tag">' + t.id + '</span><span>' + (t.required ? '<span class="req">required</span> ' : '') + (t.phi != null ? 'point ' + Math.round(t.phi / deg) + '°' : '') + '</span>' + lab + '</li>';
-        }).join('') + '</ul>' +
-        (m.committed
-          ? '<div class="mrow"><select id="reasonSel" aria-label="Why is it impossible?">' + Object.entries(MI.REASONS).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select><button class="ghost" id="btnDeclare" type="button"' + (!selected || st[selected] ? ' disabled' : '') + '>Can’t be done</button></div>' +
-            '<div class="mrow"><button class="ghost small" id="btnRedesign" type="button">Redesign</button><span class="score">redesigns ' + m.redesigns + ' · wrong "impossible" calls ' + m.wrong + '</span></div>'
-          : '<div class="mrow"><button class="primary go" id="btnCommit" type="button">Commit design</button></div>');
-      c.querySelectorAll('li[data-id]').forEach((li) => li.addEventListener('click', () => select(li.dataset.id)));
-      if ($('btnCommit')) $('btnCommit').addEventListener('click', commit);
-      if ($('btnDeclare')) $('btnDeclare').addEventListener('click', declare);
-      if ($('btnRedesign')) $('btnRedesign').addEventListener('click', redesign);
+      const des = l3Des(), dl = CC.maxAdmissible(des, L3.stroke), chk = CC.check(des, L3.stroke);
+      target(l3Target(), S.done[2]);
+      rig(des, dl, chk.reason === 'palm'); finger(des, dl, chk.reason === 'fold');
     }
   }
 
-  function miniPlot(points) {
-    const w = 300, h = 150, L = 36, B = 26, xm = 22, ym = 260;
-    const X = (v) => L + (v / xm) * (w - L - 8), Y = (v) => h - B - (v / ym) * (h - B - 8);
-    let s = '<svg id="miniPlot" viewBox="0 0 ' + w + ' ' + h + '" aria-label="Bend angle against tendon pull">';
-    s += '<line x1="' + L + '" y1="' + (h - B) + '" x2="' + (w - 8) + '" y2="' + (h - B) + '" stroke="#999"/><line x1="' + L + '" y1="8" x2="' + L + '" y2="' + (h - B) + '" stroke="#999"/>';
-    for (let v = 0; v <= 20; v += 5) s += '<text x="' + X(v) + '" y="' + (h - B + 13) + '" font-size="10" text-anchor="middle" fill="#737880">' + v + '</text>';
-    for (let v = 0; v <= 240; v += 60) s += '<text x="' + (L - 4) + '" y="' + (Y(v) + 3) + '" font-size="10" text-anchor="end" fill="#737880">' + v + '</text>';
-    s += '<text x="' + (w / 2 + 10) + '" y="' + (h - 2) + '" font-size="10.5" text-anchor="middle" fill="#4a4f57">tendon pull Δl (mm)</text>';
-    s += '<text x="10" y="' + (h / 2 - 10) + '" font-size="10.5" fill="#4a4f57" transform="rotate(-90 10 ' + (h / 2 - 10) + ')" text-anchor="middle">bend (°)</text>';
-    for (const p of points) s += '<circle cx="' + X(p.dl * TOMM) + '" cy="' + Y(p.th / deg) + '" r="4" fill="#c00"/>';
+  function setTask(html, fb, bad, next, extra) {
+    $('#task').innerHTML = `<span class="pill">${S.mode === 'lab' ? 'Level ' + (S.level + 1) + ' of 3' : 'Explore'}</span><div><p>${html}</p>${fb ? `<div class="fb${bad ? ' bad' : ''}">${fb}</div>` : ''}${extra || ''}${next ? `<button class="next" id="next" type="button">${next}</button>` : ''}</div>`;
+    const nb = $('#next'); if (nb) nb.onclick = next === 'Next round' ? nextRound : () => goLevel(S.level + 1);
+  }
+  function miniPlot(pts, d) {
+    const W = 230, H = 120, x0 = 34, y0 = 10, w = W - 44, h = H - 36, dlMax = 15, thMax = 180;
+    const X_ = (v) => x0 + (v / dlMax) * w, Y_ = (v) => y0 + h - (v / thMax) * h;
+    let s = `<svg viewBox="0 0 ${W} ${H}" style="width:240px;height:auto;display:block;margin-top:8px;font:10px Roboto,sans-serif">`;
+    s += `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#C7CDD4"/>`;
+    for (const v of [0, 5, 10, 15]) s += `<text x="${X_(v)}" y="${y0 + h + 12}" text-anchor="middle" fill="#6B7580">${v}</text>`;
+    for (const v of [0, 90, 180]) s += `<text x="${x0 - 4}" y="${Y_(v) + 3}" text-anchor="end" fill="#6B7580">${v}°</text>`;
+    s += `<text x="${x0 + w / 2}" y="${H - 2}" text-anchor="middle" fill="#4C5866">tendon pull Δl (mm)</text>`;
+    if (d) s += `<line x1="${X_(0)}" y1="${Y_(0)}" x2="${X_(dlMax)}" y2="${Y_(Math.min(thMax, dlMax / d / DEG))}" stroke="#B8892F" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    for (const p of pts) s += `<circle cx="${X_(p.dl)}" cy="${Y_(p.th)}" r="3.5" fill="#2F6FB3"/>`;
     return s + '</svg>';
   }
-
-  function renderReflect() {
-    const m = S.m[S.current], r = TX.REFLECT[S.current];
-    $('reflect').hidden = !m.done;
-    if (!m.done) return;
-    $('rfTitle').textContent = r.title; $('rfText').textContent = r.text; $('rfQ').textContent = r.q;
-    if (document.activeElement !== $('rfNote')) $('rfNote').value = m.note || '';
-    $('btnNext').textContent = S.current < 4 ? 'Next: ' + MI.MISSIONS[S.current].title : 'Compare with your lab finger';
-  }
-
-  function renderAll() {
-    renderTabs(); renderBrief(); renderControls(); renderMission(); renderReflect();
-    $('compare').hidden = !S.m[1].done;
-    update();
-  }
-
-  /* ---------------- lab comparison ---------------- */
-  function renderCompare() {
-    const c = S.cmp;
-    $('cL').value = c.L; $('cD').value = c.d;
-    const tb = document.querySelector('#measTable tbody'); tb.innerHTML = '';
-    c.rows.forEach((r, i) => {
-      const model = (r.dl / c.d) / deg;
-      const meas = parseFloat(r.th);
-      const tr = document.createElement('tr');
-      tr.innerHTML = '<td><input type="number" step="0.5" value="' + r.dl + '" data-i="' + i + '" data-k="dl" aria-label="pull, row ' + (i + 1) + '"></td>' +
-        '<td><input type="number" step="1" value="' + (r.th === '' ? '' : r.th) + '" data-i="' + i + '" data-k="th" aria-label="measured angle, row ' + (i + 1) + '"></td>' +
-        '<td>' + (Number.isFinite(model) ? model.toFixed(0) + '°' : '—') + '</td><td>' + (Number.isFinite(meas) && Number.isFinite(model) ? (meas - model >= 0 ? '+' : '') + (meas - model).toFixed(0) + '°' : '—') + '</td>';
-      tb.appendChild(tr);
-    });
-    tb.querySelectorAll('input').forEach((inp) => inp.addEventListener('change', () => {
-      const r = c.rows[+inp.dataset.i];
-      r[inp.dataset.k] = inp.dataset.k === 'dl' ? (parseFloat(inp.value) || 0) : inp.value;
-      persist(); renderCompare();
-    }));
-    // plot
-    const svg = $('cmpPlot'), w = 320, h = 200, L = 40, B = 30;
-    const xm = Math.max(20, ...c.rows.map((r) => r.dl)) * 1.1;
-    const ym = Math.max(180, ...c.rows.map((r) => parseFloat(r.th) || 0), (xm / c.d) / deg) * 1.05;
-    const X = (v) => L + (v / xm) * (w - L - 10), Y = (v) => h - B - (v / ym) * (h - B - 10);
-    let s = '<line x1="' + L + '" y1="' + (h - B) + '" x2="' + (w - 10) + '" y2="' + (h - B) + '" stroke="#999"/><line x1="' + L + '" y1="10" x2="' + L + '" y2="' + (h - B) + '" stroke="#999"/>';
-    s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(xm) + '" y2="' + Y((xm / c.d) / deg) + '" stroke="#2f5f9e" stroke-width="2" stroke-dasharray="5 3"/>';
-    for (const r of c.rows) { const t = parseFloat(r.th); if (Number.isFinite(t)) s += '<circle cx="' + X(r.dl) + '" cy="' + Y(t) + '" r="4.5" fill="#c00"/>'; }
-    s += '<text x="' + (w / 2) + '" y="' + (h - 6) + '" font-size="11" text-anchor="middle" fill="#4a4f57">Δl (mm)</text><text x="' + (L + 6) + '" y="22" font-size="11" fill="#2f5f9e">- - model θ = Δl/d</text><text x="' + (L + 6) + '" y="36" font-size="11" fill="#c00">● your measurements</text>';
-    for (let v = 0; v <= xm; v += 5) s += '<text x="' + X(v) + '" y="' + (h - B + 13) + '" font-size="10" text-anchor="middle" fill="#737880">' + v + '</text>';
-    for (let v = 0; v <= ym; v += 60) s += '<text x="' + (L - 4) + '" y="' + (Y(v) + 3) + '" font-size="10" text-anchor="end" fill="#737880">' + v + '°</text>';
-    svg.innerHTML = s;
-    if (document.activeElement !== $('cmpNote')) $('cmpNote').value = c.note || '';
-    renderPhoto();
-  }
-  let photoURL = null;
-  function renderPhoto() {
-    const svg = $('photoStage'); svg.innerHTML = '';
-    const g = el('g', {}, svg);
-    if (photoURL) {
-      const s = +$('pS').value, r = +$('pR').value, x = +$('pX').value, y = +$('pY').value;
-      el('image', { href: photoURL, x: -90, y: -140, width: 240, height: 200, opacity: $('pO').value, preserveAspectRatio: 'xMidYMid meet', transform: `translate(${x},${-y}) rotate(${r} 30 -40) scale(${s})` }, g);
-    } else {
-      const t = el('text', { x: -36, y: -140, class: 'lbl' }, g); t.textContent = 'No photo loaded: the model outline is shown alone.';
+  function renderTask() {
+    if (S.mode === 'explore') {
+      const des = { L: S.ex.L * mm, d: S.ex.d * mm, w: WID }, chk = CC.check(des, S.ex.dl * mm), th = (S.ex.dl / S.ex.d) / DEG;
+      const lim = chk.ok ? '' : chk.reason === 'palm' ? ' The finger has curled into its mount; it is drawn at the largest admissible pull.' : ' The inner surface folds onto itself (bend radius below half the thickness).';
+      setTask(`Set the finger length, tendon offset and pull. θ = Δl/d = ${th.toFixed(0)}°, bend radius R = L/θ = ${(S.ex.L / (S.ex.dl / S.ex.d || 1e-9)).toFixed(0)} mm.${lim}`, null, false, null, compareHTML());
+      wireCompare(); return;
     }
-    const des = { L: S.cmp.L * mm, d: S.cmp.d * mm, w: MI.W };
-    const dlv = (+$('pDl').value) * mm;
-    $('opDl').textContent = (+$('pDl').value).toFixed(1) + ' mm';
-    const n = 60, half = des.w / 2;
-    const outer = CC.curve(des, dlv, -half, n), inner = CC.curve(des, dlv, half, n);
-    el('path', { d: pathOf(outer.concat(inner.slice().reverse())) + 'Z', class: 'ghostfinger' }, g);
-    el('path', { d: pathOf(CC.curve(des, dlv, des.d, n)), class: 'tendon', opacity: 0.7 }, g);
-    const pm = CC.PALM;
-    el('rect', { x: pm.x0 * TOMM, y: -pm.y1 * TOMM, width: (pm.x1 - pm.x0) * TOMM, height: (pm.y1 - pm.y0) * TOMM, fill: 'none', stroke: '#2f5f9e', 'stroke-dasharray': '2 1.5', 'stroke-width': 0.6 }, g);
+    if (S.level === 0) {
+      const intro = 'Pull the tendon and bring the fingertip into each of the three circles.';
+      const pts = S.caught.map((c) => ({ dl: c.dl * TOMM, th: c.th / DEG }));
+      if (S.done[0]) setTask(intro, 'The bend angle grows in proportion to the pull: θ = Δl/d. With the tendon d = 5 mm from the neutral axis, every 5 mm of pull bends the finger by one radian (57°).', false, 'Next: predict, then pull', miniPlot(pts, 5 * mm / mm));
+      else setTask(intro, null, false, null, pts.length ? miniPlot(pts) : '');
+      return;
+    }
+    if (S.level === 1) {
+      const r = ROUNDS[S.round];
+      const intro = `Round ${S.round + 1} of 3. Finger length L = ${r.L} mm, tendon offset d = ${r.d} mm, pull Δl = ${r.dl} mm. Click where the tip will end up, then pull.`;
+      if (!S.pulled || S.anim != null) { setTask(intro); return; }
+      const tip = CC.pose(roundDes(r), r.dl * mm).tip, e = Math.hypot(tip.x - S.pred.x, tip.y - S.pred.y) * TOMM, ok = e <= 6;
+      const last = S.round === ROUNDS.length - 1;
+      setTask(intro, `${ok ? 'Good prediction' : 'Off'}: the tip landed ${e.toFixed(0)} mm from your mark. ${r.why}${last ? ` ${S.score} of 3 predictions within 6 mm.` : ''}`, !ok, last ? 'Next: choose the tendon offset' : 'Next round');
+      return;
+    }
+    const des = l3Des(), chk = CC.check(des, L3.stroke), dl = CC.maxAdmissible(des, L3.stroke), tip = CC.pose(des, dl).tip, th = tip.phi / DEG;
+    const intro = `The motor's stroke is 12 mm and the finger is 100 mm long. Choose the tendon offset d so that the full stroke curls the finger into the hook at 270°.`;
+    if (!chk.ok) { setTask(intro, `At d = ${S.d3.toFixed(2)} mm the finger ${chk.reason === 'palm' ? 'curls into its mount' : 'folds onto itself'} before the motor reaches full stroke. Increase the offset.`, true); return; }
+    const h = CC.hits(tip, l3Target());
+    if (h.ok) setTask(intro, `d = ${S.d3.toFixed(2)} mm turns the 12 mm stroke into ${th.toFixed(0)}°. The offset is the transmission ratio between motor stroke and bending: d = Δl/θ = 12 mm / 4.71 rad = 2.55 mm.`);
+    else setTask(intro, th < 270 ? `At d = ${S.d3.toFixed(2)} mm the full stroke bends the finger only ${th.toFixed(0)}°. A smaller offset gives more bend per millimetre of pull.` : `At d = ${S.d3.toFixed(2)} mm the full stroke bends the finger ${th.toFixed(0)}°, past the hook. Increase the offset.`, true);
+  }
+  function renderCtl() {
+    const c = $('#ctl');
+    if (S.mode === 'explore') {
+      const e = S.ex;
+      c.innerHTML = `<label>length L <input type="range" id="xL" min="40" max="130" step="1" value="${e.L}"><output id="xLo"></output></label>
+        <label>offset d <input type="range" id="xd" min="2" max="7" step="0.1" value="${e.d}"><output id="xdo"></output></label>
+        <label>pull Δl <input type="range" id="xl" min="0" max="22" step="0.1" value="${e.dl}"><output id="xlo"></output></label>`;
+      const upd = () => { e.L = +$('#xL').value; e.d = +$('#xd').value; e.dl = +$('#xl').value; $('#xLo').textContent = e.L + ' mm'; $('#xdo').textContent = e.d.toFixed(1) + ' mm'; $('#xlo').textContent = e.dl.toFixed(1) + ' mm'; draw(); renderTask(); };
+      ['#xL', '#xd', '#xl'].forEach((s) => ($(s).oninput = upd)); upd();
+      return;
+    }
+    if (S.level === 0) {
+      c.innerHTML = `<label>tendon pull Δl <input type="range" id="dl" min="0" max="15" step="0.1" value="${(S.dl * TOMM).toFixed(1)}"><output id="dlo"></output></label>`;
+      const upd = () => { S.dl = +$('#dl').value * mm; $('#dlo').textContent = (S.dl * TOMM).toFixed(1) + ' mm'; draw(); checkHold(); };
+      $('#dl').oninput = upd; upd();
+    } else if (S.level === 1) {
+      const r = ROUNDS[S.round];
+      c.innerHTML = `<button class="go" id="pull" type="button" ${S.pred && !S.pulled ? '' : 'disabled'}>Pull Δl = ${r.dl} mm</button><span class="hint">${S.pred ? '' : 'Click on the drawing to mark the tip.'}</span>`;
+      $('#pull').onclick = pull;
+    } else {
+      c.innerHTML = `<label>tendon offset d <input type="range" id="d3" min="2" max="7" step="0.01" value="${S.d3}"><output id="d3o"></output></label><span class="hint">stroke 12 mm</span>`;
+      const upd = () => { S.d3 = +$('#d3').value; $('#d3o').textContent = S.d3.toFixed(2) + ' mm'; const des = l3Des(); if (CC.check(des, L3.stroke).ok && CC.hits(CC.pose(des, L3.stroke).tip, l3Target()).ok) { S.done[2] = true; renderSteps(); } draw(); renderTask(); };
+      $('#d3').oninput = upd; upd();
+    }
+  }
+  function checkHold() {
+    const tip = CC.pose(L1.des, S.dl).tip, ts = l1Targets();
+    const i = ts.findIndex((t, k) => !S.caught.some((c) => c.i === k) && CC.hits(tip, t).ok);
+    clearTimeout(S.hold);
+    if (i >= 0) S.hold = setTimeout(() => {
+      S.caught.push({ i, dl: S.dl, th: S.dl / L1.des.d });
+      if (S.caught.length === ts.length) { S.done[0] = true; renderSteps(); }
+      draw(); renderTask();
+    }, 350);
+  }
+  function svgPoint(evt) { const pt = view.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY; const q = pt.matrixTransform(view.getScreenCTM().inverse()); return { x: q.x * mm, y: -q.y * mm }; }
+  view.addEventListener('pointerdown', (e) => {
+    if (S.mode !== 'lab' || S.level !== 1 || S.pulled) return;
+    S.pred = svgPoint(e); draw(); renderCtl();
+    const move = (ev) => { S.pred = svgPoint(ev); draw(); };
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+  });
+  function pull() {
+    const r = ROUNDS[S.round], t0 = performance.now(); S.pulled = true; S.anim = 0; renderCtl();
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / 1100); S.anim = r.dl * mm * (u * u * (3 - 2 * u)); draw();
+      if (u < 1) requestAnimationFrame(step);
+      else {
+        S.anim = null;
+        const tip = CC.pose(roundDes(r), r.dl * mm).tip;
+        if (Math.hypot(tip.x - S.pred.x, tip.y - S.pred.y) * TOMM <= 6) S.score++;
+        if (S.round === ROUNDS.length - 1) { S.done[1] = true; renderSteps(); }
+        draw(); renderTask();
+      }
+    };
+    requestAnimationFrame(step);
+  }
+  function nextRound() { S.round++; S.pred = null; S.pulled = false; renderCtl(); draw(); renderTask(); }
+
+  /* ---------- comparison with lab measurements (Explore) ---------- */
+  let cmp = { L: 90, d: 5, data: '' };
+  function compareHTML() {
+    return `<details class="more" id="cmpBox"${cmp.data ? ' open' : ''}><summary>Compare with your lab finger</summary>
+      <div class="cmpgrid" style="margin-top:8px"><span>tendon offset d (mm)</span><input id="cd" type="number" step="0.1" value="${cmp.d}">
+      <span>pull Δl (mm), bend θ (°)<br><small style="color:var(--ink3)">one pair per line</small></span><textarea id="cdata" rows="4" placeholder="4, 40&#10;8, 85">${cmp.data}</textarea></div><div id="cmpOut"></div></details>`;
+  }
+  function wireCompare() {
+    const upd = () => {
+      cmp.d = +$('#cd').value || 5; cmp.data = $('#cdata').value;
+      const pts = cmp.data.split(/\n/).map((s) => s.split(/[,;\s]+/).map(Number)).filter((p) => p.length >= 2 && p.every(Number.isFinite)).map(([dl, th]) => ({ dl, th }));
+      if (!pts.length) { $('#cmpOut').innerHTML = ''; return; }
+      const dev = pts.map((p) => p.th - (p.dl / cmp.d) / DEG), mean = dev.reduce((a, b) => a + b, 0) / dev.length;
+      $('#cmpOut').innerHTML = miniPlot(pts, cmp.d) + `<p style="font-size:13.5px;margin:6px 0 0">Measured minus constant-curvature prediction: mean ${mean >= 0 ? '+' : '−'}${Math.abs(mean).toFixed(0)}°. Where and why does your finger depart from a single arc?</p>`;
+    };
+    $('#cd').oninput = upd; $('#cdata').oninput = upd; upd();
   }
 
-  function notesText() {
-    const L = ['# Bend to Reach: notes', ''];
-    const m1 = S.m[1];
-    L.push('## M1 Discover bending', '', 'Targets reached: ' + Object.keys(m1.caught).length + '/4', ...Object.entries(m1.caught).map(([k, v]) => '- ' + k + ': Δl = ' + (v.dl * TOMM).toFixed(1) + ' mm, bend ' + (v.th / deg).toFixed(0) + '°'), '', m1.note || '_no note_', '');
-    const m2 = S.m[2];
-    L.push('## M2 Predict the motion', '', m2.results.map((r, i) => r ? '- round ' + (i + 1) + ': ' + (r.ePos * TOMM).toFixed(1) + ' mm, ' + (r.eAng / deg).toFixed(0) + '° ' + (r.good ? '(good)' : '') : '').filter(Boolean).join('\n'), '', m2.note || '_no note_', '');
-    L.push('## M3 Design under constraints', '', S.m[3].designs.map((d, i) => '- round ' + (i + 1) + ': L = ' + d.L + ' mm, d = ' + d.d.toFixed(1) + ' mm').join('\n'), '', S.m[3].note || '_no note_', '');
-    const m4 = S.m[4];
-    L.push('## M4 One finger, many tasks', '', 'Design: L = ' + m4.design.L + ' mm, d = ' + m4.design.d.toFixed(1) + ' mm; redesigns ' + m4.redesigns + '; wrong impossible calls ' + m4.wrong, ...M4.targets.map((t) => '- ' + t.id + ': ' + (m4.status[t.id] || 'open')), '', m4.note || '_no note_', '');
-    L.push('## Comparison with the lab finger', '', 'L = ' + S.cmp.L + ' mm, d = ' + S.cmp.d + ' mm', '', '| Δl (mm) | measured θ (°) | model θ (°) |', '|---|---|---|');
-    for (const r of S.cmp.rows) L.push('| ' + r.dl + ' | ' + (r.th || '—') + ' | ' + ((r.dl / S.cmp.d) / deg).toFixed(0) + ' |');
-    L.push('', S.cmp.note || '_explanation not written yet_', '', '---', 'Bend to Reach is an independent educational demonstrator (idealised constant-curvature kinematics), not Boston University courseware.');
-    return L.join('\n');
+  /* ---------- navigation ---------- */
+  function renderSteps() {
+    $('#steps').innerHTML = LEVELS.map((L, i) => `<button type="button" data-l="${i}" class="${S.done[i] ? 'done' : ''} ${i === S.level ? 'on' : ''}">${L.step}</button>`).join('');
+    $('#steps').querySelectorAll('button').forEach((b) => (b.onclick = () => goLevel(+b.dataset.l)));
+    $('#steps').hidden = S.mode !== 'lab';
   }
-
-  /* ---------------- wiring ---------------- */
-  $('inDl').addEventListener('input', (e) => setDl(parseFloat(e.target.value) * mm, 'slider'));
-  $('dlMinus').addEventListener('click', () => setDl(dl - act().step));
-  $('dlPlus').addEventListener('click', () => setDl(dl + act().step));
-  // drag the spool to pull
-  let spoolDrag = null;
-  stage.addEventListener('pointerdown', (e) => {
-    if (S.current === 2) return;
-    const p = svgPoint(e);
-    if (Math.hypot(p.x * TOMM - SPOOL.x, p.y * TOMM - SPOOL.y) < SPOOL.r + 6) { spoolDrag = { y0: p.y, dl0: dl }; stage.setPointerCapture(e.pointerId); }
-  });
-  stage.addEventListener('pointermove', (e) => { if (spoolDrag) { const p = svgPoint(e); setDl(spoolDrag.dl0 + (spoolDrag.y0 - p.y) * 0.5); } });
-  stage.addEventListener('pointerup', () => { spoolDrag = null; });
-  const bindDesign = (id, key, conv) => $(id).addEventListener('input', (e) => {
-    const v = conv(e.target.value);
-    if (S.current === 3) ms().designs[ms().round][key] = v;
-    else if (S.current === 4 && !S.m[4].committed) S.m[4].design[key] = v;
-    else return;
-    persist(); renderControls(); setDl(dl);
-  });
-  bindDesign('inL', 'L', (v) => Math.round(+v));
-  bindDesign('inD', 'd', (v) => Math.round(+v * 10) / 10);
-  $('rfNote').addEventListener('input', (e) => { S.m[S.current].note = e.target.value; persist(); });
-  $('btnNext').addEventListener('click', () => {
-    if (S.current < 4) { S.current++; dl = 0; pred = null; revealed = false; selected = null; persist(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    else $('compare').scrollIntoView({ behavior: 'smooth' });
-  });
-  $('cL').addEventListener('change', (e) => { S.cmp.L = Math.max(10, +e.target.value || 80); persist(); renderCompare(); });
-  $('cD').addEventListener('change', (e) => { S.cmp.d = Math.max(0.5, +e.target.value || 5); persist(); renderCompare(); });
-  $('addRow').addEventListener('click', () => { S.cmp.rows.push({ dl: 0, th: '' }); persist(); renderCompare(); });
-  $('cmpNote').addEventListener('input', (e) => { S.cmp.note = e.target.value; persist(); });
-  ['pDl', 'pS', 'pR', 'pX', 'pY', 'pO'].forEach((id) => $(id).addEventListener('input', renderPhoto));
-  $('photo').addEventListener('change', (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    if (photoURL) URL.revokeObjectURL(photoURL);
-    photoURL = URL.createObjectURL(f); renderPhoto();
-  });
-  $('btnCopy').addEventListener('click', () => {
-    const t = notesText(), ok = () => toast('Notes copied as Markdown.');
-    const fb = () => { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); let r = false; try { r = document.execCommand('copy'); } catch (er) { r = false; } ta.remove(); r ? ok() : toast('Copying is blocked here.'); };
-    try { navigator.clipboard.writeText(t).then(ok, fb); } catch (er) { fb(); }
-  });
-  const openAbout = () => { $('aboutBody').innerHTML = TX.ABOUT; $('dlgAbout').showModal(); };
-  $('btnAbout').addEventListener('click', openAbout); $('btnAbout2').addEventListener('click', openAbout);
-  let tt = null;
-  function toast(msg) {
-    let t = document.querySelector('.toast');
-    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 4000);
+  function goLevel(i) {
+    if (S.mode !== 'lab') setMode('lab', true);
+    S.level = Math.min(2, i);
+    if (S.level === 0) { S.dl = 0; S.caught = []; fitView([[L1.des, 0], [L1.des, 15 * mm]], l1Targets().map((t) => [t.x, t.y])); }
+    if (S.level === 1) { S.round = 0; S.pred = null; S.pulled = false; S.score = 0; fitView(ROUNDS.flatMap((r) => [[roundDes(r), 0], [roundDes(r), r.dl * mm]])); }
+    if (S.level === 2) { const t = l3Target(); fitView([[{ L: L3.L, d: 2.55 * mm, w: WID }, L3.stroke], [{ L: L3.L, d: 7 * mm, w: WID }, L3.stroke]], [[t.x, t.y]]); }
+    $('#lvlK').textContent = `Level ${S.level + 1} of 3`; $('#lab').textContent = LEVELS[S.level].title;
+    renderSteps(); renderCtl(); draw(); renderTask();
   }
-
-  if (S.current === 4 && S.m[4].committed) nextOpen();
-  renderAll(); renderCompare();
-  window.B2RApp = { get dl() { return dl; }, get state() { return S; } }; // read-only hook for automated tests
+  function setMode(m, quiet) {
+    S.mode = m;
+    document.querySelectorAll('.modes .seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+    if (quiet) return;
+    if (m === 'lab') { goLevel(S.level); return; }
+    fitView([[{ L: 130 * mm, d: 7 * mm, w: WID }, 0], [{ L: 130 * mm, d: 7 * mm, w: WID }, 14 * mm], [{ L: 90 * mm, d: 3 * mm, w: WID }, 14 * mm]]);
+    $('#lvlK').textContent = 'Explore the model'; $('#lab').textContent = 'Explore: θ = Δl/d, κ = θ/L';
+    renderSteps(); renderCtl(); draw(); renderTask();
+  }
+  document.querySelectorAll('.modes .seg button').forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
+  window.BendLab = { S, goLevel, setMode, CC };
+  goLevel(0);
 })();

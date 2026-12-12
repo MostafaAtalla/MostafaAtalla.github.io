@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Lab 1: Motor spin-down · Interactive virtual lab · Vanderbilt ME 3234</title>
+<title>Stop on the mark · Lab 1 motor spin-down · Interactive virtual lab · Vanderbilt ME 3234</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2314181E'/%3E%3Cpath d='M16 16 L16 5' stroke='%23CFAE70' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#0F1216;--card:#161A20;--line:#262C35;--ink:#E8EBEF;--ink2:#AEB6C1;--ink3:#7C8693;--gold:#CFAE70;--blue:#6DB3FF;--red:#E0705A;--green:#5BC08A;
@@ -38,6 +38,22 @@ h2{font:300 clamp(26px,3.4vw,36px)/1.15 var(--serif);margin:8px 0 10px}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 .res div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.res b{display:block;font:500 22px var(--mono);color:var(--gold);margin-top:4px}
 .eq{font-family:var(--serif);font-size:22px;margin:10px 0 4px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-top:1px solid var(--line)}
+.row .lab{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-right:2px}
+.tog{font:400 15px var(--sans);color:var(--ink);background:#1D222A;border:1px solid #333B46;border-radius:20px;padding:7px 14px;cursor:pointer}
+.tog[aria-pressed=true]{background:#2A2416;border-color:var(--gold);color:var(--gold)}
+.pred{font:500 15px var(--mono);color:var(--gold)}
+.asst{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:#141C26}
+.asst .who{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8FB8E8}
+.asst p{margin:0;font-size:15.5px;color:#CFE0F5}
+.btn.sm{padding:8px 14px;font-size:14px}
+.diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 6px;max-width:760px}
+.diff button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);cursor:pointer;font:300 14.5px/1.5 var(--sans)}
+.diff button b{display:block;font:500 16px var(--sans);margin-bottom:4px}.diff button[aria-pressed=true]{border-color:var(--gold);background:#1E1B14}
+.stars{font-size:22px;color:var(--gold);letter-spacing:2px}
+.score{display:flex;gap:18px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.score b{color:var(--ink);font-size:15px}
+@media(max-width:640px){.diff{grid-template-columns:1fr}.asst{grid-template-columns:1fr}}
 .legal{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px) 28px;font-size:12.5px;color:var(--ink3)}
 @media(max-width:640px){.res{grid-template-columns:1fr}html,body{font-size:16px}.lead{font-size:17px}}
 </style>
@@ -46,8 +62,8 @@ h2{font:300 clamp(26px,3.4vw,36px)/1.15 var(--serif);margin:8px 0 10px}
 <div class="bar"><div class="c">Interactive virtual lab · Vanderbilt ME 3234 System Dynamics</div><div class="dots" id="dots"></div></div>
 <main id="main"></main>
 <p class="legal" id="legal">Built on Lab 1 (motor spin-down) of the Vanderbilt haptic-paddle System Dynamics laboratories (Gorlewicz, Kratchman &amp; Webster, <i>Advances in Engineering Education</i>, 2014). Prepared by Mostafa A. Atalla as a teaching demonstration for a faculty application to the Department of Mechanical Engineering, Vanderbilt University. Not official Vanderbilt courseware. Nothing on this page is sent anywhere.</p>
-<script src="js/physics.js?v=4"></script>
-<script src="js/measure.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/physics.js?v=5"></script>
+<script src="js/measure.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

@@ -1,276 +1,279 @@
-/* Lab 1: Motor spin-down — guided interactive virtual lab (Vanderbilt ME 3234).
-   A sequence of focused pages; each page has one hands-on task. */
+/* Stop on the mark — game-based virtual lab for Vanderbilt ME 3234, Lab 1 (motor spin-down).
+   Goal: make the rotor coast to rest on a mark after the power is cut.
+   The tool does the computation (fitting); the student decides which tests to run,
+   which friction model to trust, and the release speed. */
 (function () {
   'use strict';
   const P = window.FDPhysics, MS = window.FDMeasure;
   const $ = (s) => document.querySelector(s);
   const NS = 'http://www.w3.org/2000/svg';
-  const J = 2.16e-4;                                   // rotor inertia from the datasheet (illustrative), kg·m²
-  const MA = { J, b: J / 1.6, Tc: 0 };                 // a motor with speed-proportional friction (τ = 1.6 s)
-  const MB = { J, b: 8.4e-5, Tc: 8.2e-4 };             // the paddle motor: brushes add a constant torque
-  const KV = (p) => (p.b * 24 + p.Tc) / 6;             // motor torque per volt: 6 V holds 24 rad/s
-  const W_T = 24;                                       // target speed, rad/s
-  const C = { grid: '#252B33', axis: '#3A424D', tick: '#8B95A2', label: '#AEB6C1', data: '#6DB3FF', model: '#CFAE70', exp: '#8B95A2', red: '#E0705A', green: '#5BC08A', ink: '#E8EBEF', sketch: '#E8EBEF' };
+  const PLAY = 2;
+  const J = 2.16e-4, TWO_PI = 2 * Math.PI, MONO = 'Roboto Mono, ui-monospace, monospace';
+  const C = { grid: '#252B33', axis: '#3A424D', tick: '#8B95A2', label: '#AEB6C1', model: '#CFAE70', shot: '#F2F4F7', red: '#E0705A', green: '#5BC08A', ink: '#E8EBEF', tests: ['#6DB3FF', '#4F8FDB', '#8DC6FF', '#3A6FB0'] };
 
-  /* ---------------- motor state ---------------- */
-  const M = { p: MA, V: 0, power: true, w: 0, th: 0, hist: [], tLive: 0, run: null, steadyFor: 0 };
-  function resetMotor(p, w, V) { M.p = p; M.w = w; M.V = V; M.power = true; M.hist = []; M.tLive = 0; M.run = null; M.steadyFor = 0; }
-  function cutPower() {
-    M.power = false;
-    const sol = P.coast(M.p, M.w), rec = MS.record(sol, { tMax: 8 }, 7 + Math.round(M.w * 10));
+  const DIFF = {
+    guided:    { name: 'Guided',    tests: 4, tol: 25, assist: true,  hints: true,  text: '4 test spins, a wide mark (±25°) and hints after a miss.' },
+    standard:  { name: 'Standard',  tests: 3, tol: 12, assist: true,  hints: false, text: '3 test spins and a ±12° mark.' },
+    challenge: { name: 'Challenge', tests: 2, tol: 6,  assist: false, hints: false, text: '2 test spins, a ±6° mark and no assistant.' }
+  };
+  const LEVELS = [
+    { title: 'The calibration motor', motor: { J, b: J / 1.6, Tc: 0 }, targets: [3.75, 3, 2.5], assist: true,
+      brief: 'A motor whose only friction is viscous, as Lab 1 assumes. Use test spins to learn its friction, then make it coast to rest on the mark.' },
+    { title: 'The paddle motor', motor: { J, b: 8.4e-5, Tc: 8.2e-4 }, targets: [2, 2.5, 2.25], assist: true,
+      brief: 'The haptic paddle’s own motor, with carbon brushes rubbing on its commutator. Same goal, new motor.' },
+    { title: 'An unknown rotor', motor: { J, b: 6.0e-5, Tc: 1.0e-3 }, targets: [2.5, 2, 3], assist: false,
+      brief: 'A rotor you have not seen, and no assistant. Decide what to test and which model to trust.' }
+  ];
+  const ST = { diff: 'standard', page: 0, levelStars: [0, 0, 0], fits: [null, null, null] };
+  let G = null;                          // state of the level being played
+
+  function newLevel(i) {
+    G = { i, L: LEVELS[i], tests: [], structure: null, fit: null, w: 15, src: 'knob', target: 0, shots: 0, testsLeft: DIFF[ST.diff].tests,
+      anim: null, result: null, hit: false, assistFit: null };
+  }
+  const targetTurns = () => G.L.targets[G.target % G.L.targets.length];
+  const tolDeg = () => DIFF[ST.diff].tol;
+  const assistOn = () => DIFF[ST.diff].assist && G.L.assist;
+
+  /* ---------------- experiments ---------------- */
+  function launch(kind) {
+    const w0 = G.w, p = G.L.motor, sol = P.coast(p, w0), rec = MS.record(sol, { tMax: 12 }, 1000 * (G.i + 1) + 37 * G.tests.length + G.shots * 5 + Math.round(w0 * 10));
     const i0 = rec.t.findIndex((x) => x >= 0);
-    M.run = { sol, w0: M.w, th0: M.th, t: rec.t.slice(i0), w: rec.w.slice(i0), tEnd: Math.min(8, rec.t[rec.t.length - 1]), tStop: Number.isFinite(sol.tStop) ? sol.tStop : null, shown: 0, start: performance.now(), done: false };
+    const t = rec.t.slice(i0), wv = rec.w.slice(i0);
+    let tEnd = Number.isFinite(sol.tStop) ? sol.tStop + 0.3 : Math.log(w0 / 0.05) * J / p.b; tEnd = Math.min(tEnd, t[t.length - 1]);
+    G.anim = { kind, w0, sol, rec, t, w: wv, tEnd, theta: MS.measuredCoast(rec), spin: 0.8, start: performance.now(), phase: 'spin', shown: 0, src: G.src };
+    G.result = null; render();
   }
-  function stepMotor(dt) {
-    const r = M.run;
-    if (r) {
-      if (r.done) return;
-      r.shown = Math.min(r.tEnd, (performance.now() - r.start) / 1000);
-      const s = r.sol.state(r.shown); M.w = s.w; M.th = r.th0 + s.theta;
-      if (r.shown >= r.tEnd) { r.done = true; page().onCoastDone && page().onCoastDone(); }
-      return;
+  function animate() {
+    const a = G && G.anim; if (!a || a.phase === 'done') return;
+    const el = (performance.now() - a.start) / 1000;
+    if (a.phase === 'spin' && el >= a.spin) { a.phase = 'coast'; a.start = performance.now(); }
+    if (a.phase === 'coast') { a.shown = el * PLAY; if (a.shown >= a.tEnd) finish(); }
+  }
+  function rotorAngle() {
+    const a = G && G.anim; if (!a) return 0;
+    if (a.phase === 'spin') { const t = (performance.now() - a.start) / 1000, acc = a.w0 / a.spin; return 0.5 * acc * t * t - 0.5 * a.w0 * a.spin; }
+    return a.sol.state(Math.min(a.shown, a.tEnd)).theta;
+  }
+  function rotorSpeed() {
+    const a = G && G.anim; if (!a) return 0;
+    if (a.phase === 'spin') return (a.w0 * Math.min(1, (performance.now() - a.start) / 1000 / a.spin));
+    return a.sol.state(Math.min(a.shown, a.tEnd)).w;
+  }
+  function finish() {
+    const a = G.anim; a.phase = 'done'; a.shown = a.tEnd;
+    if (a.kind === 'test') {
+      const k = a.t.findIndex((x) => x > a.tEnd), n = k < 0 ? a.t.length : k;
+      G.tests.push({ w0: a.w0, t: a.t.slice(0, n), w: a.w.slice(0, n), theta: a.theta, color: C.tests[G.tests.length % 4] });
+      G.testsLeft--; refit();
+      G.result = { kind: 'test', theta: a.theta };
+    } else {
+      G.shots++;
+      const err = (a.theta - targetTurns() * TWO_PI) * 180 / Math.PI, hit = Math.abs(err) <= tolDeg();
+      G.result = { kind: 'shot', theta: a.theta, err, hit, src: a.src, structure: G.structure };
+      if (hit) { G.hit = true; ST.levelStars[G.i] = Math.max(ST.levelStars[G.i], G.shots === 1 ? 3 : G.shots === 2 ? 2 : 1); ST.fits[G.i] = G.fit ? { structure: G.structure, b: G.fit.k * J, Tc: G.fit.a * J } : null; }
     }
-    // powered: J dω/dt = kV − bω − Tc (rotor at rest stays at rest until the drive beats Tc)
-    const p = M.p, drive = M.power ? KV(p) * M.V : 0;
-    let acc;
-    if (M.w <= 1e-6 && drive <= p.Tc) { M.w = 0; acc = 0; }
-    else { acc = (drive - p.b * M.w - p.Tc) / p.J; M.w = Math.max(0, M.w + acc * dt); }
-    M.th += M.w * dt; M.tLive += dt;
-    M.hist.push([M.tLive, M.w]); if (M.hist.length > 900) M.hist.shift();
-    M.steadyFor = Math.abs(M.w - W_T) < 0.5 && Math.abs(acc) < 0.6 ? M.steadyFor + dt : 0;
+    render();
   }
 
-  /* ---------------- svg drawing ---------------- */
+  /* ---------------- fitting (the tool does the arithmetic) ---------------- */
+  function sse(k, a) {
+    let s = 0;
+    for (const T of G.tests) { const sol = P.coast({ J, b: k * J, Tc: a * J }, T.w0); for (let i = 0; i < T.t.length; i += 5) { const d = T.w[i] - sol.state(T.t[i]).w; s += d * d; } }
+    return s;
+  }
+  function fitStructure(structure) {
+    if (!G.tests.length) return null;
+    const ks = Array.from({ length: 30 }, (_, i) => 0.03 * Math.pow(1.17, i));
+    const as = structure === 'visc' ? [0] : Array.from({ length: 30 }, (_, i) => 0.15 * Math.pow(1.17, i));
+    let best = [0.5, 0], bv = Infinity;
+    for (const k of ks) for (const a of as) { const v = sse(k, a); if (v < bv) { bv = v; best = [k, a]; } }
+    let step = 0.12;
+    for (let it = 0; it < 60 && step > 1e-4; it++) {
+      let imp = false;
+      for (const [dk, da] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (structure === 'visc' && da) continue;
+        const k = best[0] * Math.exp(dk * step), a = structure === 'visc' ? 0 : best[1] * Math.exp(da * step), v = sse(k, a);
+        if (v < bv) { bv = v; best = [k, a]; imp = true; }
+      }
+      if (!imp) step /= 2;
+    }
+    return { k: best[0], a: best[1], rms: Math.sqrt(bv / Math.max(1, G.tests.reduce((n, T) => n + Math.ceil(T.t.length / 5), 0))) };
+  }
+  function refit() {
+    G.fit = G.structure ? fitStructure(G.structure) : null;
+    G.assistFit = assistOn() ? fitStructure('visc') : null;
+  }
+  const coastOf = (fit, w0) => P.coastAngle({ J, b: fit.k * J, Tc: fit.a * J }, w0);
+  function speedFor(fit, theta) { let lo = 0.5, hi = 60; for (let i = 0; i < 70; i++) { const m = (lo + hi) / 2; if (coastOf(fit, m) < theta) lo = m; else hi = m; } return (lo + hi) / 2; }
+  const turnsTxt = (th) => (th / TWO_PI).toFixed(2);
+  const fracTxt = (x) => { const w = Math.floor(x), f = Math.round((x - w) * 4); return (f === 4 ? w + 1 : w) + (f === 1 ? ' ¼' : f === 2 ? ' ½' : f === 3 ? ' ¾' : ''); };
+
+  /* ---------------- svg ---------------- */
   let svg = null;
   const el = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; };
   const txt = (x, y, s, a, parent) => { const e = el('text', Object.assign({ x, y, 'font-size': 15, fill: C.ink }, a || {}), parent); e.textContent = s; return e; };
-  const PB = { x: 400, y: 26, w: 470, h: 330 };       // plot box
-  const PX = (t) => PB.x + (t / 8) * PB.w, PY = (w) => PB.y + PB.h - (w / 26) * PB.h;
-  const PXi = (x) => ((x - PB.x) / PB.w) * 8, PYi = (y) => ((PB.y + PB.h - y) / PB.h) * 26;
-  function arcPath(cx, cy, r, a0, a1) { const p0 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)], p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)]; return `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} A${r},${r} 0 ${Math.abs(a1 - a0) > Math.PI ? 1 : 0} ${a1 > a0 ? 1 : 0} ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`; }
-  function torqueArc(cx, cy, r, mid, torque, color, label, sign) {
-    const span = Math.min(1.9, (torque / 3.3e-3) * 1.6); if (span < 0.05) return;
-    const a0 = mid - (sign * span) / 2, a1 = mid + (sign * span) / 2;
-    el('path', { d: arcPath(cx, cy, r, a0, a1), stroke: color, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' });
-    const tip = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)], dir = a1 + (sign * Math.PI) / 2, w = 9;
-    el('path', { d: `M${(tip[0] + 12 * Math.cos(dir)).toFixed(1)},${(tip[1] + 12 * Math.sin(dir)).toFixed(1)} L${(tip[0] + w * Math.cos(dir + Math.PI / 2)).toFixed(1)},${(tip[1] + w * Math.sin(dir + Math.PI / 2)).toFixed(1)} L${(tip[0] - w * Math.cos(dir + Math.PI / 2)).toFixed(1)},${(tip[1] - w * Math.sin(dir + Math.PI / 2)).toFixed(1)}Z`, fill: color });
-    const lp = [cx + (r + 22) * Math.cos(mid), cy + (r + 22) * Math.sin(mid)];
-    txt(lp[0], lp[1] + 5, label, { 'text-anchor': 'middle', 'font-size': 14, fill: color });
-  }
-  function drawMotor(opts) {
-    const cx = 175, cy = 168, R = 82, p = M.p;
-    // housing and rotor
-    el('circle', { cx, cy, r: R + 12, fill: '#20262E', stroke: '#3A424D', 'stroke-width': 2 });
-    const g = el('g', { transform: `rotate(${((M.th * 180) / Math.PI) % 360} ${cx} ${cy})` });
+  const PB = { x: 400, y: 26, w: 470, h: 320 };
+  const TMAX = 8, WMAX = 32;
+  const PX = (t) => PB.x + (t / TMAX) * PB.w, PY = (w) => PB.y + PB.h - (w / WMAX) * PB.h;
+  function svgPt(ev) { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  function drawRotor() {
+    const cx = 175, cy = 165, R = 86, th = rotorAngle(), w = rotorSpeed();
+    el('circle', { cx, cy, r: R + 16, fill: '#20262E', stroke: '#3A424D', 'stroke-width': 2 });
+    // the mark: where the marker must come to rest, measured from the top at the moment the power is cut
+    const tgt = targetTurns() * TWO_PI, tol = (tolDeg() * Math.PI) / 180, rr = R + 9;
+    const pa = (a) => [cx + rr * Math.sin(a), cy - rr * Math.cos(a)];
+    const [x0, y0] = pa(tgt - tol), [x1, y1] = pa(tgt + tol);
+    el('path', { d: `M${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`, stroke: C.model, 'stroke-width': 12, fill: 'none' });
+    const [mx, my] = [cx + (R + 30) * Math.sin(tgt), cy - (R + 30) * Math.cos(tgt)];
+    txt(mx, my + 5, 'mark', { 'text-anchor': 'middle', 'font-size': 13, fill: C.model });
+    const g = el('g', { transform: `rotate(${((th * 180) / Math.PI) % 360} ${cx} ${cy})` });
     el('circle', { cx, cy, r: R, fill: '#2C333D' }, g);
-    const blur = Math.min(1.2, M.w * 0.035);
-    if (blur > 0.03) el('path', { d: `M${cx},${cy} L${cx},${cy - R} A${R},${R} 0 0 0 ${cx - R * Math.sin(blur)},${cy - R * Math.cos(blur)} Z`, fill: C.model, opacity: 0.22 }, g);
-    el('rect', { x: cx - 5, y: cy - R + 4, width: 10, height: R - 10, rx: 5, fill: C.model }, g);
-    el('circle', { cx, cy: cy + R * 0.55, r: 6, fill: '#4A5260' }, g);
+    const blur = Math.min(1.1, w * 0.03);
+    if (blur > 0.03) el('path', { d: `M${cx},${cy} L${cx},${cy - R} A${R},${R} 0 0 0 ${cx - R * Math.sin(blur)},${cy - R * Math.cos(blur)} Z`, fill: C.shot, opacity: 0.16 }, g);
+    el('rect', { x: cx - 5, y: cy - R + 2, width: 10, height: R - 12, rx: 5, fill: C.shot }, g);
     el('circle', { cx, cy, r: 13, fill: '#151A20', stroke: '#5A6370' });
-    // torques: motor drive (clockwise, top) and friction (counter-clockwise, bottom)
-    const drive = M.power ? KV(p) * M.V : 0, fric = M.w > 1e-3 ? p.b * M.w + p.Tc : 0;
-    torqueArc(cx, cy, R + 26, -Math.PI / 2, drive, C.green, 'motor torque', 1);
-    torqueArc(cx, cy, R + 26, Math.PI / 2, fric, C.red, 'friction', 1);
-    txt(cx, cy + R + 96, `${M.w.toFixed(1)} rad/s`, { 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 500, 'font-family': 'Roboto Mono, ui-monospace, monospace' });
-    if (opts.knob) knob(70, 395);
-    if (opts.switch) powerSwitch(250, 395, opts.switchEnabled);
+    const a = G.anim, coasting = a && a.phase !== 'spin';
+    if (a && a.phase === 'coast') { // friction torque arrow (counter to rotation), size ∝ bω + Tc
+      const p = G.L.motor, f = p.b * w + p.Tc, span = Math.min(1.8, (f / 3e-3) * 1.6), a0 = Math.PI / 2 + span / 2, a1 = Math.PI / 2 - span / 2, r2 = R + 40;
+      if (w > 0.05 && span > 0.05) {
+        el('path', { d: `M${cx + r2 * Math.cos(a0)},${cy + r2 * Math.sin(a0)} A${r2},${r2} 0 0 0 ${cx + r2 * Math.cos(a1)},${cy + r2 * Math.sin(a1)}`, stroke: C.red, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' });
+        txt(cx, cy + r2 + 22, 'friction', { 'text-anchor': 'middle', 'font-size': 13, fill: C.red });
+      }
+    }
+    const turns = coasting ? th / TWO_PI : 0;
+    txt(cx, cy + R + 92, `${turns.toFixed(2)} / ${fracTxt(targetTurns())} turns`, { 'text-anchor': 'middle', 'font-size': 20, 'font-family': MONO });
+    txt(cx, cy + R + 114, a && a.phase !== 'done' ? `${w.toFixed(1)} rad/s · ${a.phase === 'spin' ? 'spinning up' : 'power off'}` : 'turns after the power is cut', { 'text-anchor': 'middle', 'font-size': 13, fill: C.tick });
+    knob(70, 412);
   }
   function knob(cx, cy) {
-    const a = (-135 + (M.V / 8) * 270) * (Math.PI / 180);
-    const g = el('g', { style: 'cursor:grab' });
-    el('circle', { cx, cy, r: 30, fill: '#262C35', stroke: '#4A5260', 'stroke-width': 2 }, g);
-    for (let v = 0; v <= 8; v += 2) { const aa = (-135 + (v / 8) * 270 - 90) * (Math.PI / 180); txt(cx + 44 * Math.cos(aa), cy + 44 * Math.sin(aa) + 4, String(v), { 'text-anchor': 'middle', 'font-size': 11, fill: C.tick }, g); }
-    el('line', { x1: cx, y1: cy, x2: cx + 24 * Math.sin(a), y2: cy - 24 * Math.cos(a), stroke: C.model, 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
-    txt(cx + 64, cy - 4, `${M.V.toFixed(2)} V`, { 'font-size': 15, 'font-family': 'Roboto Mono, ui-monospace, monospace' });
-    txt(cx + 64, cy + 15, 'drag the knob', { 'font-size': 12, fill: C.tick });
+    const busy = G.anim && G.anim.phase !== 'done';
+    const a = ((-135 + ((G.w - 5) / 25) * 270) * Math.PI) / 180;
+    const g = el('g', { style: busy || G.hit ? '' : 'cursor:grab', opacity: busy ? 0.5 : 1 });
+    el('circle', { cx, cy, r: 26, fill: '#262C35', stroke: '#4A5260', 'stroke-width': 2 }, g);
+    el('line', { x1: cx, y1: cy, x2: cx + 21 * Math.sin(a), y2: cy - 21 * Math.cos(a), stroke: C.model, 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+    txt(cx + 40, cy - 3, `release at ${G.w.toFixed(1)} rad/s`, { 'font-size': 15, 'font-family': MONO }, g);
+    txt(cx + 40, cy + 16, 'drag the knob (5–30 rad/s)', { 'font-size': 12, fill: C.tick }, g);
+    if (busy || G.hit) return;
     g.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      const move = (ev) => { const q = svgPt(ev); let ang = (Math.atan2(q.x - cx, cy - q.y) * 180) / Math.PI; ang = Math.max(-135, Math.min(135, ang)); M.V = Math.round(((ang + 135) / 270) * 8 * 40) / 40; };
-      move(e); const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+      const move = (ev) => { const q = svgPt(ev); let ang = (Math.atan2(q.x - cx, cy - q.y) * 180) / Math.PI; ang = Math.max(-135, Math.min(135, ang)); G.w = Math.round((5 + ((ang + 135) / 270) * 25) * 10) / 10; G.src = 'knob'; };
+      move(e); const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); render(); };
       addEventListener('pointermove', move); addEventListener('pointerup', up);
     });
   }
-  function powerSwitch(x, y, enabled) {
-    const g = el('g', { style: M.power ? 'cursor:pointer' : '', opacity: enabled || !M.power ? 1 : 0.55, id: 'pwr' });
-    el('rect', { x: x - 34, y: y - 17, width: 68, height: 34, rx: 17, fill: M.power ? '#2E6B4E' : '#2C333D', stroke: M.power ? C.green : '#4A5260', 'stroke-width': 2 }, g);
-    el('circle', { cx: M.power ? x + 17 : x - 17, cy: y, r: 13, fill: '#E8EBEF' }, g);
-    txt(x, y + 36, M.power ? 'power on' : 'power off', { 'text-anchor': 'middle', 'font-size': 13, fill: M.power ? C.green : C.tick }, g);
-    if (M.power) g.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      if (enabled) { cutPower(); render(); return; }
-      const fb = document.getElementById('fb'); if (fb) { fb.className = 'fb no'; fb.textContent = page().id === 'predict' ? 'First draw your prediction: press on the plot and drag from left to right.' : 'Use the voltage knob first.'; }
-    });
-  }
-  function axes(xl) {
-    for (let t = 0; t <= 8; t++) { el('line', { x1: PX(t), x2: PX(t), y1: PB.y, y2: PB.y + PB.h, stroke: C.grid }); txt(PX(t), PB.y + PB.h + 20, String(t), { 'text-anchor': 'middle', 'font-size': 13, fill: C.tick }); }
-    for (let w = 0; w <= 25; w += 5) { el('line', { x1: PB.x, x2: PB.x + PB.w, y1: PY(w), y2: PY(w), stroke: C.grid }); txt(PB.x - 8, PY(w) + 4, String(w), { 'text-anchor': 'end', 'font-size': 13, fill: C.tick }); }
+  function drawPlot() {
+    for (let t = 0; t <= TMAX; t++) { el('line', { x1: PX(t), x2: PX(t), y1: PB.y, y2: PB.y + PB.h, stroke: C.grid }); txt(PX(t), PB.y + PB.h + 20, String(t), { 'text-anchor': 'middle', 'font-size': 13, fill: C.tick }); }
+    for (let w = 0; w <= 30; w += 10) { el('line', { x1: PB.x, x2: PB.x + PB.w, y1: PY(w), y2: PY(w), stroke: C.grid }); txt(PB.x - 8, PY(w) + 4, String(w), { 'text-anchor': 'end', 'font-size': 13, fill: C.tick }); }
     el('rect', { x: PB.x, y: PB.y, width: PB.w, height: PB.h, fill: 'none', stroke: C.axis });
-    txt(PB.x + PB.w / 2, PB.y + PB.h + 44, xl, { 'text-anchor': 'middle', 'font-size': 14, fill: C.label });
-    txt(0, 0, 'speed ω (rad/s)', { 'text-anchor': 'middle', 'font-size': 14, fill: C.label, transform: `translate(${PB.x - 40},${PB.y + PB.h / 2}) rotate(-90)` });
+    txt(PB.x + PB.w / 2, PB.y + PB.h + 44, 'time after the power is cut (s)', { 'text-anchor': 'middle', 'font-size': 14, fill: C.label });
+    txt(0, 0, 'speed ω (rad/s)', { 'text-anchor': 'middle', 'font-size': 14, fill: C.label, transform: `translate(${PB.x - 38},${PB.y + PB.h / 2}) rotate(-90)` });
     const cp = el('clipPath', { id: 'pc' }); el('rect', { x: PB.x, y: PB.y, width: PB.w, height: PB.h }, cp);
+    const dots = (t, w, upto, color, r) => { const g = el('g', { fill: color, 'clip-path': 'url(#pc)' }); for (let i = 0; i < t.length && t[i] <= upto; i += 3) el('circle', { cx: PX(t[i]).toFixed(1), cy: PY(w[i]).toFixed(1), r }, g); };
+    const curve = (f, a) => { let d = ''; for (let t = 0; t <= TMAX; t += 0.04) d += (d ? 'L' : 'M') + PX(t).toFixed(1) + ',' + PY(f(t)).toFixed(1); el('path', Object.assign({ d, fill: 'none', 'clip-path': 'url(#pc)' }, a)); };
+    G.tests.forEach((T) => dots(T.t, T.w, 99, T.color, 2));
+    if (G.fit) G.tests.forEach((T) => { const sol = P.coast({ J, b: G.fit.k * J, Tc: G.fit.a * J }, T.w0); curve((t) => sol.state(t).w, { stroke: C.model, 'stroke-width': 2.2, 'stroke-dasharray': '7 5' }); });
+    const a = G.anim; if (a && a.phase !== 'spin') dots(a.t, a.w, a.shown, a.kind === 'shot' ? C.shot : C.tests[G.tests.length % 4], 2.4);
+    if (!G.tests.length && !a) txt(PB.x + PB.w / 2, PB.y + PB.h / 2, 'Your test spins will appear here', { 'text-anchor': 'middle', 'font-size': 15, fill: C.tick });
+    const items = []; if (G.tests.length) items.push([C.tests[0], 'test spins', '']); if (G.fit) items.push([C.model, 'your model', '7 5']); if (a && a.kind === 'shot') items.push([C.shot, 'your shot', '']);
+    items.forEach(([c, s, d], i) => { const y = PB.y + 24 + i * 21, x = PB.x + PB.w - 170; el('line', { x1: x, x2: x + 24, y1: y - 5, y2: y - 5, stroke: c, 'stroke-width': 3, 'stroke-dasharray': d }); txt(x + 32, y, s, { 'font-size': 13.5, fill: C.label }); });
   }
-  const poly = (pts, a) => { if (pts.length < 2) return null; return el('path', Object.assign({ d: 'M' + pts.map(([t, w]) => PX(t).toFixed(1) + ',' + PY(w).toFixed(1)).join('L'), fill: 'none', 'clip-path': 'url(#pc)' }, a)); };
-  function fn(f, t1, a) { const pts = []; for (let t = 0; t <= (t1 || 8); t += 0.02) pts.push([t, f(t)]); return poly(pts, a); }
-  function data() { const r = M.run; if (!r) return; const pts = []; for (let i = 0; i < r.t.length && r.t[i] <= r.shown; i += 2) pts.push([r.t[i], r.w[i]]); const g = el('g', { fill: C.data, 'clip-path': 'url(#pc)' }); for (const [t, w] of pts) el('circle', { cx: PX(t).toFixed(1), cy: PY(w).toFixed(1), r: 2.3 }, g); }
-  function legend(items) { items.forEach(([c, s, dash], i) => { const y = PB.y + 26 + i * 22, x = PB.x + PB.w - 210; el('line', { x1: x, x2: x + 26, y1: y - 5, y2: y - 5, stroke: c, 'stroke-width': 3, 'stroke-dasharray': dash || '' }); txt(x + 34, y, s, { 'font-size': 14, fill: C.label }); }); }
-  function svgPt(ev) { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
-
-  /* ---------------- results gathered across pages ---------------- */
-  const R = { sketch: [], tau: null, b: null, tStar: 5.5, choice: null };
 
   /* ---------------- pages ---------------- */
-  const PAGES = [
-    { id: 'intro', render() {
-        return `<div class="k">Lab 1 · Motor spin-down</div><h1>How does friction slow a motor down?</h1>
-        <p class="lead">The haptic paddle is driven by a small DC motor. In Lab 1 you spin it up, cut the power and record how its speed decays. That record is enough to measure the motor's friction.</p>
-        <div class="k" style="margin-top:26px">By the end of this lab you will be able to</div>
-        <ul class="obj"><li><span>1</span><div>explain why a motor slows down once its power is cut, in terms of the torques acting on its rotor;</div></li>
-        <li><span>2</span><div>measure the time constant τ of a coast-down and compute the friction coefficient b = J/τ from the rotor inertia J;</div></li>
-        <li><span>3</span><div>recognise friction that does not scale with speed, and measure the constant torque that the motor's brushes add.</div></li></ul>
-        <p class="hint">Six short steps, about ten minutes. Each step has one task.</p>`;
-      }, ready: () => true, next: 'Start' },
-    { id: 'spin', stage: true, setup() { resetMotor(MA, 0, 0); },
-      render() { return head(1, 'Spin the motor up', 'Turn the voltage knob until the motor runs steadily at 24 rad/s.'); },
-      draw() { drawMotor({ knob: true, switch: true, switchEnabled: false }); axes('time (s)'); const t0 = Math.max(0, M.tLive - 8); poly(M.hist.filter(([t]) => t >= t0).map(([t, w]) => [t - t0, w]), { stroke: C.data, 'stroke-width': 3 }); el('line', { x1: PB.x, x2: PB.x + PB.w, y1: PY(W_T), y2: PY(W_T), stroke: C.model, 'stroke-dasharray': '6 6' }); txt(PB.x + 8, PY(W_T) - 8, 'target 24 rad/s', { 'font-size': 13, fill: C.model }); },
-      ready: () => M.steadyFor > 1,
-      fb: () => (M.steadyFor > 1 ? ['ok', 'Steady at 24 rad/s: the motor torque now exactly balances the friction torque, so the speed no longer changes.'] : M.V > 0 && M.w < 1 && M.p.Tc > 0 ? ['', 'Not turning yet: the motor torque must first exceed the static friction.'] : ['', ''])
-    },
-    { id: 'predict', stage: true, setup() { resetMotor(MA, W_T, 6); R.sketch = []; },
-      render() { return head(2, 'Predict, then cut the power', M.run ? 'Compare your prediction with the measured speed.' : R.sketch.length > 1 ? 'Now cut the power with the switch under the motor and watch the rotor. (You can redraw your prediction first.)' : 'Once the power is cut, only friction acts on the rotor. Draw on the plot how you expect the speed to fall over 8 s.'); },
-      draw() {
-        drawMotor({ switch: true, switchEnabled: R.sketch.length > 1 && !M.run });
-        axes('time after the power is cut (s)');
-        poly(R.sketch, { stroke: C.sketch, 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' });
-        data();
-        const items = []; if (R.sketch.length) items.push([C.sketch, 'your prediction', '2 7']); if (M.run) items.push([C.data, 'measured']); legend(items);
-        if (!M.run) { const hit = el('rect', { x: PB.x, y: PB.y, width: PB.w, height: PB.h, fill: 'transparent', style: 'cursor:crosshair' }); hit.addEventListener('pointerdown', sketchStart); }
-      },
-      onCoastDone() { render(); },
-      ready: () => M.run && M.run.done,
-      fb: () => {
-        if (!(M.run && M.run.done)) return ['', ''];
-        const at = (t) => { const s = R.sketch; for (let i = 1; i < s.length; i++) if (s[i][0] >= t) return s[i][1]; return s.length ? s[s.length - 1][1] : NaN; };
-        const e1 = at(1.6) - 24 * Math.exp(-1), stops = R.sketch.some(([t, w]) => t < 5 && w < 0.6);
-        const why = 'Friction is proportional to speed here, so it is strongest right after the cut and weakens as the motor slows: the speed falls fast at first and ever more slowly, losing the same fraction every second.';
-        if (stops) return ['no', 'You expected the motor to come to a stop. It only creeps towards zero. ' + why];
-        if (e1 > 4) return ['no', 'You expected the speed to hold up longer. ' + why];
-        return ['ok', 'Close. ' + why];
-      }
-    },
-    { id: 'measure', stage: true, setup() { if (!M.run || M.p !== MA) { resetMotor(MA, W_T, 6); cutPower(); M.run.start -= 9000; } this.cur = this.cur || 4; },
-      render() { return head(3, 'Measure the time constant', R.tau == null ? 'Drag the cursor along the curve to the time when the speed has fallen to 37 % of its starting value (1/e). That time is the time constant τ.' : 'The datasheet gives J = 2.16 × 10<sup>−4</sup> kg·m². Compute the friction coefficient b = J/τ and enter it.'); },
-      draw() {
-        drawMotor({});
-        axes('time after the power is cut (s)'); data();
-        const r = M.run, t = this.cur, w = r.sol.state(t).w;
-        el('line', { x1: PB.x, x2: PB.x + PB.w, y1: PY(24 / Math.E), y2: PY(24 / Math.E), stroke: C.model, 'stroke-dasharray': '6 6', opacity: 0.7 });
-        txt(PB.x + PB.w - 6, PY(24 / Math.E) - 8, '37 % of ω₀', { 'text-anchor': 'end', 'font-size': 13, fill: C.model });
-        if (R.tau != null) fn((tt) => 24 * Math.exp(-tt / R.tau), 8, { stroke: C.model, 'stroke-width': 2.5 });
-        const g = el('g', { style: 'cursor:ew-resize' });
-        el('line', { x1: PX(t), x2: PX(t), y1: PB.y, y2: PB.y + PB.h, stroke: '#E8EBEF', 'stroke-width': 2 }, g);
-        el('rect', { x: PX(t) - 14, y: PB.y, width: 28, height: PB.h, fill: 'transparent' }, g);
-        el('circle', { cx: PX(t), cy: PY(w), r: 8, fill: '#E8EBEF' }, g);
-        const lx = t > 5.5 ? PX(t) - 10 : PX(t) + 10, an = t > 5.5 ? 'end' : 'start';
-        txt(lx, PB.y + 24, `t = ${t.toFixed(2)} s`, { 'text-anchor': an, 'font-family': 'Roboto Mono, ui-monospace, monospace', 'font-size': 14 });
-        txt(lx, PB.y + 44, `ω = ${w.toFixed(1)} rad/s (${((w / 24) * 100).toFixed(0)} %)`, { 'text-anchor': an, 'font-family': 'Roboto Mono, ui-monospace, monospace', 'font-size': 14 });
-        g.addEventListener('pointerdown', (e) => { e.preventDefault(); const move = (ev) => { this.cur = Math.max(0.05, Math.min(7.9, PXi(svgPt(ev).x))); if (R.tau == null && Math.abs(M.run.sol.state(this.cur).w / 24 - 1 / Math.E) < 0.025) { R.tau = this.cur; render(); } }; const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); }; addEventListener('pointermove', move); addEventListener('pointerup', up); });
-      },
-      under() { return R.tau == null ? '' : `<span>τ = <b>${R.tau.toFixed(2)} s</b></span><label>b = <input type="number" id="bIn" step="0.01" placeholder="?"> × 10<sup>−4</sup> N·m·s/rad</label><button class="btn go" id="bChk" type="button">Check</button>`; },
-      wire() { const b = $('#bChk'); if (b) b.onclick = () => { const v = +$('#bIn').value * 1e-4, want = J / R.tau; R.bTry = v; R.b = Math.abs(v / want - 1) < 0.04 ? want : null; render(); }; },
-      ready: () => R.b != null,
-      fb: () => (R.b != null ? ['ok', `Correct: b = J/τ = ${(R.b * 1e4).toFixed(2)} × 10<sup>−4</sup> N·m·s/rad. This is the number Lab 1 asks for. The curve now drawn is ω₀ e<sup>−t/τ</sup> with your τ.`] : R.bTry ? ['no', `Not quite: divide J = 2.16 × 10<sup>−4</sup> kg·m² by τ = ${R.tau.toFixed(2)} s.`] : ['', ''])
-    },
-    { id: 'brushes', stage: true, setup() { resetMotor(MB, W_T, 6); R.choice = null; },
-      render() { return head(4, 'A motor with brushes', !M.run ? 'The paddle’s motor has carbon brushes that rub on its commutator. It runs at 24 rad/s. Cut the power.' : !M.run.done ? 'Watch the rotor.' : 'This motor stops completely after ' + M.run.tStop.toFixed(1) + ' s. Why?'); },
-      draw() {
-        drawMotor({ switch: true, switchEnabled: !M.run });
-        axes('time after the power is cut (s)'); data();
-        if (M.run && M.run.done) { const tau = bestTau(M.run); fn((t) => 24 * Math.exp(-t / tau), 8, { stroke: C.exp, 'stroke-width': 2.5, 'stroke-dasharray': '7 6' }); legend([[C.data, 'measured'], [C.exp, 'best exponential', '7 6']]); }
-      },
-      onCoastDone() { render(); },
-      under() {
-        if (!(M.run && M.run.done)) return '';
-        const opts = [['a', 'Its friction is proportional to speed, only larger than before'], ['b', 'The brushes add a friction torque that does not depend on speed'], ['c', 'The sensor cannot measure slow speeds, so the motor only seems to stop']];
-        return `<div class="choice">${opts.map(([k, s]) => `<button type="button" data-c="${k}" class="${R.choice === k ? (k === 'b' ? 'right' : 'wrong') : ''}">${s}</button>`).join('')}</div>`;
-      },
-      wire() { document.querySelectorAll('.choice button').forEach((b) => (b.onclick = () => { R.choice = b.dataset.c; render(); })); },
-      ready: () => R.choice === 'b',
-      fb: () => ({ a: ['no', 'A larger b only makes the decay faster; an exponential still never reaches zero.'], b: ['ok', 'Yes. A torque that does not shrink with speed keeps removing speed at the same rate even when the motor is slow, so the motor reaches zero in finite time.'], c: ['no', 'The rotor in the picture has stopped too: the motor really comes to rest.'] }[R.choice] || ['', ''])
-    },
-    { id: 'tc', stage: true, setup() { if (!M.run || M.p !== MB) { resetMotor(MB, W_T, 6); cutPower(); M.run.start -= 9000; } },
-      render() { return head(5, 'Measure the brush torque', 'The model J dω/dt = −bω − T<sub>c</sub> stops at t* = (J/b) ln(1 + bω₀/T<sub>c</sub>). With b = 0.84 × 10<sup>−4</sup> N·m·s/rad known, drag the model’s stopping point to where the motor stops. The brush torque T<sub>c</sub> follows.'); },
-      draw() {
-        drawMotor({}); axes('time after the power is cut (s)'); data();
-        const b = MB.b, ts = R.tStar, Tc = (b * 24) / (Math.exp((b * ts) / J) - 1);
-        const sol = P.coast({ J, b, Tc }, 24); fn((t) => sol.state(t).w, 8, { stroke: C.model, 'stroke-width': 3 });
-        legend([[C.data, 'measured'], [C.model, 'model']]);
-        const g = el('g', { style: 'cursor:ew-resize' });
-        el('circle', { cx: PX(ts), cy: PY(0), r: 11, fill: C.model, stroke: '#16130C', 'stroke-width': 2 }, g);
-        el('rect', { x: PX(ts) - 20, y: PY(0) - 20, width: 40, height: 40, fill: 'transparent' }, g);
-        txt(PX(ts) + 16, PY(0) - 16, `t* = ${ts.toFixed(2)} s`, { 'font-family': 'Roboto Mono, ui-monospace, monospace', 'font-size': 14, fill: C.model });
-        const tl = txt(175, 410, '', { 'text-anchor': 'middle', 'font-size': 16, fill: C.model }); tl.innerHTML = `brush torque T<tspan baseline-shift="sub" font-size="11">c</tspan> = ${(Tc * 1e3).toFixed(2)} mN·m`;
-        g.addEventListener('pointerdown', (e) => { e.preventDefault(); const move = (ev) => { R.tStar = Math.max(1.5, Math.min(7.8, PXi(svgPt(ev).x))); }; const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); render(); }; addEventListener('pointermove', move); addEventListener('pointerup', up); });
-      },
-      ready: () => Math.abs(R.tStar - M.run.tStop) < 0.12,
-      fb: () => { const Tc = (MB.b * 24) / (Math.exp((MB.b * R.tStar) / J) - 1); return Math.abs(R.tStar - M.run.tStop) < 0.12 ? ['ok', `T<sub>c</sub> = ${(Tc * 1e3).toFixed(2)} mN·m. The model now follows the whole coast-down: the brushes contribute a constant torque on top of the viscous friction bω.`] : ['', '']; }
-    },
-    { id: 'summary', render() {
-        const Tc = (MB.b * 24) / (Math.exp((MB.b * R.tStar) / J) - 1);
-        return `<div class="k">Step 6 of 6</div><h2>What you measured</h2>
-        <p class="eq">J dω/dt = −bω − T<sub>c</sub></p>
-        <div class="res"><div>time constant τ<b>${R.tau ? R.tau.toFixed(2) + ' s' : '—'}</b></div><div>viscous friction b<b>${R.b ? (R.b * 1e4).toFixed(2) + '×10⁻⁴' : '—'}</b><span class="hint">N·m·s/rad</span></div><div>brush torque T<sub>c</sub><b>${(Tc * 1e3).toFixed(2)} mN·m</b></div></div>
-        <p class="lead">An exponential fit captures speed-proportional friction alone. A motor with brushes also carries a constant torque, which stops it in finite time; fitting such data with an exponential would hide that torque inside a larger b. In the haptic-paddle lab, check whether your own coast-down reaches zero before you trust the exponential fit.</p>`;
-      }, ready: () => true, next: 'Start again' }
-  ];
-  function head(n, title, task) { return `<div class="k">Step ${n} of 6</div><h2>${title}</h2><p class="lead">${task}</p>`; }
-  function bestTau(r) { if (r.bt) return r.bt; let best = 1, bv = Infinity; for (let tau = 0.2; tau < 6; tau += 0.01) { let s = 0; for (let i = 0; i < r.t.length; i += 2) { const d = r.w[i] - r.w0 * Math.exp(-r.t[i] / tau); s += d * d; } if (s < bv) { bv = s; best = tau; } } return (r.bt = best); }
-
-  /* sketching the prediction */
-  function sketchStart(e) {
-    e.preventDefault(); R.sketch = [];
-    const add = (ev) => { const q = svgPt(ev), t = Math.max(0, Math.min(8, PXi(q.x))), w = Math.max(0, Math.min(26, PYi(q.y))); const s = R.sketch; if (!s.length || t > s[s.length - 1][0]) s.push([t, w]); };
-    add(e); const up = () => { removeEventListener('pointermove', add); removeEventListener('pointerup', up); render(); };
-    addEventListener('pointermove', add); addEventListener('pointerup', up);
+  function intro() {
+    return `<div class="k">Lab 1 · Motor spin-down</div><h1>Stop on the mark</h1>
+      <p class="lead">Spin a motor up, cut the power, and make it coast to rest exactly on a mark. Where it stops depends only on the friction acting on its rotor, so to win you have to measure that friction and get its model right.</p>
+      <div class="k" style="margin-top:24px">By the end of this lab you will be able to</div>
+      <ul class="obj"><li><span>1</span><div>explain a coast-down in terms of the friction torques acting on the rotor;</div></li>
+      <li><span>2</span><div>identify a motor's friction from coast-down tests and use the model to predict where it stops;</div></li>
+      <li><span>3</span><div>question a model's assumptions, including an assistant's, when the data contradict them.</div></li></ul>
+      <div class="k" style="margin-top:22px">Choose the difficulty</div>
+      <div class="diff">${Object.entries(DIFF).map(([k, d]) => `<button type="button" data-d="${k}" aria-pressed="${ST.diff === k}"><b>${d.name}</b>${d.text}</button>`).join('')}</div>`;
+  }
+  function levelHTML() {
+    const L = G.L, d = DIFF[ST.diff], busy = G.anim && G.anim.phase !== 'done';
+    let fb = '', cls = '';
+    const r = G.result;
+    if (r && r.kind === 'test') fb = `Test spin at ${G.tests[G.tests.length - 1].w0.toFixed(1)} rad/s: the rotor coasted <b>${turnsTxt(r.theta)} turns</b>.${G.testsLeft ? '' : ' No test spins left.'}`;
+    if (r && r.kind === 'shot') { cls = r.hit ? 'ok' : 'no'; fb = r.hit ? hitText() : missText(r); }
+    const pred = G.fit ? `your model: ${turnsTxt(coastOf(G.fit, G.w))} turns at ${G.w.toFixed(1)} rad/s` : G.tests.length ? 'choose a friction model to get a prediction' : '';
+    const assist = G.assistFit && G.tests.length && !G.hit ? (() => { const tau = 1 / G.assistFit.k, ws = speedFor(G.assistFit, targetTurns() * TWO_PI); return `<div class="asst"><span class="who">Assistant</span><p>I fitted an exponential decay, ω = ω₀e<sup>−t/τ</sup>, to your test spins: τ = ${tau.toFixed(2)} s. To coast ${fracTxt(targetTurns())} turns, release at <b>${ws.toFixed(1)} rad/s</b>.</p><button class="btn sm" id="useA" type="button" ${busy ? 'disabled' : ''}>Use this speed</button></div>`; })() : '';
+    return `<div class="k">Level ${G.i + 1} of 3 · ${d.name}</div><h2>${L.title}</h2><p class="lead">${L.brief}</p>
+      <div class="score"><span>mark <b>${fracTxt(targetTurns())} turns ± ${d.tol}°</b></span><span>test spins left <b>${G.testsLeft}</b></span><span>shots <b>${G.shots}</b></span></div>
+      <div class="stage" style="margin-top:12px"><svg id="sv" viewBox="0 0 900 450" role="img" aria-label="Rotor with its target mark, and the measured speed"></svg>
+      <div class="row"><span class="lab">friction model</span>
+        <button class="tog" type="button" data-s="visc" aria-pressed="${G.structure === 'visc'}">bω only</button>
+        <button class="tog" type="button" data-s="mixed" aria-pressed="${G.structure === 'mixed'}">bω + constant torque T<sub>c</sub></button>
+        <span class="pred" id="pred">${pred}</span></div>
+      ${assist}
+      <div class="row"><button class="btn" id="test" type="button" ${busy || !G.testsLeft || G.hit ? 'disabled' : ''}>Test spin (${G.testsLeft} left)</button>
+        <button class="btn go" id="shoot" type="button" ${busy || !G.tests.length || G.hit ? 'disabled' : ''}>Take the shot</button>
+        ${G.result && G.result.kind === 'shot' && !G.result.hit ? '<button class="btn" id="retry" type="button">New mark, try again</button>' : ''}
+        <span class="hint">${!G.tests.length ? 'Start with a test spin: set the speed with the knob.' : ''}</span></div></div>
+      <p class="fb ${cls}" id="fb">${fb}</p>`;
+  }
+  function hitText() {
+    const L = G.i, stars = '★'.repeat(ST.levelStars[G.i]) + '☆'.repeat(3 - ST.levelStars[G.i]);
+    const base = `<span class="stars">${stars}</span><br>On the mark: ${turnsTxt(G.result.theta)} turns. `;
+    if (L === 0) return base + 'This motor’s friction is proportional to speed, so the exponential model is exact: it coasts ω₀τ radians, and doubling the release speed doubles the coast.';
+    if (L === 1) { const af = fitStructure('visc'), ws = speedFor(af, targetTurns() * TWO_PI), th = P.coastAngle(G.L.motor, ws); return base + `The brushes add a constant torque that the exponential model leaves out. That torque keeps braking at low speed and stops the motor in finite time, so the motor coasts less than an exponential predicts. Releasing at the assistant’s ${ws.toFixed(1)} rad/s would have stopped ${Math.round((targetTurns() * TWO_PI - th) * 180 / Math.PI)}° short.`; }
+    return base + `You identified an unknown motor from ${G.tests.length} test spin${G.tests.length > 1 ? 's' : ''}. Its true friction is revealed on the next page.`;
+  }
+  function missText(r) {
+    const dir = r.err > 0 ? 'past' : 'short of', amt = Math.abs(Math.round(r.err));
+    let why;
+    const brushes = G.L.motor.Tc > 0;
+    if (r.src === 'assistant' && brushes) why = 'The assistant assumed friction proportional to speed. Look at your test spins: do they creep towards zero, or reach it in finite time?';
+    else if (r.structure === 'visc' && brushes) why = 'Your model has friction proportional to speed only. Compare its dashed curves with your test spins near the end of each coast-down.';
+    else if (!r.structure && r.src !== 'assistant') why = 'You released without a model prediction. Choose a friction model: the tool fits it to your test spins and predicts the coast for any speed.';
+    else why = G.tests.length < 2 ? 'One test spin cannot separate two friction terms. Spin at a different speed if you have tests left.' : 'Check how closely the dashed model curves follow your test spins.';
+    return `${amt}° ${dir} the mark (${turnsTxt(r.theta)} turns). ` + (DIFF[ST.diff].hints || r.src === 'assistant' || r.structure === 'visc' ? why : 'Rethink your model, then try a new mark.');
+  }
+  function summary() {
+    const rows = LEVELS.map((L, i) => { const f = ST.fits[i], s = ST.levelStars[i]; return `<div><span class="hint">Level ${i + 1}: ${L.title}</span><b>${'★'.repeat(s)}${'☆'.repeat(3 - s)}</b><span class="hint">true b = ${(L.motor.b * 1e5).toFixed(1)}×10⁻⁵ N·m·s/rad, T<sub>c</sub> = ${(L.motor.Tc * 1e3).toFixed(2)} mN·m${f ? `<br>your fit: b = ${(f.b * 1e5).toFixed(1)}×10⁻⁵ N·m·s/rad, T<sub>c</sub> = ${(f.Tc * 1e3).toFixed(2)} mN·m` : ''}</span></div>`; }).join('');
+    return `<div class="k">Debrief</div><h2>From the screen to the bench</h2>
+      <p class="eq">J dω/dt = −bω − T<sub>c</sub></p>
+      <div class="res">${rows}</div>
+      <div class="k" style="margin-top:20px">At the haptic paddle</div>
+      <p class="lead">Record your own motor’s coast-down in Lab 1. Before fitting the exponential the handout asks for, check whether the speed reaches zero in finite time. If it does, fit both terms and report T<sub>c</sub> alongside b.</p>
+      <div class="k" style="margin-top:8px">In class</div>
+      <p class="lead">Two teams defend opposite claims with their bench data: “the paddle motor’s friction is viscous” and “a constant brush torque dominates at low speed”.</p>`;
   }
 
-  /* ---------------- page machinery ---------------- */
-  let idx = 0;
-  const page = () => PAGES[idx];
-  function go(i) {
-    idx = (i + PAGES.length) % PAGES.length;
-    if (idx === 0) Object.assign(R, { sketch: [], tau: null, b: null, bTry: null, tStar: 5.5, choice: null });
-    if (page().setup) page().setup.call(page());
+  /* ---------------- machinery ---------------- */
+  const NPAGES = 5; // intro, 3 levels, summary
+  function go(p) {
+    ST.page = Math.max(0, Math.min(NPAGES - 1, p));
+    if (ST.page >= 1 && ST.page <= 3) newLevel(ST.page - 1); else G = null;
     render(); window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function render() {
-    const pg = page();
-    const fb = pg.fb ? pg.fb.call(pg) : ['', ''];
-    $('#main').innerHTML = pg.render.call(pg) +
-      (pg.stage ? `<div class="stage"><svg id="sv" viewBox="0 0 900 450" role="img" aria-label="Motor and speed plot"></svg>${pg.under ? `<div class="under">${pg.under.call(pg)}</div>` : ''}</div>` : '') +
-      `<p class="fb ${fb[0]}" id="fb">${fb[1]}</p>
-      <div class="nav"><button class="btn" id="back" type="button" ${idx === 0 ? 'hidden' : ''}>Back</button><button class="btn go" id="next" type="button" ${pg.ready.call(pg) ? '' : 'disabled'}>${pg.next || 'Next'}</button></div>`;
-    svg = $('#sv');
-    $('#back').onclick = () => go(idx - 1);
-    $('#next').onclick = () => go(idx + 1);
-    if (pg.wire) pg.wire.call(pg);
-    $('#dots').innerHTML = PAGES.map((_, i) => `<i class="${i === idx ? 'on' : i < idx ? 'done' : ''}"></i>`).join('');
-    $('#legal').hidden = !(idx === 0 || idx === PAGES.length - 1);
+    const p = ST.page, level = p >= 1 && p <= 3;
+    const ready = p === 0 || p === 4 || (G && G.hit);
+    $('#main').innerHTML = (p === 0 ? intro() : p === 4 ? summary() : levelHTML()) +
+      `<div class="nav"><button class="btn" id="back" type="button" ${p === 0 ? 'hidden' : ''}>Back</button><button class="btn go" id="next" type="button" ${ready ? '' : 'disabled'}>${p === 0 ? 'Start' : p === 4 ? 'Play again' : p === 3 ? 'Debrief' : 'Next level'}</button></div>`;
+    $('#back').onclick = () => go(p - 1);
+    $('#next').onclick = () => go(p === 4 ? 0 : p + 1);
+    document.querySelectorAll('.diff button').forEach((b) => (b.onclick = () => { ST.diff = b.dataset.d; render(); }));
+    if (level) {
+      svg = $('#sv');
+      document.querySelectorAll('.tog').forEach((b) => (b.onclick = () => { G.structure = G.structure === b.dataset.s ? null : b.dataset.s; G.fit = G.structure ? fitStructure(G.structure) : null; render(); }));
+      const t = $('#test'); if (t) t.onclick = () => launch('test');
+      const s = $('#shoot'); if (s) s.onclick = () => launch('shot');
+      const ua = $('#useA'); if (ua) ua.onclick = () => { G.w = Math.round(speedFor(G.assistFit, targetTurns() * TWO_PI) * 10) / 10; G.src = 'assistant'; render(); };
+      const rt = $('#retry'); if (rt) rt.onclick = () => { G.target++; G.result = null; G.anim = null; if (DIFF[ST.diff].hints) G.testsLeft++; render(); };
+    } else svg = null;
+    $('#dots').innerHTML = Array.from({ length: NPAGES }, (_, i) => `<i class="${i === p ? 'on' : i < p ? 'done' : ''}"></i>`).join('');
+    $('#legal').hidden = !(p === 0 || p === 4);
     frame();
   }
   function frame() {
-    const pg = page(); if (!pg.stage || !svg) return;
-    svg.innerHTML = ''; pg.draw.call(pg);
-    const fb = pg.fb ? pg.fb.call(pg) : null, fbe = $('#fb');
-    if (fb && fbe && fb[1] && fbe.innerHTML !== fb[1]) { fbe.className = 'fb ' + fb[0]; fbe.innerHTML = fb[1]; }
-    const nx = $('#next'); if (nx) nx.disabled = !pg.ready.call(pg);
+    if (!svg || !G) return;
+    svg.innerHTML = ''; drawRotor(); drawPlot();
+    const pr = $('#pred'); if (pr && G.fit) pr.textContent = `your model: ${turnsTxt(coastOf(G.fit, G.w))} turns at ${G.w.toFixed(1)} rad/s`;
   }
-  let last = performance.now();
-  function loop(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (page().stage) { stepMotor(dt); frame(); }
-    requestAnimationFrame(loop);
-  }
-  window.SpinLab = { go, M, R, PAGES, idx: () => idx, cutPower };
+  function loop() { if (G) { animate(); frame(); } requestAnimationFrame(loop); }
+  window.SpinGame = { ST, go, get G() { return G; }, LEVELS, DIFF, fitStructure, speedFor, launch };
   go(0); requestAnimationFrame(loop);
 })();

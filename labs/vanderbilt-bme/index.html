@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Climb Against Gravity · bio-inspired climbing robot lab</title>
+<meta name="claude:search" content="An interactive mechanics game about a four-legged climbing microrobot with switchable electroadhesive feet. Students tune adhesion voltage, release timing, leg sequence, duty factor and friction to walk on a floor, climb a ramp and a wall, and cross a ceiling, watching contact forces, slip and detachment. Companion to a paper discussion on electroadhesive climbing robots.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%224%22 y=%2212%22 width=%2224%22 height=%228%22 rx=%222%22 fill=%22%2322324a%22/%3E%3Ccircle cx=%228%22 cy=%2226%22 r=%223%22 fill=%22%232f6fb3%22/%3E%3Ccircle cx=%2224%22 cy=%2226%22 r=%223%22 fill=%22%232f6fb3%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 L28 4" stroke="#b8954a" stroke-width="2.5"/><rect x="9" y="11" width="13" height="6" rx="1.5" transform="rotate(-45 15.5 14)" fill="currentColor"/><circle cx="9" cy="19" r="2.2" fill="#2f6fb3"/><circle cx="17" cy="11" r="2.2" fill="#2f6fb3"/></svg>
+    <div>
+      <h1>Climb Against Gravity</h1>
+      <p class="sub">ME 4273/5273 Bio-inspired Robotics · investigate before you present de Rivaz et al. (2018)</p>
+    </div>
+  </div>
+  <nav class="missions" id="tabs" aria-label="Missions"></nav>
+  <button class="ghost" id="btnAbout" type="button">About</button>
+</header>
+
+<main>
+  <section class="brief" id="brief" aria-live="polite"></section>
+
+  <div class="grid">
+    <div class="col-main">
+      <section class="card stage">
+        <div class="stage-wrap">
+          <canvas id="scene" aria-label="Side view of the robot on the surface" role="img"></canvas>
+          <div class="hud">
+            <div class="prog"><div class="bar"><span id="progBar"></span></div><span id="progTxt">0 / 45 mm</span></div>
+            <span class="chip" id="statusChip">Ready</span>
+          </div>
+          <div class="overlay" id="overlay" hidden>
+            <h3 id="ovTitle"></h3>
+            <p id="ovText"></p>
+            <div class="btnrow"><button class="primary" id="ovRetry" type="button">Try again</button><button class="ghost" id="ovClose" type="button">Inspect</button></div>
+          </div>
+        </div>
+        <div class="runbar">
+          <button class="primary" id="btnRun" type="button">▶ Run</button>
+          <button class="ghost" id="btnReset" type="button">↺ Reset</button>
+          <div class="seg" id="speedSeg" role="group" aria-label="Playback speed">
+            <button data-v="0.25" aria-pressed="false">¼×</button><button data-v="1" aria-pressed="true">1×</button><button data-v="4" aria-pressed="false">4×</button>
+          </div>
+          <label class="tog"><input type="checkbox" id="showForces" checked> force arrows</label>
+          <span class="muted small" id="clock">t = 0.00 s · attempt 1</span>
+        </div>
+      </section>
+
+      <div class="duo">
+        <section class="card">
+          <div class="card-h"><h2>Foot map</h2><span class="muted small">looking down on the surface</span></div>
+          <canvas id="feetMap" aria-label="Top view of the feet with load bars"></canvas>
+          <div class="legend" id="legend"></div>
+        </section>
+        <section class="card">
+          <div class="card-h"><h2>Gait diagram</h2><span class="muted small" id="gaitInfo"></span></div>
+          <canvas id="gaitCv" aria-label="Gait diagram"></canvas>
+          <p class="muted small" id="gaitNote"></p>
+        </section>
+      </div>
+    </div>
+
+    <aside class="col-side">
+      <section class="card controls">
+        <h2>Robot set-up</h2>
+        <fieldset>
+          <legend>Surface</legend>
+          <div class="ctl"><label for="inBeta">Inclination β</label><output id="oBeta"></output><input type="range" id="inBeta" min="0" max="180" step="5"></div>
+          <div class="ctl"><label for="inMu">Pad friction μ</label><output id="oMu"></output><input type="range" id="inMu" min="0.05" max="1" step="0.05"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Adhesion</legend>
+          <div class="ctl"><label for="inV">Voltage</label><output id="oV"></output><input type="range" id="inV" min="0" max="1600" step="10"></div>
+          <p class="cap" id="capLine"></p>
+          <label class="tog"><input type="checkbox" id="inAlways"> Always on (never release)</label>
+          <div class="ctl" id="cLead"><label for="inLead">Switch off before lift-off</label><output id="oLead"></output><input type="range" id="inLead" min="-0.15" max="0.15" step="0.01"></div>
+          <div class="ctl" id="cLag"><label for="inLag">Switch on after touchdown</label><output id="oLag"></output><input type="range" id="inLag" min="0" max="0.15" step="0.01"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Gait</legend>
+          <div class="gaits" id="gaitBtns"></div>
+          <p class="muted small" id="orderLine"></p>
+          <div class="ctl"><label for="inD">Duty factor</label><output id="oD"></output><input type="range" id="inD" min="0.5" max="0.95" step="0.01"></div>
+          <div class="ctl"><label for="inF">Stride frequency</label><output id="oF"></output><input type="range" id="inF" min="0.2" max="3" step="0.1"></div>
+        </fieldset>
+        <p class="changed" id="changed" hidden>Set-up changed · press Run to test it</p>
+      </section>
+
+      <section class="card hints">
+        <div class="card-h"><h2>Nudges</h2><span class="muted small" id="hintCount"></span></div>
+        <ol id="hintList"></ol>
+        <button class="ghost small" id="btnHint" type="button">Show a nudge</button>
+      </section>
+
+      <details class="card theory">
+        <summary><h2>Theory (optional)</h2></summary>
+        <div id="theory"></div>
+      </details>
+    </aside>
+  </div>
+
+  <section class="card events">
+    <div class="card-h"><h2>What happened</h2><span class="muted small">contact events of the current attempt</span></div>
+    <ul id="eventList"><li class="muted">Run the robot to see contact events here.</li></ul>
+  </section>
+
+  <section class="card debrief" id="debrief" hidden>
+    <div class="card-h"><h2 id="dbTitle">Mission complete</h2><button class="primary" id="btnNext" type="button">Next mission</button></div>
+    <p class="lesson" id="dbLesson"></p>
+    <label class="q" for="dbNote">In one or two sentences: what did you change, and why did it work?</label>
+    <textarea id="dbNote" rows="2"></textarea>
+  </section>
+
+  <section class="card paper" id="paperCard">
+    <div class="card-h"><h2>Bring it to the paper discussion</h2><button class="ghost small" id="btnCopy" type="button">Copy my notes</button></div>
+    <p class="muted small">After playing, read de Rivaz et al. (2018) and answer these from your own observations. The game is a simplified model: part of your job is to say where it stops being right.</p>
+    <div class="qs" id="qs"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b>Independent educational demonstrator</b> by Mostafa A. Atalla. It is built around de Rivaz, Goldberg, Doshi, Jayaram, Zhou &amp; Wood, <i>Inverted and vertical climbing of a quadrupedal microrobot using electroadhesion</i>, Science Robotics 3, eaau3038 (2018), a paper listed in ME 4273/5273 Bio-inspired Robotics at Vanderbilt. It is not a Vanderbilt assignment and is not endorsed by Vanderbilt, the course or the paper's authors. The model is educational, not a validated simulation of HAMR-E.
+  <button class="linklike" id="btnAbout2" type="button">About, model and references</button></p>
+</footer>
+
+<dialog id="dlgAbout" class="dlg wide"><form method="dialog"><div class="about" id="aboutBody"></div><div class="btnrow end"><button class="primary" value="close">Close</button></div></form></dialog>
+
+<script src="js/model.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

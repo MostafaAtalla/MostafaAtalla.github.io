@@ -92,11 +92,15 @@
     });
   }
   function powerSwitch(x, y, enabled) {
-    const g = el('g', { style: enabled ? 'cursor:pointer' : '', opacity: enabled || !M.power ? 1 : 0.55, id: 'pwr' });
+    const g = el('g', { style: M.power ? 'cursor:pointer' : '', opacity: enabled || !M.power ? 1 : 0.55, id: 'pwr' });
     el('rect', { x: x - 34, y: y - 17, width: 68, height: 34, rx: 17, fill: M.power ? '#2E6B4E' : '#2C333D', stroke: M.power ? C.green : '#4A5260', 'stroke-width': 2 }, g);
     el('circle', { cx: M.power ? x + 17 : x - 17, cy: y, r: 13, fill: '#E8EBEF' }, g);
     txt(x, y + 36, M.power ? 'power on' : 'power off', { 'text-anchor': 'middle', 'font-size': 13, fill: M.power ? C.green : C.tick }, g);
-    if (enabled && M.power) g.addEventListener('pointerdown', (e) => { e.preventDefault(); cutPower(); render(); });
+    if (M.power) g.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (enabled) { cutPower(); render(); return; }
+      const fb = document.getElementById('fb'); if (fb) { fb.className = 'fb no'; fb.textContent = page().id === 'predict' ? 'First draw your prediction: press on the plot and drag from left to right.' : 'Use the voltage knob first.'; }
+    });
   }
   function axes(xl) {
     for (let t = 0; t <= 8; t++) { el('line', { x1: PX(t), x2: PX(t), y1: PB.y, y2: PB.y + PB.h, stroke: C.grid }); txt(PX(t), PB.y + PB.h + 20, String(t), { 'text-anchor': 'middle', 'font-size': 13, fill: C.tick }); }
@@ -258,7 +262,7 @@
     const pg = page(); if (!pg.stage || !svg) return;
     svg.innerHTML = ''; pg.draw.call(pg);
     const fb = pg.fb ? pg.fb.call(pg) : null, fbe = $('#fb');
-    if (fb && fbe && fbe.innerHTML !== fb[1]) { fbe.className = 'fb ' + fb[0]; fbe.innerHTML = fb[1]; }
+    if (fb && fbe && fb[1] && fbe.innerHTML !== fb[1]) { fbe.className = 'fb ' + fb[0]; fbe.innerHTML = fb[1]; }
     const nx = $('#next'); if (nx) nx.disabled = !pg.ready.call(pg);
   }
   let last = performance.now();

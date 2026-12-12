@@ -7,7 +7,8 @@
 <title>Motor spin-down · Interactive virtual lab for Vanderbilt ME 3234</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231C1C1C'/%3E%3Cpath d='M16 16 L16 5' stroke='%23CFAE70' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/lab.css">
-<style>:root{--brand:#1C1C1C;--brand2:#8A6A2C;--brandT:#E2CD9B;--hero:#1C1C1C}</style>
+<style>:root{--brand:#1C1C1C;--brand2:#8A6A2C;--brandT:#E2CD9B;--hero:#1C1C1C}
+#task{display:block;padding:16px 18px;border-top:0;border-bottom:1px solid var(--rule);background:#FBFAF6}#task .q{font-size:17px;line-height:1.5;margin:0}#task .fb{font-size:15.5px}</style>
 </head>
 <body>
 <header class="top"><div class="who">Mostafa A. Atalla, PhD<small>Interactive virtual lab</small></div><div class="pos">Vanderbilt Mechanical Engineering · Faculty application</div></header>
@@ -15,7 +16,7 @@
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Interactive virtual lab · Vanderbilt ME 3234 System Dynamics</div>
   <h1>Lab 1: Motor spin-down</h1>
-  <p>Lab 1 of the haptic-paddle laboratories identifies the motor's friction from a coast-down: the motor is spun up, released, and its decaying speed is fitted with a first-order model, J&thinsp;dω/dt = −bω, using the rotor inertia J from the datasheet. This virtual lab runs the same test in three short levels, then shows what the exponential model leaves out.</p>
+  <p>Lab 1 measures how friction slows the haptic paddle’s motor: spin it up, cut the power, and record its speed as it coasts to rest.</p>
   <div class="btns"><a class="btn w" href="#lab">Start the lab</a></div>
   <p class="fine">Prepared by Mostafa A. Atalla for a faculty application to the Department of Mechanical Engineering, Vanderbilt University.</p>
 </div></section>
@@ -26,9 +27,9 @@
   <div class="modes"><span></span><span class="seg" role="group" aria-label="Mode"><button type="button" data-m="lab" aria-pressed="true">Lab</button><button type="button" data-m="explore" aria-pressed="false">Explore</button></span></div>
   <div class="grid">
     <div class="stage">
-      <svg class="view" id="view" viewBox="0 0 760 380" role="img" aria-label="Flywheel and measured speed"></svg>
-      <div class="ctl" id="ctl"></div>
       <div class="task" id="task"></div>
+      <svg class="view" id="view" viewBox="0 0 760 380" role="img" aria-label="Motor speed gauge and measured speed"></svg>
+      <div class="ctl" id="ctl"></div>
       <div class="steps" id="steps"></div>
     </div>
     <aside class="rail">
@@ -36,12 +37,9 @@
         <h3>ME 3234 haptic-paddle Lab 1: motor spin-down test</h3>
         <p style="margin:0">Spin the paddle's motor up, release it and record its speed as it coasts down. Take the rotor inertia from the datasheet and fit the decay with an exponential to identify the motor's damping coefficient b and time constant τ = J/b.</p>
         <div class="links" style="margin-top:10px"><a href="https://au.mathworks.com/academia/courseware/teaching-system-dynamics-arduino.html" target="_blank" rel="noopener">Courseware ↗</a><a href="https://advances.asee.org/?p=885" target="_blank" rel="noopener">Gorlewicz et al. 2014 ↗</a></div></div>
-      <div class="card"><div class="k">What the lab shows</div><p>A coast-down is the free response of a first-order system, and its time constant is read directly from the decay. A real motor also has brush and bearing friction that does not scale with speed. That constant torque stops the rotor in finite time, which no exponential can do, and on a deceleration–speed plot it appears as an intercept.</p></div>
-      <div class="card"><div class="k">Modelled vs illustrative</div>
-        <ul><li>Modelled: J dω/dt = −bω − T<sub>c</sub> sgn ω, solved exactly, including the stop; tachometer noise and resolution.</li>
-        <li>Illustrative: the parameter values, the 230 rpm release speed and the drawing.</li></ul></div>
     </aside>
   </div>
+  <details class="more"><summary>About the model</summary><div class="card" style="margin-top:10px"><p style="margin:0;font-size:14.5px;color:var(--ink2)">J dω/dt = −bω − T<sub>c</sub> sgn ω is solved exactly, including the stop, and sampled through a noisy tachometer. The parameter values and the 24 rad/s starting speed are illustrative.</p></div></details>
 </div></main>
 <footer class="legal"><div class="wrap">Built on Lab 1 (motor spin-down) of the Vanderbilt haptic-paddle System Dynamics laboratories (Gorlewicz, Kratchman &amp; Webster, <i>Advances in Engineering Education</i>, 2014; Webster &amp; Gorlewicz, MathWorks courseware). Prepared by Mostafa A. Atalla as a teaching demonstration for a faculty application. Not official Vanderbilt courseware and not endorsed by its authors. Nothing on this page is sent anywhere.</div></footer>
 <script src="js/physics.js"></script>

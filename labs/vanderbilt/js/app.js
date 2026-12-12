@@ -96,7 +96,7 @@
     el('rect', { x: x - 34, y: y - 17, width: 68, height: 34, rx: 17, fill: M.power ? '#2E6B4E' : '#2C333D', stroke: M.power ? C.green : '#4A5260', 'stroke-width': 2 }, g);
     el('circle', { cx: M.power ? x + 17 : x - 17, cy: y, r: 13, fill: '#E8EBEF' }, g);
     txt(x, y + 36, M.power ? 'power on' : 'power off', { 'text-anchor': 'middle', 'font-size': 13, fill: M.power ? C.green : C.tick }, g);
-    if (enabled && M.power) g.addEventListener('click', () => { cutPower(); render(); });
+    if (enabled && M.power) g.addEventListener('pointerdown', (e) => { e.preventDefault(); cutPower(); render(); });
   }
   function axes(xl) {
     for (let t = 0; t <= 8; t++) { el('line', { x1: PX(t), x2: PX(t), y1: PB.y, y2: PB.y + PB.h, stroke: C.grid }); txt(PX(t), PB.y + PB.h + 20, String(t), { 'text-anchor': 'middle', 'font-size': 13, fill: C.tick }); }
@@ -133,9 +133,9 @@
       fb: () => (M.steadyFor > 1 ? ['ok', 'Steady at 24 rad/s: the motor torque now exactly balances the friction torque, so the speed no longer changes.'] : M.V > 0 && M.w < 1 && M.p.Tc > 0 ? ['', 'Not turning yet: the motor torque must first exceed the static friction.'] : ['', ''])
     },
     { id: 'predict', stage: true, setup() { resetMotor(MA, W_T, 6); R.sketch = []; },
-      render() { return head(2, 'Predict, then cut the power', M.run ? 'Compare your prediction with the measured speed.' : R.sketch.length && R.sketch[R.sketch.length - 1][0] > 4 ? 'Now cut the power with the switch and watch the rotor.' : 'Once the power is cut, only friction acts on the rotor. Draw on the plot how you expect the speed to fall over 8 s.'); },
+      render() { return head(2, 'Predict, then cut the power', M.run ? 'Compare your prediction with the measured speed.' : R.sketch.length > 1 ? 'Now cut the power with the switch under the motor and watch the rotor. (You can redraw your prediction first.)' : 'Once the power is cut, only friction acts on the rotor. Draw on the plot how you expect the speed to fall over 8 s.'); },
       draw() {
-        drawMotor({ switch: true, switchEnabled: R.sketch.length > 1 && R.sketch[R.sketch.length - 1][0] > 4 && !M.run });
+        drawMotor({ switch: true, switchEnabled: R.sketch.length > 1 && !M.run });
         axes('time after the power is cut (s)');
         poly(R.sketch, { stroke: C.sketch, 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' });
         data();

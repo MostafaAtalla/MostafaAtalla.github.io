@@ -4,109 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Bend to Reach · cable-driven soft finger lab</title>
-<meta name="claude:search" content="An interactive game about a cable-driven soft robotic finger: pull the tendon to bend the finger, predict where the tip goes, and design finger length and tendon offset to reach target poses under a limited actuator stroke, using a constant-curvature model. Companion to a soft robotics cable-actuation lab.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M6 26 Q6 8 24 8%22 fill=%22none%22 stroke=%22%23c9a27e%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M9 26 Q9 11 24 11%22 fill=%22none%22 stroke=%22%23c00%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
+<title>Cable-driven actuation · Interactive virtual lab for BU ENG ME 568</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26 Q6 6 26 6' stroke='%23CC0000' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/lab.css">
+<style>:root{--brand:#CC0000;--brand2:#A30000;--brandT:#F7D3D3;--hero:#B30000}
+.finger{fill:#EBCBA8;stroke:#B98A63;stroke-width:.5}.finger.bad{fill:#E9A49A}
+.seg{stroke:rgba(120,80,50,.35);stroke-width:.5}
+.tendon{fill:none;stroke:#C00;stroke-width:.9;stroke-linecap:round}
+.guide{fill:#fff;stroke:#8B6A4F;stroke-width:.35}
+.palm{fill:#3A4250}.palm.hit{fill:#8F2A24}.hatch{stroke:rgba(255,255,255,.12);stroke-width:.6}
+.spool{fill:#59616E}.mark{stroke:#fff;stroke-width:1}
+.target{fill:rgba(204,0,0,.08);stroke:#C00;stroke-width:.5;stroke-dasharray:1.5 1}
+.target.done{fill:rgba(47,125,99,.15);stroke:#2F7D63;stroke-dasharray:none}
+.wedge{fill:rgba(204,0,0,.10)}.tarrow{stroke:#C00;stroke-width:.9}
+.tip{fill:#1D2733}.grid line{stroke:#ECEEF1;stroke-width:.3}
+.pred{fill:rgba(47,111,179,.18);stroke:#2F6FB3;stroke-width:.8}
+.lbl{font:3.6px Roboto,system-ui,sans-serif;fill:#4C5866}
+#cmp{display:block;width:100%;max-width:420px;height:auto;margin-top:8px}
+.cmpgrid{display:grid;grid-template-columns:auto auto;gap:6px 10px;align-items:center;font-size:14px;max-width:420px}
+.cmpgrid input,.cmpgrid textarea{font:13px var(--mono);border:1px solid var(--rule);border-radius:6px;padding:5px 8px}</style>
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="12" width="6" height="12" fill="#3a4250"/><path d="M8 18 Q22 18 26 6" fill="none" stroke="#d9b48f" stroke-width="6" stroke-linecap="round"/><path d="M8 16 Q20 16 24 5.5" fill="none" stroke="#c00" stroke-width="1.4"/></svg>
-    <div>
-      <h1>Bend to Reach</h1>
-      <p class="sub">ENG ME 568 Soft Robotic Technologies · a virtual warm-up for the cable-driven actuation lab</p>
-    </div>
-  </div>
-  <nav class="tabs" id="tabs" aria-label="Missions"></nav>
-  <button class="ghost" id="btnAbout" type="button">About</button>
-</header>
+<header class="top"><div class="who">Mostafa A. Atalla, PhD<small>Interactive virtual lab</small></div><div class="pos">Boston University · Robotics and Physical AI · Faculty application</div></header>
 
-<main>
-  <section class="brief" id="brief" aria-live="polite"></section>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Interactive virtual lab · BU ENG ME 568 Soft Robotic Technologies</div>
+  <h1>Lab 2: Cable-driven actuation</h1>
+  <p>Lab 2 actuates a soft finger with a tendon and models its bending with constant curvature: pulling the tendon by Δl at an offset d from the neutral axis bends the finger through θ = Δl/d, with curvature κ = θ/L. This virtual lab prepares that model in three short levels before the finger is built and measured.</p>
+  <div class="btns"><a class="btn w" href="#lab">Start the lab</a></div>
+  <p class="fine">Prepared by Mostafa A. Atalla for a faculty application to Boston University (Robotics and Physical AI).</p>
+</div></section>
 
+<main><div class="wrap">
+  <div class="k" id="lvlK">Level 1 of 3</div>
+  <h2 id="lab">Pull the tendon</h2>
+  <div class="modes"><span></span><span class="seg" role="group" aria-label="Mode"><button type="button" data-m="lab" aria-pressed="true">Lab</button><button type="button" data-m="explore" aria-pressed="false">Explore</button></span></div>
   <div class="grid">
-    <section class="card stage-card">
-      <svg id="stage" viewBox="-40 -145 220 190" role="img" aria-label="Soft finger, tendon, actuator and targets"></svg>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
-    </section>
-
-    <aside class="side">
-      <section class="card" id="actCard">
-        <h2>Actuator</h2>
-        <div class="ctl big">
-          <label for="inDl">Tendon pull Δl</label><output id="oDl">0.0 mm</output>
-          <div class="row"><button class="step" id="dlMinus" type="button" aria-label="Release one step">−</button><input type="range" id="inDl" min="0" max="22" step="0.1" value="0"><button class="step" id="dlPlus" type="button" aria-label="Pull one step">+</button></div>
-        </div>
-        <div class="gauge" aria-hidden="true"><div id="gaugeFill"></div><span id="gaugeTxt"></span></div>
-        <dl class="read" id="readout"></dl>
-      </section>
-
-      <section class="card" id="designCard">
-        <h2>Finger design <span class="lock" id="designLock"></span></h2>
-        <div class="ctl"><label for="inL">Length L</label><output id="oL"></output><input type="range" id="inL" min="40" max="130" step="1"></div>
-        <div class="ctl"><label for="inD">Tendon offset d</label><output id="oD"></output><input type="range" id="inD" min="2" max="7" step="0.1"></div>
-        <p class="note">Thickness 16 mm · offset ≤ 7 mm keeps the tendon inside</p>
-      </section>
-
-      <section class="card" id="missionCard"></section>
-
-      <details class="card theory" id="theoryCard">
-        <summary><h2>Theory <span class="lock" id="theoryLock"></span></h2></summary>
-        <div id="theory"></div>
-      </details>
+    <div class="stage">
+      <svg class="view" id="view" viewBox="0 0 160 92" role="img" aria-label="Tendon-driven soft finger on its mount"></svg>
+      <div class="ctl" id="ctl"></div>
+      <div class="task" id="task"></div>
+      <div class="steps" id="steps"></div>
+    </div>
+    <aside class="rail">
+      <div class="card asg"><div class="k">The assignment</div>
+        <h3>ENG ME 568 Lab 2: cable-driven actuation and constant-curvature modelling</h3>
+        <p style="margin:0">Actuate a soft finger with a tendon, measure how far it bends for a given tendon pull, and compare the measurement with the constant-curvature model.</p>
+        <div class="links" style="margin-top:10px"><a href="https://www.bu.edu/eng/files/2025/01/ME568_Fall2024_Syllabus.pdf" target="_blank" rel="noopener">Course syllabus ↗</a></div></div>
+      <div class="card"><div class="k">What the lab shows</div><p>The bend angle depends only on the tendon pull and its offset, θ = Δl/d. The offset therefore acts as a transmission ratio between motor stroke and bending, while the finger length sets only the curvature and hence where the tip ends up.</p></div>
+      <div class="card"><div class="k">Modelled vs illustrative</div>
+        <ul><li>Modelled: planar constant-curvature kinematics with an inextensible neutral axis and a tendon at fixed offset; the finger may not fold onto itself or curl into its mount.</li>
+        <li>Illustrative: the 16 mm finger, mount and motor dimensions. No forces, contact or loaded deformation are modelled; the segmented silicone finger built in the lab will deviate from a single arc.</li></ul></div>
     </aside>
   </div>
-
-  <section class="card reflect" id="reflect" hidden>
-    <div class="head"><h2 id="rfTitle"></h2><button class="primary" id="btnNext" type="button">Next mission</button></div>
-    <p id="rfText"></p>
-    <label for="rfNote" id="rfQ"></label>
-    <textarea id="rfNote" rows="2"></textarea>
-  </section>
-
-  <section class="card compare" id="compare" hidden>
-    <div class="head"><h2>Compare with your lab finger</h2><button class="ghost small" id="btnCopy" type="button">Copy my notes</button></div>
-    <p class="muted">Use the finger you built in the lab. Enter its length and tendon offset, then record a few pulls and the bend you measured (a protractor on a photo is enough). The model draws its prediction next to your data, and you explain the difference.</p>
-    <div class="cmp-grid">
-      <div>
-        <div class="row2">
-          <label>L <input type="number" id="cL" step="1" min="20" max="200"> mm</label>
-          <label>d <input type="number" id="cD" step="0.1" min="0.5" max="20"> mm</label>
-        </div>
-        <table class="meas" id="measTable"><thead><tr><th>Δl (mm)</th><th>measured θ (°)</th><th>model θ (°)</th><th>difference</th></tr></thead><tbody></tbody></table>
-        <button class="ghost small" id="addRow" type="button">+ add a measurement</button>
-        <svg id="cmpPlot" viewBox="0 0 320 200" aria-label="Measured and predicted bend angle against tendon pull"></svg>
-      </div>
-      <div>
-        <p class="muted small">Optional: overlay the model on a photo of your finger. The photo stays in your browser.</p>
-        <input type="file" id="photo" accept="image/*">
-        <svg id="photoStage" viewBox="-40 -150 220 195" aria-label="Photo overlay"></svg>
-        <div class="ovl">
-          <label>pull <input type="range" id="pDl" min="0" max="30" step="0.1" value="10"><output id="opDl"></output></label>
-          <label>scale <input type="range" id="pS" min="0.2" max="3" step="0.01" value="1"></label>
-          <label>rotate <input type="range" id="pR" min="-180" max="180" step="1" value="0"></label>
-          <label>move x <input type="range" id="pX" min="-120" max="120" step="1" value="0"></label>
-          <label>move y <input type="range" id="pY" min="-120" max="120" step="1" value="0"></label>
-          <label>photo <input type="range" id="pO" min="0" max="1" step="0.05" value="0.7"></label>
-        </div>
-      </div>
-    </div>
-    <label class="q" for="cmpNote">Where and why does your real finger differ from the constant-curvature prediction?</label>
-    <textarea id="cmpNote" rows="4" placeholder="Think about the segmented structure, friction in the tendon channel, gravity, cable stretch, and where the tendon is actually anchored."></textarea>
-  </section>
-</main>
-
-<footer class="foot">
-  <p><b>Independent educational demonstrator</b> by Mostafa A. Atalla. It is designed as preparation for Lab 2 (cable-driven actuation and constant-curvature modelling) of ENG ME 568 Soft Robotic Technologies at Boston University, taught by Prof. Tommaso Ranzani. It is not Boston University courseware, and the course has not endorsed it. The finger is an idealised constant-curvature model, not the segmented silicone finger built in the lab.
-  <button class="linklike" id="btnAbout2" type="button">About, model and references</button></p>
-</footer>
-
-<dialog id="dlgAbout" class="dlg"><form method="dialog"><div class="about" id="aboutBody"></div><div class="end"><button class="primary" value="close">Close</button></div></form></dialog>
-
+</div></main>
+<footer class="legal"><div class="wrap">Designed as preparation for Lab 2 (cable-driven actuation and constant-curvature modelling) of ENG ME 568 Soft Robotic Technologies at Boston University, taught by Prof. Tommaso Ranzani. Prepared by Mostafa A. Atalla as a teaching demonstration for a faculty application. Not Boston University courseware and not endorsed by the course. Nothing on this page is sent anywhere.</div></footer>
 <script src="js/cc.js"></script>
-<script src="js/missions.js"></script>
-<script src="js/content.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

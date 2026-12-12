@@ -8,6 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26 Q6 6 26 6' stroke='%23CC0000' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/lab.css">
 <style>:root{--brand:#CC0000;--brand2:#A30000;--brandT:#F7D3D3;--hero:#B30000}
+#task{display:block;padding:16px 18px;border-top:0;border-bottom:1px solid var(--rule);background:#FBFAF6}#task .q{font-size:17px;line-height:1.5;margin:0}#task .fb{font-size:15.5px}
 .finger{fill:#EBCBA8;stroke:#B98A63;stroke-width:.5}.finger.bad{fill:#E9A49A}
 .seg{stroke:rgba(120,80,50,.35);stroke-width:.5}
 .tendon{fill:none;stroke:#C00;stroke-width:.9;stroke-linecap:round}
@@ -30,7 +31,7 @@
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Interactive virtual lab · BU ENG ME 568 Soft Robotic Technologies</div>
   <h1>Lab 2: Cable-driven actuation</h1>
-  <p>Lab 2 actuates a soft finger with a tendon and models its bending with constant curvature: pulling the tendon by Δl at an offset d from the neutral axis bends the finger through θ = Δl/d, with curvature κ = θ/L. This virtual lab prepares that model in three short levels before the finger is built and measured.</p>
+  <p>Lab 2 bends a soft finger by pulling a tendon that runs along it, off its centre line, and models the bend as a single circular arc.</p>
   <div class="btns"><a class="btn w" href="#lab">Start the lab</a></div>
   <p class="fine">Prepared by Mostafa A. Atalla for a faculty application to Boston University (Robotics and Physical AI).</p>
 </div></section>
@@ -41,9 +42,9 @@
   <div class="modes"><span></span><span class="seg" role="group" aria-label="Mode"><button type="button" data-m="lab" aria-pressed="true">Lab</button><button type="button" data-m="explore" aria-pressed="false">Explore</button></span></div>
   <div class="grid">
     <div class="stage">
+      <div class="task" id="task"></div>
       <svg class="view" id="view" viewBox="0 0 160 92" role="img" aria-label="Tendon-driven soft finger on its mount"></svg>
       <div class="ctl" id="ctl"></div>
-      <div class="task" id="task"></div>
       <div class="steps" id="steps"></div>
     </div>
     <aside class="rail">
@@ -51,12 +52,9 @@
         <h3>ENG ME 568 Lab 2: cable-driven actuation and constant-curvature modelling</h3>
         <p style="margin:0">Actuate a soft finger with a tendon, measure how far it bends for a given tendon pull, and compare the measurement with the constant-curvature model.</p>
         <div class="links" style="margin-top:10px"><a href="https://www.bu.edu/eng/files/2025/01/ME568_Fall2024_Syllabus.pdf" target="_blank" rel="noopener">Course syllabus ↗</a></div></div>
-      <div class="card"><div class="k">What the lab shows</div><p>The bend angle depends only on the tendon pull and its offset, θ = Δl/d. The offset therefore acts as a transmission ratio between motor stroke and bending, while the finger length sets only the curvature and hence where the tip ends up.</p></div>
-      <div class="card"><div class="k">Modelled vs illustrative</div>
-        <ul><li>Modelled: planar constant-curvature kinematics with an inextensible neutral axis and a tendon at fixed offset; the finger may not fold onto itself or curl into its mount.</li>
-        <li>Illustrative: the 16 mm finger, mount and motor dimensions. No forces, contact or loaded deformation are modelled; the segmented silicone finger built in the lab will deviate from a single arc.</li></ul></div>
     </aside>
   </div>
+  <details class="more"><summary>About the model</summary><div class="card" style="margin-top:10px"><p style="margin:0;font-size:14.5px;color:var(--ink2)">Planar constant-curvature kinematics: θ = Δl/d and κ = θ/L, with an inextensible centre line and a tendon at fixed offset; the finger may not fold onto itself or curl into its mount. The 16 mm finger, mount and motor are illustrative. No forces, contact or loaded deformation are modelled, and the segmented silicone finger built in the lab will deviate from a single arc.</p></div></details>
 </div></main>
 <footer class="legal"><div class="wrap">Designed as preparation for Lab 2 (cable-driven actuation and constant-curvature modelling) of ENG ME 568 Soft Robotic Technologies at Boston University, taught by Prof. Tommaso Ranzani. Prepared by Mostafa A. Atalla as a teaching demonstration for a faculty application. Not Boston University courseware and not endorsed by the course. Nothing on this page is sent anywhere.</div></footer>
 <script src="js/cc.js"></script>

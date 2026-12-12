@@ -8,6 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='%231C1C1C'/%3E%3Ccircle cx='11' cy='11' r='3' fill='%23CFAE70'/%3E%3Ccircle cx='21' cy='11' r='3' fill='%23CFAE70'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%23CFAE70'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/lab.css">
 <style>:root{--brand:#1C1C1C;--brand2:#8A6A2C;--brandT:#E2CD9B;--hero:#1C1C1C}
+#task{display:block;padding:16px 18px;border-top:0;border-bottom:1px solid var(--rule);background:#FBFAF6}#task .q{font-size:17px;line-height:1.5;margin:0}#task .fb{font-size:15.5px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink2)}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}</style>
 </head>
@@ -17,7 +18,7 @@
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Interactive virtual lab · Vanderbilt ME 4273/5273 Bio-inspired Robotics</div>
   <h1>Climbing with switchable adhesion</h1>
-  <p>In de Rivaz et al. (2018), the 1.48 g HAMR-E robot climbs walls and ceilings on electroadhesive feet that are switched on and off with each step. This virtual lab prepares the discussion of that paper in three short levels: why adhesion must be switchable, why a wall needs three attached feet, and how much adhesion a ceiling needs.</p>
+  <p>de Rivaz et al. (2018) show a 1.48 g robot climbing walls and ceilings on electroadhesive feet that switch on and off with every step. This lab shows why each of those design choices is needed.</p>
   <div class="btns"><a class="btn w" href="#lab">Start the lab</a></div>
   <p class="fine">Prepared by Mostafa A. Atalla for a faculty application to the Department of Biomedical Engineering, Vanderbilt University.</p>
 </div></section>
@@ -28,10 +29,10 @@
   <div class="modes"><span></span><span class="seg" role="group" aria-label="Mode"><button type="button" data-m="lab" aria-pressed="true">Lab</button><button type="button" data-m="explore" aria-pressed="false">Explore</button></span></div>
   <div class="grid">
     <div class="stage">
+      <div class="task" id="task"></div>
       <canvas class="view" id="view" role="img" aria-label="Side view of the robot on the surface and top view of its feet"></canvas>
       <div class="legend"><span><i style="background:#2f6fb3"></i>pad attached</span><span><i style="background:#8a8f96"></i>touching, pad off</span><span><i style="background:#fff;border-style:dashed"></i>foot in the air</span><span><i style="background:#7b4f9e"></i>cannot lift</span><span><i style="background:#b3261e"></i>pulled off</span><span><i style="background:#d07a12"></i>slipping</span></div>
       <div class="ctl" id="ctl"></div>
-      <div class="task" id="task"></div>
       <div class="steps" id="steps"></div>
     </div>
     <aside class="rail">
@@ -39,12 +40,9 @@
         <h3>de Rivaz, Goldberg, Doshi, Jayaram, Zhou &amp; Wood, <i>Science Robotics</i> 3, eaau3038 (2018)</h3>
         <p style="margin:0">Inverted and vertical climbing of a quadrupedal microrobot using electroadhesion. The robot's four pads adhere when a voltage is applied, and each pad is switched off before its foot lifts and on again after it lands.</p>
         <div class="links" style="margin-top:10px"><a href="https://doi.org/10.1126/scirobotics.aau3038" target="_blank" rel="noopener">Paper ↗</a></div></div>
-      <div class="card"><div class="k">What the lab shows</div><p>Adhesion that cannot be released stops a robot from stepping. On a wall nothing presses the feet onto the surface, so the gait must keep three pads attached. Upside down, adhesion alone carries the weight and sets a minimum voltage.</p></div>
-      <div class="card"><div class="k">Modelled vs illustrative</div>
-        <ul><li>Modelled: quasi-static force and moment balance on four compliant legs; pad pull-off and friction clamping ∝ V², calibrated to the paper's 250 V tests (15.2 mN pull-off and 54.5 mN clamping per pad); a leg can lift 30.4 mN; pad release time 2.6 ms.</li>
-        <li>Illustrative: leg geometry, gait timing and drawing. Not a validated simulation of HAMR-E.</li></ul></div>
     </aside>
   </div>
+  <details class="more"><summary>About the model</summary><div class="card" style="margin-top:10px"><p style="margin:0;font-size:14.5px;color:var(--ink2)">A quasi-static force and moment balance on four compliant legs. Pad pull-off and friction clamping scale with V² and are calibrated to the paper’s 250 V tests (15.2 mN pull-off and 54.5 mN clamping per pad); a leg can lift 30.4 mN. Leg geometry and gait timing are illustrative; this is not a validated simulation of HAMR-E.</p></div></details>
 </div></main>
 <footer class="legal"><div class="wrap">Built around de Rivaz et al., <i>Science Robotics</i> 3, eaau3038 (2018). Prepared by Mostafa A. Atalla as a teaching demonstration for a faculty application. Not a Vanderbilt assignment and not endorsed by Vanderbilt, the course or the paper's authors. Nothing on this page is sent anywhere.</div></footer>
 <script src="js/model.js"></script>

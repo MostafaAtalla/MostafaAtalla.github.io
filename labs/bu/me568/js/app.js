@@ -118,7 +118,7 @@
   }
 
   function setTask(html, fb, bad, next, extra) {
-    $('#task').innerHTML = `<span class="pill">${S.mode === 'lab' ? 'Level ' + (S.level + 1) + ' of 3' : 'Explore'}</span><div><p>${html}</p>${fb ? `<div class="fb${bad ? ' bad' : ''}">${fb}</div>` : ''}${extra || ''}${next ? `<button class="next" id="next" type="button">${next}</button>` : ''}</div>`;
+    $('#task').innerHTML = `<p class="q">${html}</p>${fb ? `<div class="fb${bad ? ' bad' : ''}">${fb}</div>` : ''}${extra || ''}${next ? `<button class="next" id="next" type="button">${next}</button>` : ''}`;
     const nb = $('#next'); if (nb) nb.onclick = next === 'Next round' ? nextRound : () => goLevel(S.level + 1);
   }
   function miniPlot(pts, d) {
@@ -266,6 +266,6 @@
     renderSteps(); renderCtl(); draw(); renderTask();
   }
   document.querySelectorAll('.modes .seg button').forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
-  window.BendLab = { S, goLevel, setMode, CC };
+  window.BendLab = { S, goLevel, setMode, CC, redraw: () => { draw(); renderTask(); } };
   goLevel(0);
 })();

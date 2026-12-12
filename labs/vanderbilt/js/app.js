@@ -1,272 +1,177 @@
 /* Motor spin-down — interactive virtual lab (Vanderbilt ME 3234, Lab 1).
-   Three levels, one control each; Explore mode exposes the model. */
+   One question per level, one control per level. */
 (function () {
   'use strict';
   const P = window.FDPhysics, MS = window.FDMeasure;
   const $ = (s) => document.querySelector(s);
   const NS = 'http://www.w3.org/2000/svg';
-  const J = 2.16e-4;                       // kg m^2 (datasheet value, illustrative)
-  const W0 = 230 * P.RPM;                  // release speed, rad/s
-  const MOTOR_A = { J, b: J / 1.6, Tc: 0 };          // level 1–2: viscous only (τ = 1.6 s)
-  const MOTOR_B = { J, b: 8.4e-5, Tc: 8.2e-4 };      // level 3: brushes add a constant torque
-  const SENS_A = { tMax: 8 }, SENS_B = { tMax: 8 };
-  const PLAY = 2;                          // playback speed (× real time)
-  const C = { data: '#2F6FB3', model: '#B8892F', exp: '#9AA3AD', ok: '#2F7D63', bad: '#C0532F', ink: '#1D2733', grid: '#E6E9EE', axis: '#9AA3AD' };
+  const J = 2.16e-4;                                  // rotor inertia from the datasheet (illustrative), kg m^2
+  const W0 = 230 * P.RPM;                             // steady speed before the power is cut, rad/s
+  const MOTOR_A = { J, b: J / 1.6, Tc: 0 };           // levels 1–2: speed-proportional friction only (τ = 1.6 s)
+  const MOTOR_B = { J, b: 8.4e-5, Tc: 8.2e-4 };       // level 3: the brushes add a constant torque
+  const PLAY = 1.5;                                   // playback speed
+  const C = { data: '#2F6FB3', model: '#B8892F', exp: '#9AA3AD', ink: '#1D2733', grid: '#E6E9EE', axis: '#9AA3AD', on: '#2F7D63' };
 
-  const S = {
-    mode: 'lab', level: 0, done: [false, false, false],
-    tau: 0.8,                              // level 2 slider
-    line: null,                            // level 3: [[w1, a1], [w2, a2]] handles
-    ex: { b: 1.0e-4, Tc: 5e-4, rpm: 230 },
-    run: null                              // current recording + playback
-  };
+  const S = { mode: 'lab', level: 0, done: [false, false, false], tau: 0.8, tc: 0.3e-3, ex: { b: 1.0e-4, Tc: 5e-4 }, run: null };
 
-  /* ---------- recording and playback ---------- */
-  function makeRun(p, w0, sens, seed) {
-    const sol = P.coast(p, w0);
-    const rec = MS.record(sol, sens, seed);
+  /* ---------- a recorded coast-down, played back in time ---------- */
+  function makeRun(p, seed) {
+    const sol = P.coast(p, W0), rec = MS.record(sol, { tMax: 8 }, seed);
     const i0 = rec.t.findIndex((x) => x >= 0);
-    const t = rec.t.slice(i0), w = rec.w.slice(i0);
-    let iStop = rec.theta.length - 1;
-    while (iStop > 0 && rec.theta[iStop] === rec.theta[iStop - 1]) iStop--;
-    const tStop = Number.isFinite(sol.tStop) ? sol.tStop : null;
-    return { p, w0, sol, rec, t, w, tStop, tEnd: t[t.length - 1], pts: MS.accelSpeedPoints(rec), shown: 0, phase: 'idle', t0: 0 };
+    return { p, sol, t: rec.t.slice(i0), w: rec.w.slice(i0), tEnd: Math.min(8, rec.t[rec.t.length - 1]), tStop: Number.isFinite(sol.tStop) ? sol.tStop : null, shown: 0, phase: 'steady', t0: 0 };
   }
-  function release(run) {
-    run.phase = 'spin'; run.t0 = performance.now(); run.shown = 0;
-    requestAnimationFrame(tick);
-  }
+  function cut(run) { run.phase = 'coast'; run.t0 = performance.now(); requestAnimationFrame(tick); }
   function tick(now) {
-    const r = S.run; if (!r) return;
-    const el = (now - r.t0) / 1000;
-    if (r.phase === 'spin') { if (el > 0.9) { r.phase = 'coast'; r.t0 = now; } }
-    else if (r.phase === 'coast') {
-      const tt = el * PLAY;
-      r.shown = tt;
-      if (tt >= r.tEnd) { r.shown = r.tEnd; r.phase = 'done'; onRunDone(); }
-    }
+    const r = S.run; if (!r || r.phase !== 'coast') return;
+    r.shown = Math.min(r.tEnd, ((now - r.t0) / 1000) * PLAY);
+    if (r.shown >= r.tEnd) { r.phase = 'done'; onDone(); }
     draw();
-    if (r.phase === 'spin' || r.phase === 'coast') requestAnimationFrame(tick);
+    if (r.phase === 'coast') requestAnimationFrame(tick);
   }
-  function wheelAngle(r) {
-    if (!r || r.phase === 'idle') return 0;
-    if (r.phase === 'spin') { const el = (performance.now() - r.t0) / 1000; return 0.5 * r.w0 * el * el / 0.9; }
-    return 0.5 * r.w0 * 0.9 + r.sol.state(Math.min(r.shown, r.tEnd)).theta;
-  }
-  function wheelSpeed(r) {
-    if (!r || r.phase === 'idle') return 0;
-    if (r.phase === 'spin') return r.w0 * Math.min(1, (performance.now() - r.t0) / 900);
-    return r.sol.state(Math.min(r.shown, r.tEnd)).w;
-  }
+  const speedNow = (r) => (!r || r.phase === 'steady' ? W0 : r.sol.state(r.shown).w);
 
-  /* ---------- fits used for feedback ---------- */
-  function bestTau(run) {
-    let best = 1, bv = Infinity;
-    for (let tau = 0.2; tau < 6; tau += 0.005) {
-      let s = 0; for (let i = 0; i < run.t.length; i += 2) { const d = run.w[i] - run.w0 * Math.exp(-run.t[i] / tau); s += d * d; }
-      if (s < bv) { bv = s; best = tau; }
-    }
-    return best;
-  }
-  function lsLine(pts) { // α = m ω + c
-    let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
-    for (const [x, y] of pts) { n++; sx += x; sy += y; sxx += x * x; sxy += x * y; }
-    const m = (n * sxy - sx * sy) / (n * sxx - sx * sx); return { m, c: (sy - m * sx) / n };
-  }
-
-  /* ---------- SVG helpers ---------- */
+  /* ---------- svg helpers ---------- */
   const view = $('#view');
-  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || view).appendChild(e); return e; };
-  const txt = (x, y, s, attrs, parent) => { const e = el('text', Object.assign({ x, y, 'font-size': 13, fill: C.ink }, attrs || {}), parent); e.textContent = s; return e; };
-  function ticks(a, b, n) { const span = b - a, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0))); const st = [1, 2, 5, 10].map((k) => k * mag).find((k) => span / k <= n) || 10 * mag; const out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push(+v.toFixed(10)); return out; }
+  const el = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); (parent || view).appendChild(e); return e; };
+  const txt = (x, y, s, a) => { const e = el('text', Object.assign({ x, y, 'font-size': 14, fill: C.ink }, a || {})); e.textContent = s; return e; };
+  function ticks(a, b, n) { const st0 = (b - a) / n, mag = Math.pow(10, Math.floor(Math.log10(st0))), st = [1, 2, 5, 10].map((k) => k * mag).find((k) => (b - a) / k <= n); const o = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) o.push(+v.toFixed(6)); return o; }
   function axes(box, xr, yr, xl, yl) {
-    const X = (x) => box.x + (x - xr[0]) / (xr[1] - xr[0]) * box.w, Y = (y) => box.y + box.h - (y - yr[0]) / (yr[1] - yr[0]) * box.h;
-    for (const v of ticks(xr[0], xr[1], 6)) { el('line', { x1: X(v), x2: X(v), y1: box.y, y2: box.y + box.h, stroke: C.grid }); txt(X(v), box.y + box.h + 17, String(v), { 'text-anchor': 'middle', fill: '#6B7580', 'font-size': 12 }); }
-    for (const v of ticks(yr[0], yr[1], 5)) { el('line', { x1: box.x, x2: box.x + box.w, y1: Y(v), y2: Y(v), stroke: C.grid }); txt(box.x - 7, Y(v) + 4, String(v), { 'text-anchor': 'end', fill: '#6B7580', 'font-size': 12 }); }
+    const X = (x) => box.x + ((x - xr[0]) / (xr[1] - xr[0])) * box.w, Y = (y) => box.y + box.h - ((y - yr[0]) / (yr[1] - yr[0])) * box.h;
+    for (const v of ticks(xr[0], xr[1], 8)) { el('line', { x1: X(v), x2: X(v), y1: box.y, y2: box.y + box.h, stroke: C.grid }); txt(X(v), box.y + box.h + 20, String(v), { 'text-anchor': 'middle', fill: '#6B7580', 'font-size': 13 }); }
+    for (const v of ticks(yr[0], yr[1], 5)) { el('line', { x1: box.x, x2: box.x + box.w, y1: Y(v), y2: Y(v), stroke: C.grid }); txt(box.x - 8, Y(v) + 4, String(v), { 'text-anchor': 'end', fill: '#6B7580', 'font-size': 13 }); }
     el('rect', { x: box.x, y: box.y, width: box.w, height: box.h, fill: 'none', stroke: C.axis });
-    txt(box.x + box.w / 2, box.y + box.h + 36, xl, { 'text-anchor': 'middle', fill: '#4C5866' });
-    const yt = txt(0, 0, yl, { 'text-anchor': 'middle', fill: '#4C5866', transform: `translate(${box.x - 44},${box.y + box.h / 2}) rotate(-90)` });
-    return { X, Y, clip: clipFor(box) };
+    txt(box.x + box.w / 2, box.y + box.h + 42, xl, { 'text-anchor': 'middle', fill: '#4C5866' });
+    txt(0, 0, yl, { 'text-anchor': 'middle', fill: '#4C5866', transform: `translate(${box.x - 42},${box.y + box.h / 2}) rotate(-90)` });
+    const id = 'clip' + Math.random().toString(36).slice(2, 7), cp = el('clipPath', { id }); el('rect', { x: box.x, y: box.y, width: box.w, height: box.h }, cp);
+    return { X, Y, clip: `url(#${id})` };
   }
-  let clipN = 0;
-  function clipFor(box) { const id = 'cp' + (clipN++); const cp = el('clipPath', { id }); el('rect', { x: box.x, y: box.y, width: box.w, height: box.h }, cp); return `url(#${id})`; }
-  function path(pts, ax, attrs) { if (pts.length < 2) return; let d = ''; pts.forEach(([x, y], i) => { d += (i ? 'L' : 'M') + ax.X(x).toFixed(1) + ',' + ax.Y(y).toFixed(1); }); el('path', Object.assign({ d, fill: 'none', 'clip-path': ax.clip }, attrs)); }
-  function dots(pts, ax, color, r, every) { const g = el('g', { fill: color, 'clip-path': ax.clip, opacity: 0.75 }); for (let i = 0; i < pts.length; i += every || 1) el('circle', { cx: ax.X(pts[i][0]).toFixed(1), cy: ax.Y(pts[i][1]).toFixed(1), r }, g); }
-  function legend(x, y, items) { items.forEach(([c, s, dash], i) => { const yy = y + i * 18; el('line', { x1: x, x2: x + 22, y1: yy - 4, y2: yy - 4, stroke: c, 'stroke-width': 2.5, 'stroke-dasharray': dash || '' }); txt(x + 28, yy, s, { 'font-size': 12.5, fill: '#4C5866' }); }); }
-  function flywheel(cx, cy, r, ang, w) {
-    el('circle', { cx, cy, r: r + 6, fill: '#EEF0F3', stroke: '#C7CDD4' });
-    const g = el('g', { transform: `rotate(${(ang * 180 / Math.PI) % 360} ${cx} ${cy})` });
-    el('circle', { cx, cy, r, fill: '#D5DAE0', stroke: '#8E98A3', 'stroke-width': 2 }, g);
-    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; el('circle', { cx: cx + 0.6 * r * Math.cos(a), cy: cy + 0.6 * r * Math.sin(a), r: r * 0.13, fill: '#F7F8FA', stroke: '#8E98A3' }, g); }
-    el('line', { x1: cx, y1: cy, x2: cx, y2: cy - r * 0.92, stroke: '#1C1C1C', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
-    el('circle', { cx, cy, r: r * 0.12, fill: '#1C1C1C' });
-    txt(cx, cy + r + 34, `${(w / P.RPM).toFixed(0)} rpm`, { 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 14 });
+  const line = (pts, ax, a) => { if (pts.length < 2) return; el('path', Object.assign({ d: 'M' + pts.map(([x, y]) => ax.X(x).toFixed(1) + ',' + ax.Y(y).toFixed(1)).join('L'), fill: 'none', 'clip-path': ax.clip }, a)); };
+  const curve = (f, ax, a) => { const p = []; for (let t = 0; t <= 8; t += 0.02) p.push([t, f(t)]); line(p, ax, a); };
+  function legend(x, y, items) { items.forEach(([c, s, dash], i) => { const yy = y + i * 21; el('line', { x1: x, x2: x + 26, y1: yy - 5, y2: yy - 5, stroke: c, 'stroke-width': 3, 'stroke-dasharray': dash || '' }); txt(x + 33, yy, s, { 'font-size': 13.5, fill: '#4C5866' }); }); }
+
+  /* speed gauge with a power indicator (no spinning disc) */
+  function gauge(cx, cy, R, w, powered) {
+    const a0 = Math.PI * 1.15, a1 = -Math.PI * 0.15, ang = (v) => a0 + (a1 - a0) * Math.min(1, Math.max(0, v) / 25);
+    const pt = (a, r) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+    const [sx, sy] = pt(a0, R), [ex, ey] = pt(a1, R);
+    el('path', { d: `M${sx},${sy} A${R},${R} 0 1 1 ${ex},${ey}`, fill: 'none', stroke: '#E3E6EA', 'stroke-width': 12, 'stroke-linecap': 'round' });
+    if (w > 0.05) { const [vx, vy] = pt(ang(w), R); el('path', { d: `M${sx},${sy} A${R},${R} 0 ${a0 - ang(w) > Math.PI ? 1 : 0} 1 ${vx},${vy}`, fill: 'none', stroke: C.data, 'stroke-width': 12, 'stroke-linecap': 'round' }); }
+    for (const v of [0, 5, 10, 15, 20, 25]) { const [tx, ty] = pt(ang(v), R + 19); txt(tx, ty + 4, String(v), { 'text-anchor': 'middle', 'font-size': 12, fill: '#7A8592' }); }
+    const [nx, ny] = pt(ang(w), R - 8);
+    el('line', { x1: cx, y1: cy, x2: nx, y2: ny, stroke: C.ink, 'stroke-width': 3.5, 'stroke-linecap': 'round' });
+    el('circle', { cx, cy, r: 7, fill: C.ink });
+    txt(cx, cy + 42, w.toFixed(1), { 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 500 });
+    txt(cx, cy + 62, 'motor speed (rad/s)', { 'text-anchor': 'middle', 'font-size': 13, fill: '#4C5866' });
+    const py = cy + 92;
+    el('rect', { x: cx - 58, y: py, width: 116, height: 30, rx: 15, fill: powered ? C.on : '#EEF0F3', stroke: powered ? C.on : '#C7CDD4' });
+    txt(cx, py + 20, powered ? 'power on' : 'power off', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 500, fill: powered ? '#fff' : '#4C5866' });
   }
 
   /* ---------- drawing ---------- */
   function draw() {
-    view.innerHTML = ''; clipN = 0;
+    view.innerHTML = '';
     const r = S.run;
-    if (S.mode === 'lab' && S.level < 2) {
-      flywheel(110, 165, 78, wheelAngle(r), wheelSpeed(r));
-      const ax = axes({ x: 270, y: 24, w: 460, h: 290 }, [0, 8], [0, 26], 'time after release t (s)', 'speed ω (rad/s)');
-      if (r && r.shown > 0) {
-        const n = r.t.findIndex((x) => x > r.shown); const k = n < 0 ? r.t.length : n;
-        dots(r.t.slice(0, k).map((t, i) => [t, r.w[i]]), ax, C.data, 1.8, 2);
-      }
-      if (S.level === 1 && r && r.phase === 'done') {
-        const tau = S.tau, pts = []; for (let t = 0; t <= 8; t += 0.04) pts.push([t, r.w0 * Math.exp(-t / tau)]);
-        path(pts, ax, { stroke: C.model, 'stroke-width': 3, 'stroke-dasharray': '8 5' });
-        legend(560, 56, [[C.data, 'measured'], [C.model, 'ω₀ e^(−t/τ)', '8 5']]);
-      } else if (r && r.shown > 0) legend(600, 56, [[C.data, 'measured']]);
-      return;
+    gauge(120, 140, 86, speedNow(r), !r || r.phase === 'steady');
+    const ax = axes({ x: 290, y: 22, w: 440, h: 300 }, [0, 8], [0, 26], 'time after the power is cut (s)', 'speed ω (rad/s)');
+    const items = [];
+    if (r && r.phase !== 'steady') {
+      const k = r.t.findIndex((x) => x > r.shown), n = k < 0 ? r.t.length : k, g = el('g', { fill: C.data, 'clip-path': ax.clip });
+      for (let i = 0; i < n; i += 2) el('circle', { cx: ax.X(r.t[i]).toFixed(1), cy: ax.Y(r.w[i]).toFixed(1), r: 2.1 }, g);
+      items.push([C.data, 'measured']);
     }
-    // level 3 and explore: ω(t) and α–ω side by side
-    const tmax = 6;
-    const a1 = axes({ x: 64, y: 24, w: 290, h: 290 }, [0, tmax], [0, 26], 't (s)', 'ω (rad/s)');
-    const a2 = axes({ x: 452, y: 24, w: 290, h: 290 }, [0, 26], [-16, 0], 'ω (rad/s)', 'α = dω/dt (rad/s²)');
-    if (!r || r.shown <= 0) return;
-    const n = r.t.findIndex((x) => x > r.shown); const k = n < 0 ? r.t.length : n;
-    dots(r.t.slice(0, k).map((t, i) => [t, r.w[i]]), a1, C.data, 1.8, 2);
-    if (r.phase !== 'done') return;
-    dots(r.pts, a2, C.data, 1.8, 2);
-    if (S.mode === 'lab') {
-      // the best exponential (what Lab 1's method would report)
-      const tau = r.bestTau, pe = []; for (let t = 0; t <= tmax; t += 0.03) pe.push([t, r.w0 * Math.exp(-t / tau)]);
-      path(pe, a1, { stroke: C.exp, 'stroke-width': 2.5, 'stroke-dasharray': '6 5' });
-      // student's line → model coast
-      const [[x1, y1], [x2, y2]] = S.line, m = (y2 - y1) / (x2 - x1), c = y1 - m * x1;
-      const b = Math.max(0, -m * J), Tc = Math.max(0, -c * J);
-      const sol = P.coast({ J, b, Tc }, r.w0), pm = []; for (let t = 0; t <= tmax; t += 0.02) pm.push([t, sol.state(t).w]);
-      path(pm, a1, { stroke: C.model, 'stroke-width': 3 });
-      path([[0, c], [26, c + 26 * m]], a2, { stroke: C.model, 'stroke-width': 3 });
-      for (const [i, [hx, hy]] of S.line.entries()) {
-        const h = el('circle', { cx: a2.X(hx), cy: a2.Y(hy), r: 9, fill: '#fff', stroke: C.model, 'stroke-width': 3, style: 'cursor:grab', 'data-h': i });
-        h.addEventListener('pointerdown', (e) => startDrag(e, i, a2));
+    if (S.mode === 'lab' && r && r.phase === 'done') {
+      if (S.level === 1) { curve((t) => W0 * Math.exp(-t / S.tau), ax, { stroke: C.model, 'stroke-width': 3, 'stroke-dasharray': '9 6' }); items.push([C.model, 'exponential with your τ', '9 6']); }
+      if (S.level === 2) {
+        const tauE = r.bestTau; curve((t) => W0 * Math.exp(-t / tauE), ax, { stroke: C.exp, 'stroke-width': 2.5, 'stroke-dasharray': '7 6' }); items.push([C.exp, 'best exponential', '7 6']);
+        const sol = P.coast({ J, b: MOTOR_B.b, Tc: S.tc }, W0); curve((t) => sol.state(t).w, ax, { stroke: C.model, 'stroke-width': 3 }); items.push([C.model, 'model with your brush torque']);
       }
-      legend(186, 52, [[C.data, 'measured'], [C.exp, 'best exponential', '6 5'], [C.model, 'your line']]);
-    } else {
-      const sol = r.sol, pm = []; for (let t = 0; t <= tmax; t += 0.02) pm.push([t, sol.state(t).w]);
-      path(pm, a1, { stroke: C.model, 'stroke-width': 2.5 });
-      path([[0, -r.p.Tc / J], [26, -r.p.Tc / J - 26 * r.p.b / J]], a2, { stroke: C.model, 'stroke-width': 2.5 });
-      legend(230, 52, [[C.data, 'measured'], [C.model, 'model']]);
     }
-  }
-  function startDrag(e, i, ax) {
-    e.preventDefault();
-    const pt = view.createSVGPoint();
-    const move = (ev) => {
-      pt.x = ev.clientX; pt.y = ev.clientY; const q = pt.matrixTransform(view.getScreenCTM().inverse());
-      const w = (q.x - ax.X(0)) / (ax.X(26) - ax.X(0)) * 26, a = -16 * (q.y - ax.Y(0)) / (ax.Y(-16) - ax.Y(0));
-      S.line[i] = [Math.max(0, Math.min(26, w)), Math.max(-16, Math.min(0, a))];
-      if (Math.abs(S.line[0][0] - S.line[1][0]) < 2) S.line[i][0] = S.line[1 - i][0] + (i ? 2 : -2);
-      draw(); checkLine(false);
-    };
-    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); S.touched = true; checkLine(true); };
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    if (S.mode === 'explore' && r && r.phase === 'done') { const sol = r.sol; curve((t) => sol.state(t).w, ax, { stroke: C.model, 'stroke-width': 3 }); items.push([C.model, 'model']); }
+    if (items.length) legend(500, 56, items);
   }
 
   /* ---------- levels ---------- */
   const LEVELS = [
-    { title: 'Coast-down', step: '1 · Coast-down' },
-    { title: 'Fit the time constant', step: '2 · Fit τ' },
-    { title: 'A motor with brushes', step: '3 · Brush friction' }
+    { title: 'Cut the power', step: '1 · Cut the power' },
+    { title: 'Measure the friction', step: '2 · Measure b' },
+    { title: 'Why the real motor stops', step: '3 · Brush friction' }
   ];
-  const fmt = (v, d) => v.toFixed(d).replace('-', '−');
   const sci = (v) => { const e = Math.floor(Math.log10(Math.abs(v))); return `${(v / Math.pow(10, e)).toFixed(2)} × 10<sup>${String(e).replace('-', '−')}</sup>`; };
-
-  function setTask(html, fb, fbBad, next) {
-    $('#task').innerHTML = `<span class="pill">${S.mode === 'lab' ? 'Level ' + (S.level + 1) + ' of 3' : 'Explore'}</span><div><p>${html}</p>${fb ? `<div class="fb${fbBad ? ' bad' : ''}">${fb}</div>` : ''}${next ? `<button class="next" id="next" type="button">${next}</button>` : ''}</div>`;
+  function setTask(q, fb, bad, next) {
+    $('#task').innerHTML = `<p class="q">${q}</p>${fb ? `<div class="fb${bad ? ' bad' : ''}">${fb}</div>` : ''}${next ? `<button class="next" id="next" type="button">${next}</button>` : ''}`;
     const nb = $('#next'); if (nb) nb.onclick = () => goLevel(S.level + 1);
   }
-  function renderSteps() {
-    $('#steps').innerHTML = LEVELS.map((L, i) => `<button type="button" data-l="${i}" class="${S.done[i] ? 'done' : ''} ${i === S.level && S.mode === 'lab' ? 'on' : ''}">${L.step}</button>`).join('');
-    $('#steps').querySelectorAll('button').forEach((b) => (b.onclick = () => { setMode('lab'); goLevel(+b.dataset.l); }));
-    $('#steps').hidden = S.mode !== 'lab';
-  }
-  function goLevel(i) {
-    if (i > 2) { S.level = 2; render(); return; }
-    S.level = i; S.run = null;
-    if (i === 1) { S.run = makeRun(MOTOR_A, W0, SENS_A, 11); S.run.phase = 'done'; S.run.shown = S.run.tEnd; }
-    if (i === 2) { S.run = makeRun(MOTOR_B, W0, SENS_B, 23); S.run.bestTau = bestTau(S.run); S.line = [[4, -3.0], [22, -5.5]]; S.touched = false; }
-    render();
-  }
-  function render() {
-    $('#lvlK').textContent = S.mode === 'lab' ? `Level ${S.level + 1} of 3` : 'Explore the model';
-    $('#lab').textContent = S.mode === 'lab' ? LEVELS[S.level].title : 'Explore: J dω/dt = −bω − Tc';
-    renderSteps(); renderCtl(); renderTask(); draw();
+  function renderTask() {
+    if (S.mode === 'explore') { setTask('Set the two friction terms, cut the power and compare the coast-downs: J dω/dt = −bω − T<sub>c</sub>.'); return; }
+    const r = S.run, done = r && r.phase === 'done';
+    if (S.level === 0) {
+      setTask('The motor runs at a steady 24 rad/s. Cut the power and watch what friction alone does to its speed.',
+        done ? 'The speed falls quickly at first and ever more slowly: each second the motor loses the same fraction of the speed it has left. That is an exponential decay, ω = ω₀ e<sup>−t/τ</sup>, with time constant τ = J/b.' : null, false, done ? 'Next: measure the friction' : null);
+    } else if (S.level === 1) {
+      const ok = Math.abs(S.tau / 1.6 - 1) < 0.04; if (ok && !S.done[1]) { S.done[1] = true; renderSteps(); }
+      setTask('Move the slider until the dashed exponential follows the measured speed. The datasheet gives the rotor inertia J = 2.16 × 10<sup>−4</sup> kg·m²; with the time constant, it gives the friction coefficient b = J/τ.',
+        ok ? `τ = ${S.tau.toFixed(2)} s, so b = J/τ = ${sci(J / S.tau)} N·m·s/rad. This is the number Lab 1 asks for.` : null, false, ok ? 'Next: why the real motor stops' : null);
+    } else {
+      if (!done) { setTask('The paddle’s motor also has brushes that rub on the commutator. Cut the power and compare its coast-down with the best exponential.'); return; }
+      const ok = Math.abs(S.tc / MOTOR_B.Tc - 1) < 0.06; if (ok && !S.done[2]) { S.done[2] = true; renderSteps(); }
+      setTask(`This motor stops after ${r.tStop.toFixed(1)} s, but an exponential never reaches zero. The brushes add a constant friction torque T<sub>c</sub> that does not depend on speed. With b = 0.84 × 10<sup>−4</sup> N·m·s/rad, move T<sub>c</sub> until the model stops when the motor does.`,
+        ok ? `T<sub>c</sub> = ${(S.tc * 1e3).toFixed(2)} mN·m. A constant torque removes speed at a fixed rate, so the motor stops in finite time, t* = (J/b) ln(1 + bω₀/T<sub>c</sub>) = ${(Math.log(1 + MOTOR_B.b * W0 / S.tc) * J / MOTOR_B.b).toFixed(1)} s. An exponential fit would hide this torque inside a larger b.` : null);
+    }
   }
   function renderCtl() {
-    const c = $('#ctl');
+    const c = $('#ctl'), r = S.run;
     if (S.mode === 'explore') {
-      c.innerHTML = `<label>b <input type="range" id="exB" min="0" max="3e-4" step="1e-6" value="${S.ex.b}"><output id="exBo"></output></label>
-        <label>T<sub>c</sub> <input type="range" id="exT" min="0" max="1.6e-3" step="1e-5" value="${S.ex.Tc}"><output id="exTo"></output></label>
-        <label>release <input type="range" id="exR" min="60" max="300" step="5" value="${S.ex.rpm}"><output id="exRo"></output></label>
-        <button class="go" id="exGo" type="button">Release</button>`;
-      const upd = () => { S.ex.b = +$('#exB').value; S.ex.Tc = +$('#exT').value; S.ex.rpm = +$('#exR').value;
-        $('#exBo').textContent = (S.ex.b * 1e6).toFixed(0) + ' µN·m·s'; $('#exTo').textContent = (S.ex.Tc * 1e3).toFixed(2) + ' mN·m'; $('#exRo').textContent = S.ex.rpm + ' rpm'; };
-      ['#exB', '#exT', '#exR'].forEach((s) => ($(s).oninput = upd)); upd();
-      $('#exGo').onclick = () => { S.run = makeRun({ J, b: S.ex.b, Tc: S.ex.Tc }, S.ex.rpm * P.RPM, { tMax: 6 }, (Math.random() * 1e6) | 0); release(S.run); };
-      return;
-    }
-    if (S.level === 0) {
-      c.innerHTML = `<button class="go" id="go" type="button">Spin up and release</button>`;
-      $('#go').onclick = () => { S.run = makeRun(MOTOR_A, W0, SENS_A, 11); release(S.run); renderTask(); };
-    } else if (S.level === 1) {
-      c.innerHTML = `<label>time constant τ <input type="range" id="tau" min="0.3" max="4" step="0.01" value="${S.tau}"><output id="tauo"></output></label><span class="hint" id="bOut"></span>`;
-      const upd = (final) => { S.tau = +$('#tau').value; $('#tauo').textContent = fmt(S.tau, 2) + ' s'; $('#bOut').innerHTML = `b = J/τ = ${sci(J / S.tau)} N·m·s/rad`; draw(); renderTask(); };
-      $('#tau').oninput = () => upd(); upd();
-    } else {
-      c.innerHTML = `<button class="go" id="go" type="button">Release the motor</button><span class="hint" id="h3"></span>`;
-      $('#go').onclick = () => { S.run.phase = 'idle'; release(S.run); $('#go').disabled = true; renderTask(); };
-      if (S.run && S.run.phase !== 'idle') $('#go').disabled = true;
-    }
-  }
-  function onRunDone() {
-    if (S.mode === 'lab' && S.level === 0) S.done[0] = true;
-    if (S.mode === 'lab' && S.level === 2) { const h = $('#h3'); if (h) h.textContent = 'Drag the two handles of the line on the right-hand plot.'; }
-    renderSteps(); renderTask();
-  }
-  function renderTask() {
-    if (S.mode === 'explore') { setTask('Set the viscous coefficient b and the constant friction torque T<sub>c</sub>, release, and compare the two plots. J = 2.16 × 10<sup>−4</sup> kg·m².'); return; }
-    const r = S.run;
-    if (S.level === 0) {
-      if (!r || r.phase !== 'done') setTask('Spin the motor up to 230 rpm, release it, and watch its speed decay.');
-      else setTask('Release the motor and watch its speed decay.', 'In equal time intervals the motor loses the same fraction of its remaining speed: the free response of a first-order system, ω(t) = ω₀ e<sup>−t/τ</sup>.', false, 'Next: fit the time constant');
+      c.innerHTML = `<label>b <input type="range" id="exB" min="0" max="3e-4" step="1e-6" value="${S.ex.b}"><output id="exBo"></output></label><label>T<sub>c</sub> <input type="range" id="exT" min="0" max="1.6e-3" step="1e-5" value="${S.ex.Tc}"><output id="exTo"></output></label><button class="go" id="go" type="button">Cut the power</button>`;
+      const upd = () => { S.ex.b = +$('#exB').value; S.ex.Tc = +$('#exT').value; $('#exBo').innerHTML = (S.ex.b * 1e4).toFixed(2) + ' ×10<sup>−4</sup>'; $('#exTo').textContent = (S.ex.Tc * 1e3).toFixed(2) + ' mN·m'; };
+      $('#exB').oninput = upd; $('#exT').oninput = upd; upd();
+      $('#go').onclick = () => { S.run = makeRun({ J, b: S.ex.b, Tc: S.ex.Tc }, (Math.random() * 1e6) | 0); cut(S.run); renderTask(); };
       return;
     }
     if (S.level === 1) {
-      const ok = Math.abs(S.tau / 1.6 - 1) < 0.04;
-      if (ok) S.done[1] = true;
-      setTask('Move τ until the dashed exponential follows the measured speed. With J from the datasheet, τ gives the damping coefficient b = J/τ.',
-        ok ? `τ = ${fmt(S.tau, 2)} s and J = 2.16 × 10<sup>−4</sup> kg·m² give b = ${sci(J / S.tau)} N·m·s/rad. This is the result Lab 1 asks for.` : null, false, ok ? 'Next: a motor with brushes' : null);
-      renderSteps();
-      return;
+      c.innerHTML = `<label>time constant τ <input type="range" id="tau" min="0.3" max="4" step="0.01" value="${S.tau}"><output id="tauo"></output></label>`;
+      const upd = () => { S.tau = +$('#tau').value; $('#tauo').textContent = S.tau.toFixed(2) + ' s'; draw(); renderTask(); };
+      $('#tau').oninput = upd; upd(); return;
     }
-    if (!r || r.phase === 'idle') { setTask('The paddle motor also has brushes. Release it and compare its coast-down with the best exponential fit.'); return; }
-    if (r.phase !== 'done') { setTask('Recording the coast-down…'); return; }
-    checkLine(!!S.touched);
+    if (S.level === 2 && r && r.phase === 'done') {
+      c.innerHTML = `<label>brush torque T<sub>c</sub> <input type="range" id="tc" min="0" max="1.6e-3" step="1e-5" value="${S.tc}"><output id="tco"></output></label>`;
+      const upd = () => { S.tc = +$('#tc').value; $('#tco').textContent = (S.tc * 1e3).toFixed(2) + ' mN·m'; draw(); renderTask(); };
+      $('#tc').oninput = upd; upd(); return;
+    }
+    c.innerHTML = `<button class="go" id="go" type="button" ${r && r.phase !== 'steady' ? 'disabled' : ''}>Cut the power</button>`;
+    $('#go').onclick = () => { cut(S.run); $('#go').disabled = true; renderTask(); };
   }
-  function checkLine(final) {
-    if (S.mode !== 'lab' || S.level !== 2 || !S.run || S.run.phase !== 'done') return;
-    const ls = lsLine(S.run.pts);
-    const [[x1, y1], [x2, y2]] = S.line, m = (y2 - y1) / (x2 - x1), c = y1 - m * x1;
-    const ok = Math.abs(m / ls.m - 1) < 0.15 && Math.abs(c / ls.c - 1) < 0.08;
-    const base = `The motor stops after ${fmt(S.run.tStop, 1)} s, but the best exponential (τ = ${fmt(S.run.bestTau, 2)} s) never reaches zero. On the deceleration–speed plot, draw a straight line through the data: α = −(b/J)ω − T<sub>c</sub>/J.`;
-    if (ok) {
-      S.done[2] = true;
-      const b = -m * J, Tc = -c * J, ts = Math.log(1 + b * S.run.w0 / Tc) * J / b;
-      setTask(base, `Slope −b/J = ${fmt(m, 2)} s<sup>−1</sup> and intercept −T<sub>c</sub>/J = ${fmt(c, 2)} rad/s² give b = ${sci(b)} N·m·s/rad and T<sub>c</sub> = ${fmt(Tc * 1e3, 2)} mN·m. The intercept is the brushes' constant torque, which stops the rotor at t* = (J/b) ln(1 + bω₀/T<sub>c</sub>) = ${fmt(ts, 1)} s.`);
-      renderSteps();
-    } else setTask(base, final ? 'Not yet: move the handles until the line runs through the middle of the data.' : null, true);
+  function onDone() {
+    if (S.mode === 'lab') {
+      if (S.level === 0) S.done[0] = true;
+      if (S.level === 2) S.run.bestTau = bestTau(S.run);
+      renderSteps(); renderCtl();
+    }
+    renderTask(); draw();
   }
-  function setMode(m) {
-    if (S.mode === m) return;
-    S.mode = m; S.run = null;
-    document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
-    if (m === 'lab') goLevel(S.level); else render();
+  function bestTau(r) { let best = 1, bv = Infinity; for (let tau = 0.2; tau < 6; tau += 0.005) { let s = 0; for (let i = 0; i < r.t.length; i += 2) { const d = r.w[i] - W0 * Math.exp(-r.t[i] / tau); s += d * d; } if (s < bv) { bv = s; best = tau; } } return best; }
+  function renderSteps() {
+    $('#steps').innerHTML = LEVELS.map((L, i) => `<button type="button" data-l="${i}" class="${S.done[i] ? 'done' : ''} ${i === S.level ? 'on' : ''}">${L.step}</button>`).join('');
+    $('#steps').querySelectorAll('button').forEach((b) => (b.onclick = () => { setMode('lab', true); goLevel(+b.dataset.l); }));
+    $('#steps').hidden = S.mode !== 'lab';
   }
-  document.querySelectorAll('.seg button').forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
-  window.SpinLab = { S, goLevel, setMode, lsLine, draw };
+  function goLevel(i) {
+    S.level = Math.min(2, i);
+    if (S.level === 0) S.run = makeRun(MOTOR_A, 11);
+    if (S.level === 1) { S.run = makeRun(MOTOR_A, 11); S.run.phase = 'done'; S.run.shown = S.run.tEnd; }
+    if (S.level === 2) { S.run = makeRun(MOTOR_B, 23); S.tc = 0.3e-3; }
+    $('#lvlK').textContent = `Level ${S.level + 1} of 3`; $('#lab').textContent = LEVELS[S.level].title;
+    renderSteps(); renderCtl(); renderTask(); draw();
+  }
+  function setMode(m, quiet) {
+    S.mode = m;
+    document.querySelectorAll('.modes .seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+    if (quiet) return;
+    if (m === 'lab') { goLevel(S.level); return; }
+    S.run = makeRun({ J, b: S.ex.b, Tc: S.ex.Tc }, 5);
+    $('#lvlK').textContent = 'Explore'; $('#lab').textContent = 'Both friction terms';
+    renderSteps(); renderCtl(); renderTask(); draw();
+  }
+  document.querySelectorAll('.modes .seg button').forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
+  window.SpinLab = { S, goLevel, setMode, draw, W0, MOTOR_B };
   goLevel(0);
 })();

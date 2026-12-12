@@ -181,7 +181,7 @@
 
   /* ---------------- levels and controls ---------------- */
   function setTask(html, fb, bad, next) {
-    $('#task').innerHTML = `<span class="pill">${S.mode === 'lab' ? 'Level ' + (S.level + 1) + ' of 3' : 'Explore'}</span><div><p>${html}</p>${fb ? `<div class="fb${bad ? ' bad' : ''}">${fb}</div>` : ''}${next ? `<button class="next" id="next" type="button">${next}</button>` : ''}</div>`;
+    $('#task').innerHTML = `<p class="q">${html}</p>${fb ? `<div class="fb${bad ? ' bad' : ''}">${fb}</div>` : ''}${next ? `<button class="next" id="next" type="button">${next}</button>` : ''}`;
     const nb = $('#next'); if (nb) nb.onclick = () => goLevel(S.level + 1);
   }
   function renderSteps() {
